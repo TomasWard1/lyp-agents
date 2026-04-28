@@ -107,13 +107,45 @@ export function EconomiaSlide() {
     setRunning(false);
   }
 
-  function downloadPdf() {
-    if (!gacetillaHtml) return;
-    const html = `<!doctype html><html><head><meta charset="utf-8"><title>Gacetilla LyP — ${new Date().toLocaleDateString("es-AR")}</title><style>${GACETILLA_STYLES}</style></head><body>${gacetillaHtml}<script>window.addEventListener("load",()=>setTimeout(()=>window.print(),350));<\/script></body></html>`;
-    const blob = new Blob([html], { type: "text/html;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    window.open(url, "_blank");
-    setTimeout(() => URL.revokeObjectURL(url), 60_000);
+  async function downloadPdf() {
+    if (!gacetillaHtml || running) return;
+
+    const today = new Date().toISOString().slice(0, 10);
+    const filename = `gacetilla-lyp-${today}.pdf`;
+
+    // Build a hidden container in the page DOM. We can't reach into the
+    // sandboxed iframe, so we mount the HTML off-screen and feed the element
+    // to html2pdf. DOMParser keeps us away from raw innerHTML assignments.
+    const container = document.createElement("div");
+    container.style.cssText =
+      "position:fixed;left:-10000px;top:0;width:880px;background:#fbf8f1;";
+
+    const styleEl = document.createElement("style");
+    styleEl.appendChild(document.createTextNode(GACETILLA_STYLES));
+    container.appendChild(styleEl);
+
+    const parsed = new DOMParser().parseFromString(gacetillaHtml, "text/html");
+    const wrapper = document.createElement("div");
+    Array.from(parsed.body.childNodes).forEach((n) => wrapper.appendChild(n));
+    container.appendChild(wrapper);
+
+    document.body.appendChild(container);
+
+    try {
+      const html2pdf = (await import("html2pdf.js")).default;
+      await html2pdf()
+        .set({
+          margin: [10, 10, 10, 10],
+          filename,
+          image: { type: "jpeg", quality: 0.98 },
+          html2canvas: { scale: 2, backgroundColor: "#fbf8f1", useCORS: true },
+          jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
+        })
+        .from(container)
+        .save();
+    } finally {
+      document.body.removeChild(container);
+    }
   }
 
   return (
@@ -139,17 +171,21 @@ export function EconomiaSlide() {
           >
             En vivo
           </button>
-          {gacetillaHtml && !running && (
-            <button type="button" className="run secondary" onClick={downloadPdf}>
-              ↓ PDF
-            </button>
-          )}
         </div>
         {status.length > 0 && <div className="status">{status.join("\n")}</div>}
       </div>
       <div className="split-right">
         {srcDoc ? (
           <div className="output-frame full">
+            <button
+              type="button"
+              className="run secondary small pdf-float"
+              onClick={downloadPdf}
+              disabled={running}
+              aria-label="Descargar PDF"
+            >
+              ↓ PDF
+            </button>
             <iframe title="Borrador del informe" sandbox="" srcDoc={srcDoc} />
           </div>
         ) : (

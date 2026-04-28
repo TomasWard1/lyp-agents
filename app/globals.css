@@ -193,7 +193,27 @@ button.run:hover::after { transform: translateX(4px); }
   overflow: hidden;
   box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 0 1px var(--rule);
   background: #fbf8f1;
+  position: relative;
 }
+
+/* Floating download button anchored to the result frame */
+button.run.pdf-float {
+  position: absolute;
+  top: .75rem;
+  right: .75rem;
+  z-index: 5;
+  background: rgba(10, 11, 16, 0.78);
+  color: var(--ink);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--rule);
+}
+button.run.pdf-float:hover {
+  background: var(--lyp-red);
+  color: #fff;
+  border-color: var(--lyp-red);
+}
+button.run.pdf-float::after { content: ""; }
 .output-frame.full {
   margin-top: 1rem;
   flex: 1;
