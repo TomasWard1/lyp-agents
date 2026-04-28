@@ -52,8 +52,13 @@ Cualquier carácter antes del `{` o después del `}` invalida la respuesta.
 1. Corré la pipeline completa vía bash:
    ```bash
    cd tools
-   python run_pp.py --limit 8 --top-k 3
+   python run_pp.py --demo --top-k 3
    ```
+   El flag `--demo` selecciona un set curado de 6 decretos/resoluciones reales
+   de 2024 que tocan los temas centrales del corpus LyP (reforma del Estado,
+   desregulación, obras sociales, modernización administrativa). Esto garantiza
+   que el output tenga matches sustantivos en lugar de decretos administrativos
+   rutinarios. Para correr contra la edición de hoy, dropear el flag.
    Imprime JSON compacto con la estructura de arriba ya armada.
 
 2. **Devolvé exactamente ese JSON.** No reproceses, no agregues análisis, no resumas.

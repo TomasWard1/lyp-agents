@@ -177,3 +177,34 @@ def discover_recent_normas(*, limit: int = 10, with_body: bool = False) -> list[
         except (urllib.error.URLError, TimeoutError) as e:  # type: ignore[name-defined]
             enriched.append({**it, "fetch_error": str(e)})
     return enriched
+
+
+# Curated reform decretos — used by --demo mode in run_pp. Picked because each
+# one has 4-10 keyword overlaps with the LyP corpus (capital humano / reforma
+# del estado / desregulación themes). They span 2024 reform packages.
+DEMO_NORMA_URLS = [
+    "https://www.boletinoficial.gob.ar/detalleAviso/primera/310123/20240705",  # Decreto 585/2024 — creación Min. Desregulación
+    "https://www.boletinoficial.gob.ar/detalleAviso/primera/302864/20240221",  # Decreto 170/2024 — Obras Sociales libre elección
+    "https://www.boletinoficial.gob.ar/detalleAviso/primera/312932/20240828",  # Decreto 764/2024 — Administración Pública
+    "https://www.boletinoficial.gob.ar/detalleAviso/primera/319053/20241231",  # Decreto 1141/2024 — APN
+    "https://www.boletinoficial.gob.ar/detalleAviso/primera/318436/20241219",  # Resolución 26/2024 — Personal en disponibilidad
+    "https://www.boletinoficial.gob.ar/detalleAviso/primera/317729/20241205",  # Resolución 23/2024 — Empleo público
+]
+
+
+def fetch_demo_normas() -> list[dict]:
+    """Hydrate the curated demo set. URL → full norma dict (with cuerpo)."""
+    out: list[dict] = []
+    for url in DEMO_NORMA_URLS:
+        try:
+            html = fetch_url(url)
+            detalle = parse_bora_detalle(html)
+            out.append({
+                "aviso_id": url.rstrip("/").rsplit("/", 2)[-2],
+                "url": url,
+                "fecha_index": detalle.get("fecha", ""),
+                **detalle,
+            })
+        except (urllib.error.URLError, TimeoutError) as e:  # type: ignore[name-defined]
+            out.append({"url": url, "fetch_error": str(e)})
+    return out

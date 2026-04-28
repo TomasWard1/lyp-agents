@@ -13,7 +13,7 @@ import argparse
 import json
 import sys
 
-from agents.politicas_publicas.tools.fetch_bora import discover_recent_normas
+from agents.politicas_publicas.tools.fetch_bora import discover_recent_normas, fetch_demo_normas
 from agents.politicas_publicas.tools.match_corpus import match_norma_against_corpus
 
 
@@ -39,9 +39,14 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--limit", type=int, default=10, help="Normas to evaluate (default: 10)")
     parser.add_argument("--top-k", type=int, default=3, help="Candidate fichas per norma")
+    parser.add_argument("--demo", action="store_true",
+                        help="Use the curated set of 2024 reform normas instead of today's BORA")
     args = parser.parse_args()
 
-    normas = discover_recent_normas(limit=args.limit, with_body=True)
+    if args.demo:
+        normas = fetch_demo_normas()
+    else:
+        normas = discover_recent_normas(limit=args.limit, with_body=True)
     cards = []
     for n in normas:
         if n.get("fetch_error"):

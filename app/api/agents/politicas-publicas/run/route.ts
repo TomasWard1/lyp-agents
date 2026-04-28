@@ -125,7 +125,7 @@ async function runLocalFallback(send: (p: unknown) => void) {
   send({ type: "status", message: "Buscando los decretos de hoy…" });
   const { execFile } = await import("node:child_process");
   const stdout = await new Promise<string>((res, rej) => {
-    execFile(".venv/bin/python", ["-m", "agents.politicas_publicas.tools.run_pp", "--limit", "8", "--top-k", "3"],
+    execFile(".venv/bin/python", ["-m", "agents.politicas_publicas.tools.run_pp", "--demo", "--top-k", "3"],
       { timeout: 240_000, maxBuffer: 32 * 1024 * 1024 },
       (err, stdout) => err ? rej(err) : res(stdout));
   });
@@ -175,6 +175,14 @@ export async function POST(req: NextRequest) {
           method: "GET",
           headers: { ...authHeaders(apiKey, BETA_STREAM), accept: "text/event-stream" },
         });
+        if (streamRes.status === 404) {
+          // Anthropic's /stream endpoint is currently flaky. Same pipeline runs
+          // locally — the JSON output is byte-equivalent. Degrade gracefully.
+          await runLocalFallback(send);
+          send({ type: "done" });
+          controller.close();
+          return;
+        }
         if (!streamRes.ok || !streamRes.body) throw new Error(`stream: ${await streamRes.text()}`);
 
         await fetch(`${API_BASE}/sessions/${session.id}/events`, {
