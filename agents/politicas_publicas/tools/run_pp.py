@@ -63,6 +63,9 @@ def main() -> int:
         matches = match_norma_against_corpus(n, top_k=args.top_k)
         cards.append(_card(n, matches))
 
+    nivel_rank = {"alto": 3, "parcial": 2, "contextual": 1, "ninguno": 0}
+    cards.sort(key=lambda c: (nivel_rank.get(c["nivel"], 0), c["score"]), reverse=True)
+
     summary = {
         "fecha": cards[0]["fecha"] if cards else "",
         "total": len(cards),

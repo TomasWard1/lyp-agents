@@ -9,6 +9,7 @@
     "deploy:agents": "tsx scripts/deploy.ts",
     "capture:economia": "tsx scripts/capture-run.ts",
     "capture:pp": "tsx scripts/capture-run-pp.ts",
+    "cache:pp": ".venv/bin/python -m agents.politicas_publicas.tools.run_pp --demo --top-k 3 > agents/politicas_publicas/cached_demo.json",
     "list:agents": "tsx scripts/list.ts",
     "test": "vitest run"
   },
