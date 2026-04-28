@@ -601,3 +601,183 @@ section.pp-slide.split .split-right { min-height: 0; max-height: 88vh; }
   border-left: 3px solid var(--lyp-red); margin-bottom: .8rem; color: var(--ink);
 }
 .dh-fuentes { font-size: .8rem; color: var(--ink-soft); }
+
+/* ---------- Administración — comprobante hell ---------- */
+.adm-input-card {
+  margin-top: 1.5rem;
+  padding: 1.1rem;
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 8px;
+  display: flex; flex-direction: column; gap: .9rem;
+}
+.adm-file { display: flex; align-items: center; gap: .9rem; }
+.adm-file-icon {
+  width: 44px; height: 54px;
+  background: var(--lyp-red); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--sans); font-weight: 700; font-size: .72rem;
+  border-radius: 4px; flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(211,31,44,.35);
+}
+.adm-file-meta { flex: 1; min-width: 0; }
+.adm-file-name { font-family: var(--mono); font-size: .82rem; color: #fff; word-break: break-all; }
+.adm-file-size { font-size: .72rem; color: rgba(255,255,255,.5); margin-top: .15rem; }
+
+.adm-right {
+  padding: 1.2rem; overflow-y: auto;
+  max-height: calc(88vh - 2rem); overscroll-behavior: contain;
+  background: #fbf8f1;
+  --ink: #14161d;
+  --ink-soft: #4d5366;
+  --rule: #d8cfb8;
+}
+.adm-output { display: flex; flex-direction: column; gap: 1.2rem; }
+.adm-stage {
+  background: #fff; border: 1px solid var(--rule); border-radius: 8px;
+  padding: 1.1rem 1.2rem; font-family: var(--sans); color: var(--ink);
+  animation: dh-fade-in .35s ease-out;
+}
+.adm-stage > header { margin-bottom: .8rem; }
+.adm-stage > header h3 {
+  font-family: var(--serif); font-size: 1.05rem; margin: 0;
+  font-weight: 600; color: var(--ink); line-height: 1.3;
+}
+.adm-tag {
+  display: inline-block; font-size: .62rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .12em;
+  padding: .2rem .55rem; border-radius: 3px; margin-bottom: .35rem;
+}
+.adm-tag.extracted { background: #e8edf5; color: #2e3b52; }
+.adm-tag.classified { background: #fde2e4; color: var(--lyp-red); }
+.adm-tag.decision.auto { background: #d4f4dd; color: #1d6d3a; }
+.adm-tag.decision.review { background: #fff3c8; color: #8a6d00; }
+
+.adm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; margin-bottom: .9rem; }
+.adm-field label {
+  display: block; font-size: .62rem; text-transform: uppercase;
+  letter-spacing: .12em; color: var(--ink-soft); margin-bottom: .25rem; font-weight: 700;
+}
+.adm-val { font-size: .9rem; font-weight: 600; color: var(--ink); line-height: 1.3; }
+.adm-val.mono { font-family: var(--mono); font-weight: 500; font-size: .82rem; }
+.adm-sub { font-size: .72rem; color: var(--ink-soft); margin-top: .15rem; }
+
+.adm-conf {
+  display: flex; align-items: center; gap: .4rem; margin-top: .35rem;
+}
+.adm-conf-bar {
+  flex: 1; height: 4px; background: #ebe5d4; border-radius: 2px; overflow: hidden;
+}
+.adm-conf-bar > span { display: block; height: 100%; transition: width .3s; }
+.adm-conf-high .adm-conf-bar > span { background: #2c7a4b; }
+.adm-conf-med .adm-conf-bar > span { background: #c19a00; }
+.adm-conf-low .adm-conf-bar > span { background: var(--lyp-red); }
+.adm-conf-num { font-family: var(--mono); font-size: .68rem; color: var(--ink-soft); min-width: 2.4rem; text-align: right; }
+
+.adm-items {
+  width: 100%; border-collapse: collapse; font-size: .82rem; margin-bottom: .8rem;
+}
+.adm-items th {
+  text-align: left; font-size: .62rem; text-transform: uppercase;
+  letter-spacing: .1em; color: var(--ink-soft); font-weight: 700;
+  padding: .35rem .5rem; border-bottom: 1px solid var(--rule);
+}
+.adm-items td {
+  padding: .45rem .5rem; border-bottom: 1px solid #ebe5d4; color: var(--ink);
+}
+.adm-items td.num { text-align: right; font-family: var(--mono); white-space: nowrap; }
+.adm-items tr:last-child td { border-bottom: none; }
+
+.adm-totales {
+  background: #fbf8f1; padding: .7rem .9rem; border-radius: 6px;
+  font-size: .85rem; color: var(--ink);
+}
+.adm-totales > div {
+  display: flex; justify-content: space-between; margin-bottom: .25rem;
+}
+.adm-totales > div > strong { font-family: var(--mono); }
+.adm-tot-final {
+  border-top: 1px solid var(--rule); padding-top: .35rem; margin-top: .35rem;
+  font-size: 1rem; font-weight: 700;
+}
+
+.adm-class-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; margin-bottom: .8rem; }
+.adm-class { padding: .6rem .8rem; background: #fbf8f1; border-radius: 6px; }
+.adm-class-prov { grid-column: 1 / -1; }
+.adm-class label {
+  display: block; font-size: .62rem; text-transform: uppercase;
+  letter-spacing: .12em; color: var(--lyp-red); margin-bottom: .25rem; font-weight: 700;
+}
+.adm-prov-id {
+  display: inline-block; margin-left: .5rem;
+  font-family: var(--mono); font-size: .68rem; color: var(--ink-soft);
+  background: #fff; padding: .1rem .4rem; border-radius: 3px;
+}
+.adm-razon { font-size: .82rem; line-height: 1.5; color: var(--ink); margin: 0; font-style: italic; }
+
+.adm-decision { background: #fbf8f1; }
+.adm-decision p { font-size: .88rem; line-height: 1.5; color: var(--ink); margin: 0 0 .9rem; }
+.adm-decision .run { width: 100%; opacity: .92; cursor: default; }
+.adm-decision .run:disabled { opacity: .92; }
+
+/* PDF modal — dark surround so the PDF page floats on the same canvas tone
+ * as the rest of the deck instead of sitting on a hard white block. */
+.adm-modal {
+  position: fixed; inset: 0; z-index: 1000;
+  background: rgba(10, 11, 16, 0.92);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex; align-items: center; justify-content: center;
+  animation: dh-fade-in .2s ease-out;
+}
+.adm-modal-inner {
+  position: relative; width: min(880px, 92vw); height: min(90vh, 1100px);
+  background: var(--bg);
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 10px; overflow: hidden;
+  box-shadow: 0 30px 80px rgba(0,0,0,.7);
+}
+.adm-modal-inner iframe {
+  width: 100%; height: 100%; border: 0; display: block;
+  background: var(--bg);
+}
+.adm-modal-close {
+  position: absolute; top: .6rem; right: .6rem; z-index: 2;
+  width: 36px; height: 36px; border-radius: 50%;
+  background: rgba(255,255,255,.08); color: #fff;
+  border: 1px solid rgba(255,255,255,.12);
+  font-size: 1.4rem; line-height: 1; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.adm-modal-close:hover { background: var(--lyp-red); border-color: var(--lyp-red); }
+
+/* Compact confidence grid in the decision stage */
+.adm-conf-grid {
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  gap: .5rem .9rem; margin-bottom: 1rem;
+}
+.adm-conf-item label {
+  display: block; font-size: .58rem;
+  text-transform: uppercase; letter-spacing: .1em;
+  color: var(--ink-soft); margin-bottom: .15rem; font-weight: 600;
+}
+.adm-conf-item .adm-conf-num { min-width: 2.2rem; }
+
+/* Asentar button — clickable mock with loading and success states */
+.adm-asentar { width: 100%; transition: background .2s ease, transform .2s ease; }
+.adm-asentar::after { content: ""; }
+.adm-asentar-loading { background: rgba(211,31,44,.55); cursor: progress; }
+.adm-asentar-loading:disabled { opacity: 1; }
+.adm-asentar-success { background: #2c7a4b; cursor: default; box-shadow: 0 6px 24px rgba(44,122,75,.35); }
+.adm-asentar-success:disabled { opacity: 1; }
+.adm-asentar-success:hover { transform: none; background: #2c7a4b; }
+
+.adm-spinner {
+  display: inline-block; width: 14px; height: 14px;
+  border: 2px solid rgba(255,255,255,.35); border-top-color: #fff;
+  border-radius: 50%; animation: adm-spin .7s linear infinite;
+  margin-right: .35rem;
+}
+@keyframes adm-spin { to { transform: rotate(360deg); } }

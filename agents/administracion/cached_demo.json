@@ -1,0 +1,76 @@
+{
+  "comprobante": {
+    "tipo": "Factura A",
+    "punto_venta": "0001",
+    "numero": "00012345",
+    "fecha": "15/04/2026",
+    "cae": "75123456789012",
+    "cae_vencimiento": "25/04/2026"
+  },
+  "emisor": {
+    "razon_social": "La Imprenta Nueva S.R.L.",
+    "cuit": "30-71234567-8",
+    "domicilio": "Av. Belgrano 1842, CABA",
+    "condicion_iva": "IVA Responsable Inscripto",
+    "ingresos_brutos": "901-234567-8"
+  },
+  "receptor": {
+    "razon_social": "Fundación Libertad y Progreso",
+    "cuit": "30-71455234-2",
+    "condicion_iva": "Exento",
+    "domicilio": "Av. Pte. Roque Sáenz Peña 628, Piso 2, CABA"
+  },
+  "items": [
+    {
+      "cantidad": 200,
+      "descripcion": "Impresión a color informe \"Reforma Tributaria 2026\" 48 pp",
+      "precio_unitario": 725,
+      "subtotal": 145000
+    },
+    {
+      "cantidad": 200,
+      "descripcion": "Encuadernación rústica con solapas",
+      "precio_unitario": 240,
+      "subtotal": 48000
+    },
+    {
+      "cantidad": 1,
+      "descripcion": "Diseño de portada y diagramación interior",
+      "precio_unitario": 35000,
+      "subtotal": 35000
+    }
+  ],
+  "totales": {
+    "subtotal": 228000,
+    "iva_21": 47880,
+    "total": 275880,
+    "moneda": "ARS"
+  },
+  "confianza": {
+    "tipo": 100,
+    "cae": 98,
+    "fecha": 100,
+    "emisor_cuit": 100,
+    "totales": 100,
+    "items": 100,
+    "categoria": 95,
+    "centro_costo": 85,
+    "proveedor_match": 100
+  },
+  "clasificacion": {
+    "categoria_gasto": "Imprenta y publicaciones",
+    "centro_costo": "Departamento de Comunicación",
+    "proveedor_match": {
+      "encontrado": true,
+      "id_contabilium": "PROV-00214",
+      "nombre": "La Imprenta Nueva S.R.L.",
+      "ultima_factura": "12/02/2026"
+    },
+    "razon": "Factura de servicios de impresión y diseño gráfico (informe sobre Reforma Tributaria 2026). La categoría \"Imprenta y publicaciones\" es directa por los servicios de impresión, encuadernación y diseño. Centro asignado a Comunicación por ser material de difusión institucional. Proveedor coincide exactamente por CUIT (30-71234567-8) con registro PROV-00214 en catálogo."
+  },
+  "decision": {
+    "accion": "carga_automatica",
+    "razon": "Confianza promedio: 97.3%. Campos críticos (CAE: 98, CUIT: 100, totales: 100) superan umbral de 95%. Proveedor identificado con match exacto. Factura tipo A con CAE válido. Receptor coincide con FLP. Matemática de totales verificada (228000 + 47880 = 275880).",
+    "requiere_revision": false
+  }
+}
