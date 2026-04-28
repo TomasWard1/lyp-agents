@@ -1,0 +1,19 @@
+[project]
+name = "lyp-agents"
+version = "0.1.0"
+description = "Workshop AI agents for Fundación Libertad y Progreso"
+requires-python = ">=3.11"
+dependencies = [
+    "beautifulsoup4>=4.12",
+    "requests>=2.31",
+    "pandas>=2.2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["agents"]
+python_files = ["test_*.py"]
