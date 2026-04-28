@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start -p 3050",
     "deploy:agents": "tsx scripts/deploy.ts",
+    "capture:economia": "tsx scripts/capture-run.ts",
     "list:agents": "tsx scripts/list.ts",
     "test": "vitest run"
   },

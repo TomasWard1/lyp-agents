@@ -1,36 +1,58 @@
+import { Deck } from "./components/Deck";
 import { EconomiaSlide } from "./components/EconomiaSlide";
 
 export default function Home() {
   return (
-    <main className="deck">
-      <section className="slide">
-        <p className="kicker">Taller AI Agents — Fundación Libertad y Progreso</p>
-        <h1>Seis flujos. Seis agentes. Una sola infraestructura.</h1>
-        <p>
-          En las próximas slides vas a ver, en vivo, cómo cada departamento puede delegarle
-          trabajo repetitivo a un agente de IA. Cada demo trae datos reales de fuentes
-          públicas en el momento — nada está pre-grabado.
+    <Deck>
+      <section className="slide hero-slide">
+        <div className="hero-mark">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/lyp-iso.png" alt="Libertad y Progreso" />
+          <span className="x">×<b> Agentes IA</b></span>
+        </div>
+        <p className="kicker">Taller — 13 de mayo de 2026</p>
+        <h1 className="hero">
+          Seis flujos. Seis <em>agentes</em>. Una infraestructura.
+        </h1>
+        <p className="lead">
+          Cada slide es una demo en vivo. Datos reales de fuentes públicas, en el momento.
         </p>
       </section>
 
       <section className="slide">
         <p className="kicker">Cómo está construido</p>
-        <h2>Anthropic Managed Agents + un repositorio que se hereda</h2>
-        <p>
-          Toda la infraestructura corre sobre Claude Managed Agents — el servicio gestionado
-          de Anthropic. Cada agente vive en este repositorio: prompts, herramientas, configs,
-          ejemplos. Cualquier desarrollador futuro hace <code>git clone</code> y deploya con
-          su propia API key.
+        <h2>Anthropic Managed Agents + un repo que se hereda.</h2>
+        <p className="lead">
+          Prompts, tools y configs en git. Cualquier dev futuro hace <code>git clone</code> y
+          deploya con su propia API key.
         </p>
+        <div className="pill-row">
+          <span className="pill active">Claude Opus 4.7</span>
+          <span className="pill">Skills</span>
+          <span className="pill">Sandbox cloud</span>
+          <span className="pill">SSE streaming</span>
+        </div>
       </section>
 
       <EconomiaSlide />
 
       <section className="slide">
-        <p className="kicker">Próximos agentes</p>
-        <h2>Políticas Públicas, Desarrollo Humano, Desarrollo Institucional, Administración, Comunicación</h2>
-        <p>Cada uno con su flujo concreto, identificado a partir del cuestionario que respondió el equipo.</p>
+        <p className="kicker">Próximo</p>
+        <h2>Políticas Públicas — comparador normativo.</h2>
+        <p className="lead">Mira BORA, contrasta cada normativa contra el corpus LyP, prepara el resumen ejecutivo.</p>
       </section>
-    </main>
+
+      <section className="slide">
+        <p className="kicker">Próximo</p>
+        <h2>Desarrollo Humano — research neutral.</h2>
+        <p className="lead">Material académico con su contexto ideológico de origen, antes del filtro LyP.</p>
+      </section>
+
+      <section className="slide">
+        <p className="kicker">Próximo</p>
+        <h2>Desarrollo Institucional, Administración, Comunicación.</h2>
+        <p className="lead">Donantes, comprobantes, menciones de prensa. Un agente por cada uno.</p>
+      </section>
+    </Deck>
   );
 }

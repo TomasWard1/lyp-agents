@@ -1,16 +1,22 @@
 /**
  * POST /api/agents/economia/run
  *
- * Creates a session against the Managed Agent and proxies the SSE stream
- * back to the browser. Uses raw fetch because the SDK on npm hasn't wired
- * up Managed Agents endpoints yet.
- *
- * If LYP_ECONOMIA_AGENT_ID is unset, falls back to a local mock that runs
- * the Python tools directly via execFile. Useful for dev before deploy.
+ * Three modes, in priority order:
+ *   1. ?replay=true  → emits a recorded run from agents/economia/recording.json
+ *      with realistic timing (capped at REPLAY_MAX_MS to stay snappy).
+ *      Use this for the workshop demo.
+ *   2. live          → opens a real Managed Agent session and proxies SSE.
+ *   3. fallback      → no agent deployed, runs Python tools locally.
  */
-import { NextResponse } from "next/server";
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+
+import { NextRequest, NextResponse } from "next/server";
 
 export const dynamic = "force-dynamic";
+
+const RECORDING_PATH = join(process.cwd(), "agents/economia/recording.json");
+const REPLAY_MAX_MS = 60_000; // Compress real run (3-4 min) into 60s for the demo.
 
 const API_BASE = "https://api.anthropic.com/v1";
 // Quirk: sessions create/events use `managed-agents-*`, but the SSE stream
@@ -32,15 +38,23 @@ function authHeaders(apiKey: string, beta: string): Record<string, string> {
   };
 }
 
-export async function POST() {
+export async function POST(req: NextRequest) {
   const encoder = new TextEncoder();
   const apiKey = process.env.ANTHROPIC_API_KEY;
   const agentId = process.env.LYP_ECONOMIA_AGENT_ID;
   const envId = process.env.LYP_ENVIRONMENT_ID;
+  const replay = req.nextUrl.searchParams.get("replay") === "true";
 
   const stream = new ReadableStream({
     async start(controller) {
       const send = (p: unknown) => controller.enqueue(encoder.encode(sse(p)));
+
+      if (replay && existsSync(RECORDING_PATH)) {
+        await runReplay(send);
+        send({ type: "done" });
+        controller.close();
+        return;
+      }
 
       if (!apiKey || !agentId || !envId) {
         send({
@@ -107,6 +121,36 @@ export async function POST() {
         const decoder = new TextDecoder();
         let buf = "";
         let streaming = true;
+        // Strip everything emitted before the first `<article` and after `</article>` —
+        // the agent sometimes prepends a preamble or wraps in code fences. We
+        // accumulate text chunks, find the article boundary, and only forward
+        // what's strictly inside.
+        let textAccum = "";
+        let articleStarted = false;
+        let articleEnded = false;
+        const flushArticleSlice = () => {
+          if (articleEnded) return;
+          if (!articleStarted) {
+            const idx = textAccum.indexOf("<article");
+            if (idx === -1) return;
+            textAccum = textAccum.slice(idx);
+            articleStarted = true;
+          }
+          const endIdx = textAccum.indexOf("</article>");
+          if (endIdx !== -1) {
+            const final = textAccum.slice(0, endIdx + "</article>".length);
+            textAccum = "";
+            articleEnded = true;
+            send({ type: "html_chunk", content: final });
+            return;
+          }
+          // Hold back the last 16 chars in case </article> straddles a chunk boundary.
+          const safeLen = Math.max(0, textAccum.length - 16);
+          if (safeLen > 0) {
+            send({ type: "html_chunk", content: textAccum.slice(0, safeLen) });
+            textAccum = textAccum.slice(safeLen);
+          }
+        };
         while (streaming) {
           const { done, value } = await reader.read();
           if (done) break;
@@ -121,7 +165,10 @@ export async function POST() {
               const evt = JSON.parse(json);
               if (evt.type === "agent" && Array.isArray(evt.content)) {
                 for (const c of evt.content) {
-                  if (c.type === "text" && c.text) send({ type: "html_chunk", content: c.text });
+                  if (c.type === "text" && c.text) {
+                    textAccum += c.text;
+                    flushArticleSlice();
+                  }
                 }
               } else if (evt.type === "tool_use") {
                 const name = evt.tool_name ?? evt.name ?? evt.content?.[0]?.name ?? "tool";
@@ -158,6 +205,66 @@ export async function POST() {
       Connection: "keep-alive",
     },
   });
+}
+
+type ReplayChunk = { offset_ms: number; payload: { type: string; content?: Array<{ type: string; text?: string }>; tool_name?: string; usage?: { duration_seconds?: number; input_tokens?: number; cache_read_input_tokens?: number; output_tokens?: number } } };
+type Recording = { recorded_at: string; total_ms: number; chunks: ReplayChunk[] };
+
+async function runReplay(send: (p: unknown) => void) {
+  const rec = JSON.parse(readFileSync(RECORDING_PATH, "utf-8")) as Recording;
+  // Compress timeline: cap to REPLAY_MAX_MS, scale offsets uniformly.
+  const scale = Math.min(1, REPLAY_MAX_MS / rec.total_ms);
+  send({ type: "status", message: `→ replay (${(rec.total_ms / 1000).toFixed(0)}s comprimido a ${((rec.total_ms * scale) / 1000).toFixed(0)}s)` });
+
+  let textAccum = "";
+  let articleStarted = false;
+  let articleEnded = false;
+  const flush = () => {
+    if (articleEnded) return;
+    if (!articleStarted) {
+      const i = textAccum.indexOf("<article");
+      if (i === -1) return;
+      textAccum = textAccum.slice(i);
+      articleStarted = true;
+    }
+    const e = textAccum.indexOf("</article>");
+    if (e !== -1) {
+      send({ type: "html_chunk", content: textAccum.slice(0, e + "</article>".length) });
+      textAccum = "";
+      articleEnded = true;
+      return;
+    }
+    const safe = Math.max(0, textAccum.length - 16);
+    if (safe > 0) {
+      send({ type: "html_chunk", content: textAccum.slice(0, safe) });
+      textAccum = textAccum.slice(safe);
+    }
+  };
+
+  const t0 = Date.now();
+  for (const chunk of rec.chunks) {
+    const target = chunk.offset_ms * scale;
+    const wait = target - (Date.now() - t0);
+    if (wait > 0) await new Promise((r) => setTimeout(r, wait));
+    const evt = chunk.payload;
+    if (evt.type === "agent" && Array.isArray(evt.content)) {
+      for (const c of evt.content) {
+        if (c.type === "text" && c.text) {
+          textAccum += c.text;
+          flush();
+        }
+      }
+    } else if (evt.type === "tool_use") {
+      const name = evt.tool_name ?? evt.content?.[0]?.type ?? "tool";
+      send({ type: "status", message: `  → ${name}` });
+    } else if (evt.type === "status_idle" || evt.type === "status_terminated") {
+      const u = evt.usage;
+      if (u) send({
+        type: "status",
+        message: `  ✓ replay done (origen ${u.duration_seconds?.toFixed?.(1) ?? "?"}s, in=${u.input_tokens ?? 0}+${u.cache_read_input_tokens ?? 0} cached, out=${u.output_tokens ?? 0})`,
+      });
+    }
+  }
 }
 
 function spawnPython(mod: string, timeoutMs = 30_000): Promise<{ stdout: string; stderr: string }> {

@@ -15,32 +15,60 @@ export function EconomiaSlide() {
 
   const srcDoc = useMemo(() => {
     if (!gacetillaHtml) return "";
-    // Sandbox the agent output in an iframe via srcdoc — same-origin reading the
-    // styles from globals via inline import. The iframe `sandbox` attr blocks
-    // scripts and any escape from this content even if the agent emitted them.
-    return `<!doctype html><html><head><meta charset="utf-8"><style>
-      body{background:#fdfbf6;color:#1a1d24;font-family:Charter,Georgia,serif;margin:0;padding:3rem 3.5rem;}
-      h1{font-size:2.2rem;margin:0 0 1.5rem;}
-      h2{font-size:1.3rem;text-transform:uppercase;letter-spacing:.04em;margin:2rem 0 .6rem;}
-      h3{font-size:1rem;text-transform:uppercase;letter-spacing:.06em;color:#c8302d;margin:1.6rem 0 .4rem;}
-      p{font-size:1.05rem;line-height:1.6;}
-      .kicker{color:#c8302d;text-transform:uppercase;letter-spacing:.18em;font-size:.8rem;font-weight:700;}
-      section.numeros ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;}
-      section.numeros li{padding:1rem;background:#f3eee2;border-left:4px solid #c8302d;}
-      section.numeros strong{display:block;font-size:1.6rem;}
-      footer .fuente{font-size:.85rem;color:#5a5d62;font-style:italic;margin-top:2rem;border-top:1px solid #d8d2c2;padding-top:.8rem;}
-      table{border-collapse:collapse;width:100%;font-size:.9rem;}
-      th,td{padding:.5rem .7rem;border-bottom:1px solid #d8d2c2;text-align:left;}
-      details{margin-top:.8rem;}
-    </style></head><body>${gacetillaHtml}</body></html>`;
+    return `<!doctype html><html><head><meta charset="utf-8">
+<style>
+:root {
+  --ink: #14161d;
+  --ink-soft: #4d5366;
+  --paper: #fbf8f1;
+  --rule: #d8cfb8;
+  --accent: #d31f2c;
+  --accent-soft: #f5e3df;
+  --up: #d31f2c;
+  --down: #2c7a4b;
+  --flat: #6f7588;
+  --serif: "Tiempos Headline", "Charter", "Iowan Old Style", Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { background: var(--paper); color: var(--ink); font-family: var(--serif); font-size: 17px; line-height: 1.55; }
+article.gacetilla { max-width: 920px; margin: 0 auto; padding: 4rem 4rem 3rem; }
+header.hero { border-top: 4px solid var(--ink); padding-top: 1.4rem; margin-bottom: 2.8rem; }
+.kicker { font-family: var(--sans); text-transform: uppercase; letter-spacing: .22em; font-size: .72rem; font-weight: 700; color: var(--accent); margin: 0 0 1rem; }
+header.hero h1 { font-family: var(--serif); font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.05; letter-spacing: -0.015em; margin: 0 0 1rem; color: var(--ink); }
+.dateline { font-family: var(--sans); font-size: .82rem; color: var(--ink-soft); margin: 0; text-transform: uppercase; letter-spacing: .1em; }
+section.kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin: 0 0 3rem; padding: 1.5rem 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.kpi { display: flex; flex-direction: column; gap: .35rem; padding: 0 .5rem; position: relative; }
+.kpi:not(:last-child)::after { content: ""; position: absolute; right: -.75rem; top: 10%; bottom: 10%; width: 1px; background: var(--rule); }
+.kpi .value { font-family: var(--serif); font-size: clamp(1.7rem, 2.5vw, 2.2rem); font-weight: 700; letter-spacing: -.02em; color: var(--ink); line-height: 1; }
+.kpi .label { font-family: var(--sans); font-size: .78rem; color: var(--ink-soft); text-transform: uppercase; letter-spacing: .08em; margin-top: .25rem; }
+.kpi .trend { font-family: var(--sans); font-size: .82rem; font-weight: 600; margin-top: .35rem; }
+.kpi .trend.up { color: var(--up); }
+.kpi .trend.down { color: var(--down); }
+.kpi .trend.flat { color: var(--flat); }
+section.lead, section.sepa-block, section.tesoro-block { margin: 0 0 2.2rem; padding-top: 1.4rem; border-top: 1px solid var(--rule); }
+section h2 { font-family: var(--sans); font-size: .82rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; color: var(--accent); margin: 0 0 .9rem; }
+section p { margin: 0 0 1rem; color: var(--ink); }
+section p strong { font-weight: 700; background: linear-gradient(transparent 60%, var(--accent-soft) 60%); padding: 0 .12em; }
+table.movers { width: 100%; border-collapse: collapse; font-family: var(--sans); font-size: .9rem; margin-top: .8rem; }
+table.movers th { text-align: left; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; font-size: .7rem; color: var(--ink-soft); padding: .5rem .8rem; border-bottom: 1px solid var(--rule); }
+table.movers td { padding: .65rem .8rem; border-bottom: 1px solid #ebe5d4; }
+table.movers td.up { color: var(--up); font-weight: 700; }
+table.movers td.down { color: var(--down); font-weight: 700; }
+aside.nota { margin-top: 2rem; padding: 1rem 1.2rem; background: #fff7d6; border-left: 3px solid #c19a00; font-family: var(--sans); font-size: .85rem; color: #6c5500; }
+footer { margin-top: 3rem; padding-top: 1.2rem; border-top: 1px solid var(--rule); }
+footer .fuente { font-family: var(--sans); font-size: .78rem; color: var(--ink-soft); font-style: italic; margin: 0; }
+</style></head><body>${gacetillaHtml}</body></html>`;
   }, [gacetillaHtml]);
 
-  async function runAgent() {
+  async function runAgent(replay = false) {
     setRunning(true);
     setStatus([]);
     setGacetillaHtml("");
 
-    const res = await fetch("/api/agents/economia/run", { method: "POST" });
+    const url = replay ? "/api/agents/economia/run?replay=true" : "/api/agents/economia/run";
+    const res = await fetch(url, { method: "POST" });
     if (!res.body) {
       setStatus((s) => [...s, "✗ no stream"]);
       setRunning(false);
@@ -76,35 +104,40 @@ export function EconomiaSlide() {
 
   return (
     <section className="slide">
-      <p className="kicker">Agente 1 — Economía</p>
-      <h1>De datos crudos a borrador de gacetilla, en vivo.</h1>
-      <p>
-        Click en el botón. El agente le pega a BCRA, INDEC, SEPA y a la página del Tesoro;
-        detecta anomalías y compone un borrador de gacetilla siguiendo el formato editorial
-        del equipo. El resultado aparece debajo, formateado como saldría a publicación.
-      </p>
+      <p className="kicker">Agente 01 — Economía</p>
+      <h1 className="hero">
+        Datos crudos a borrador <em>en vivo</em>.
+      </h1>
 
-      <div className="card">
-        <button className="run" onClick={runAgent} disabled={running}>
-          {running ? "Corriendo agente..." : "Ejecutar agente Economía"}
-        </button>
+      <div className="runner">
+        <p className="lead">
+          BCRA · INDEC · SEPA · Tesoro. Anomalías y composición editorial en formato LyP.
+        </p>
+        <div style={{ display: "flex", gap: ".7rem", flexWrap: "wrap" }}>
+          <button className="run" onClick={() => runAgent(true)} disabled={running}>
+            {running ? "Corriendo..." : "Ejecutar (demo)"}
+          </button>
+          <button
+            className="run"
+            onClick={() => runAgent(false)}
+            disabled={running}
+            style={{ background: "transparent", color: "var(--ink-soft)", boxShadow: "none", border: "1px solid var(--rule)" }}
+          >
+            Live
+          </button>
+        </div>
         {status.length > 0 && <div className="status">{status.join("\n")}</div>}
       </div>
 
       {srcDoc && (
-        <iframe
-          title="Borrador de gacetilla"
-          sandbox=""
-          srcDoc={srcDoc}
-          style={{
-            width: "100%",
-            height: "1100px",
-            marginTop: "2rem",
-            border: 0,
-            borderRadius: 8,
-            boxShadow: "0 30px 80px rgba(0,0,0,.45)",
-          }}
-        />
+        <div className="output-frame">
+          <iframe
+            title="Borrador de gacetilla"
+            sandbox=""
+            srcDoc={srcDoc}
+            style={{ width: "100%", height: "70vh", border: 0, display: "block" }}
+          />
+        </div>
       )}
     </section>
   );
