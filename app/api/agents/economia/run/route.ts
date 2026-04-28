@@ -16,7 +16,7 @@ import { NextRequest, NextResponse } from "next/server";
 export const dynamic = "force-dynamic";
 
 const RECORDING_PATH = join(process.cwd(), "agents/economia/recording.json");
-const REPLAY_MAX_MS = 60_000; // Compress real run (3-4 min) into 60s for the demo.
+const REPLAY_MAX_MS = 10_000; // Compress real run (3-4 min) into 10s for the demo.
 
 const API_BASE = "https://api.anthropic.com/v1";
 // Quirk: sessions create/events use `managed-agents-*`, but the SSE stream
