@@ -43,15 +43,23 @@ def main() -> int:
                         help="Use the curated set of 2024 reform normas instead of today's BORA")
     args = parser.parse_args()
 
+    def progress(msg: str) -> None:
+        # stderr is consumed by the Next.js route as live status updates.
+        print(f"PROGRESS\t{msg}", file=sys.stderr, flush=True)
+
+    progress("Buscando decretos en el Boletín Oficial…")
     if args.demo:
         normas = fetch_demo_normas()
     else:
         normas = discover_recent_normas(limit=args.limit, with_body=True)
+    progress(f"Recuperados {len(normas)} decretos. Cruzando con el corpus LyP…")
+
     cards = []
-    for n in normas:
+    for i, n in enumerate(normas, 1):
         if n.get("fetch_error"):
             cards.append(_card(n, []))
             continue
+        progress(f"Analizando {n.get('tipo','')} {n.get('numero','')} ({i}/{len(normas)})…")
         matches = match_norma_against_corpus(n, top_k=args.top_k)
         cards.append(_card(n, matches))
 

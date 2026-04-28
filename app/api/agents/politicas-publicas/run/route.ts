@@ -122,12 +122,28 @@ async function runReplay(send: (p: unknown) => void) {
 }
 
 async function runLocalFallback(send: (p: unknown) => void) {
-  send({ type: "status", message: "Buscando los decretos de hoy…" });
-  const { execFile } = await import("node:child_process");
-  const stdout = await new Promise<string>((res, rej) => {
-    execFile(".venv/bin/python", ["-m", "agents.politicas_publicas.tools.run_pp", "--demo", "--top-k", "3"],
-      { timeout: 240_000, maxBuffer: 32 * 1024 * 1024 },
-      (err, stdout) => err ? rej(err) : res(stdout));
+  const { spawn } = await import("node:child_process");
+  const stdout = await new Promise<string>((resolve, reject) => {
+    const child = spawn(
+      ".venv/bin/python",
+      ["-m", "agents.politicas_publicas.tools.run_pp", "--demo", "--top-k", "3"],
+      { timeout: 240_000 },
+    );
+    let out = "";
+    let err = "";
+    child.stdout.on("data", (c) => { out += c.toString(); });
+    child.stderr.on("data", (c) => {
+      err += c.toString();
+      // Forward `PROGRESS\t...` lines from run_pp.py as live status events.
+      const lines = err.split("\n");
+      err = lines.pop() ?? "";
+      for (const line of lines) {
+        const m = line.match(/^PROGRESS\t(.+)$/);
+        if (m) send({ type: "status", message: m[1] });
+      }
+    });
+    child.on("error", reject);
+    child.on("exit", (code) => code === 0 ? resolve(out) : reject(new Error(`exit ${code}\n${err}`)));
   });
   send({ type: "status", message: "Listo." });
   try {
