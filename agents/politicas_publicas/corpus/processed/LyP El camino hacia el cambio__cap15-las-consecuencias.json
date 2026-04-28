@@ -1,0 +1,71 @@
+{
+  "id": "lyp-consecuencias-reformas-agropecuarias-industriales",
+  "titulo": "Las Consecuencias: Reformas del Sector Agropecuario e Industrial",
+  "fecha": "2024",
+  "autores": [
+    "Fundación Libertad y Progreso"
+  ],
+  "tema_principal": "economia",
+  "subtemas": [
+    "politica agricola",
+    "retenciones a exportaciones",
+    "regimenes de promocion industrial",
+    "aranceles a importaciones",
+    "derechos de propiedad"
+  ],
+  "tipo_documento": "libro",
+  "resumen_ejecutivo": "El capítulo analiza el estancamiento económico argentino desde 2011, atribuido a penalidades en sectores agropecuario e industrial. Propone eliminar retenciones a exportaciones, aranceles proteccionistas y regímenes de promoción industrial para liberar el potencial de crecimiento. Incluye análisis comparativo con Brasil y propuestas de reforma tributaria y comercial.",
+  "propuestas_clave": [
+    "Eliminar progresivamente las retenciones a exportaciones agropecuarias, comenzando con reducción a 20-25% en soja y menor a 5% en trigo y maíz.",
+    "Eliminar o reducir significativamente los impuestos distorsivos de Ingresos Brutos y Sellos mediante coordinación fiscal entre Nación y provincias.",
+    "Suprimir los regímenes de promoción industrial, respetando derechos adquiridos y con gradualidad en Tierra del Fuego.",
+    "Establecer una tasa de aranceles uniforme y baja para desincentivar el lobby y permitir competencia internacional.",
+    "Reducir el arancel NMF promedio de 14,5% a niveles comparables con países desarrollados (3,7-6%).",
+    "Implementar reforma financiera que incremente créditos disponibles para el sector agropecuario e industrial.",
+    "Establecer Derechos de Propiedad claros como base para una Ecología de Mercado funcional."
+  ],
+  "argumentos_centrales": "Argentina presenta un crecimiento de producción de soja del 150% en 25 años versus 388% en Brasil, evidenciando el daño de las penalidades tributarias y regulatorias. Las retenciones a exportaciones y regímenes promocionales generan distorsiones que protegen selectivamente a ciertos sectores, creando artificialidad económica (ejemplo: televisores importados desarmados a Tierra del Fuego). El sector agropecuario podría generar 40 mil millones USD adicionales en exportaciones y un millón de empleos si se eliminan estas trabas. La propuesta se fundamenta en que solo Argentina e India poseen políticas contra el productor, mientras que la OCDE subsidia el sector. La ecología de mercado requiere derechos de propiedad establecidos para que actores privados internalicen costos y beneficios ambientales a largo plazo.",
+  "keywords": [
+    "retenciones a exportaciones",
+    "aranceles importacion",
+    "arancel nacion mas favorecida",
+    "regimenes promocion industrial",
+    "tierra del fuego",
+    "gasto tributario",
+    "ingresos brutos",
+    "impuesto sellos",
+    "tasa proteccion efectiva",
+    "tasa asistencia fiscal",
+    "derechos de propiedad",
+    "competitividad agricola",
+    "politica comercial",
+    "desregulacion",
+    "reforma tributaria",
+    "equilibrio fiscal",
+    "seguridad juridica",
+    "inversión productiva",
+    "ecologia mercado"
+  ],
+  "instrumentos_juridicos": [
+    "ley",
+    "decreto",
+    "reforma tributaria"
+  ],
+  "destinatarios": [
+    "min_economia",
+    "min_agricultura",
+    "congreso",
+    "poder_ejecutivo",
+    "afip",
+    "bcra"
+  ],
+  "fuente_pdf": "corpus/raw/LyP El camino hacia el cambio.pdf",
+  "origen_capitulo": {
+    "numero": 15,
+    "titulo": "Las Consecuencias",
+    "paginas": [
+      213,
+      230
+    ]
+  }
+}

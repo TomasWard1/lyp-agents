@@ -1,0 +1,76 @@
+{
+  "id": "lyp-politicas-publicas-sector-industrial-salud",
+  "titulo": "El Rol De Las Políticas Públicas",
+  "fecha": "2024",
+  "autores": [
+    "Fundación Libertad y Progreso",
+    "Eduardo Filgueira Lima"
+  ],
+  "tema_principal": "desregulacion",
+  "subtemas": [
+    "derechos de propiedad",
+    "promoción industrial",
+    "aranceles",
+    "logística",
+    "política de medicamentos",
+    "seguros de salud"
+  ],
+  "tipo_documento": "libro",
+  "resumen_ejecutivo": "Capítulo que aborda el rol del Estado en garantizar derechos de propiedad y eliminar regulaciones que bloquean emprendimiento. Propone reformas al sector industrial mediante eliminación de regímenes de promoción, reducción de aranceles NMF, disminución de costos logísticos y desregulación ambiental. En salud, analiza avances en política de medicamentos, receta electrónica y seguros, pero señala deficiencias en implementación de seguros provinciales, reforma del PAMI, agencia de evaluación de tecnologías y modernización del Ministerio.",
+  "propuestas_clave": [
+    "Definir y garantizar derechos de propiedad sobre tierras para incentivar conservación privada de recursos naturales.",
+    "Eliminar regímenes de promoción industrial inmediatamente, excepto minería, MiPyME y Economía del Conocimiento que requieren eliminación gradual.",
+    "Reducir arancel de Nación Más Favorecida del 14,5% al 9% y establecer alícuota uniforme para todas las industrias.",
+    "Reducir costos logísticos de importación en 51%, desde US$ 819 a US$ 399 por contenedor de 40 pies para equipararse al promedio regional.",
+    "Incentivar y acordar desarrollo de seguros de salud provinciales con posibilidad de financiamiento parcial desde la Nación.",
+    "Transformar PAMI en Obra Social Nacional como agente del seguro de salud bajo control de la Superintendencia de Servicios de Salud.",
+    "Crear Agencia Nacional de Evaluación de Tecnologías Sanitarias independiente para actualizar PMO, generar protocolos clínicos y definir patologías de excepción.",
+    "Desarticular Fondo Solidario de Redistribución de la SSSalud para convertirlo en reaseguro nacional para patologías de excepción."
+  ],
+  "argumentos_centrales": "En política industrial, el documento sostiene que los aranceles NMF argentinos (14,5%) son sustancialmente superiores al promedio regional (9%), limitando competitividad e inversión extranjera. Los costos logísticos de Argentina (US$ 819) prácticamente duplican los regionales (US$ 420), constituyendo barrera para atraer inversión directa. La definición clara de derechos de propiedad sobre tierras, combinada con eliminación de regulaciones estatales paralizantes, crearía incentivos para emprendimiento ambiental privado. En salud, advierte sobre inmovilismo del Ministerio a pesar de avances coyunturales en receta electrónica y medicamentos genéricos. Identifica como pendiente estructural la falta de seguros provinciales, la ausencia de reforma sustantiva del PAMI (dependencia política, baja eficiencia, cautividad de afiliados), la inexistencia de agencia de evaluación de tecnologías sanitarias y la necesidad de modernizar la Superintendencia de Servicios de Salud mediante reducción de cargos jerárquicos.",
+  "keywords": [
+    "derechos de propiedad",
+    "arancel nación más favorecida",
+    "arancel uniforme",
+    "promoción industrial",
+    "costos logísticos",
+    "importaciones",
+    "inversión extranjera directa",
+    "competitividad",
+    "recurso naturales",
+    "conservación privada",
+    "seguros de salud provinciales",
+    "pami",
+    "obra social nacional",
+    "superintendencia servicios salud",
+    "agencia evaluación tecnologías",
+    "pmo cobertura médica obligatoria",
+    "fondo solidario redistribución",
+    "patologías excepción",
+    "receta electrónica",
+    "medicamentos genéricos"
+  ],
+  "instrumentos_juridicos": [
+    "ley",
+    "decreto",
+    "resolucion"
+  ],
+  "destinatarios": [
+    "congreso",
+    "poder_ejecutivo",
+    "min_economia",
+    "min_salud",
+    "bcra",
+    "superintendencia_servicios_salud",
+    "pami"
+  ],
+  "fuente_pdf": "corpus/raw/LyP El camino hacia el cambio.pdf",
+  "origen_capitulo": {
+    "numero": 16,
+    "titulo": "El Rol De Las Políticas Públicas",
+    "paginas": [
+      231,
+      244
+    ]
+  }
+}

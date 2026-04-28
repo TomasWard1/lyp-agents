@@ -1,0 +1,75 @@
+{
+  "id": "energias-renovables-lyp-2024",
+  "titulo": "Las Energías Renovables: Eólica, Solar, Hidroeléctrica e Hidrógeno",
+  "fecha": "2024",
+  "autores": [
+    "Fundación Libertad y Progreso"
+  ],
+  "tema_principal": "energia",
+  "subtemas": [
+    "energías renovables",
+    "transición energética",
+    "infraestructura eléctrica",
+    "hidrógeno verde y azul",
+    "regulación energética"
+  ],
+  "tipo_documento": "libro",
+  "resumen_ejecutivo": "Capítulo que propone maximizar el potencial de recursos renovables de Argentina (eólica, solar, hidroeléctrica, hidrógeno verde y azul) para alcanzar neutralidad de carbono. Enfatiza la necesidad de modernizar infraestructuras de distribución, establecer un marco regulatorio predecible y estable que atraiga inversión privada, sin cambios arbitrarios entre gobiernos.",
+  "propuestas_clave": [
+    "Maximizar la utilización de recursos renovables: eólica en el sur, solar en el norte, hidroeléctrica en ríos de gran caudal.",
+    "Desarrollar hidrógeno verde mediante electrólisis del agua y hidrógeno azul a partir del gas natural de Vaca Muerta con captura de carbono.",
+    "Modernizar y actualizar infraestructuras de distribución eléctrica para conectar nuevos parques y centrales con centros de transformación y urbanos.",
+    "Establecer un marco regulatorio claro, predecible y estable que no varíe con cambios de gobierno y que permita libertad de innovación.",
+    "Fortalecer institucionalidad del sector energético con reglas de juego claras que brinden previsibilidad a inversores.",
+    "Expandir RIGI u instrumentos similares para garantizar seguridad jurídica en proyectos de energías renovables.",
+    "Posicionar a Argentina como líder global en energías renovables para abrir mercados de exportación de tecnología.",
+    "Garantizar que la transición energética promueva desarrollo económico federal sin restricciones, impuestos ni prohibiciones innecesarias."
+  ],
+  "argumentos_centrales": "Argentina posee dotaciones naturales excepcionales para la transición energética: potencial eólico en Patagonia, solar en NOA, hidroeléctrico en múltiples cuencas, y gas natural en Vaca Muerta. El documento sostiene que esta transición no es solo cumplimiento de agendas climáticas globales, sino oportunidad de crecimiento económico y liderazgo tecnológico. Sin embargo, requiere institucionalidad robusta: reglas de juego claras que no cambien con gobiernos, previsibilidad para inversores privados, y libertad para innovación. Argumenta que el RIGI es un paso pero insuficiente. La transición debe impulsarse por libertad y mercado, no por restricciones regulatorias que desincentiven inversión.",
+  "keywords": [
+    "energías renovables",
+    "transición energética",
+    "neutralidad de carbono",
+    "energía eólica",
+    "energía solar",
+    "hidroeléctrica",
+    "hidrógeno verde",
+    "hidrógeno azul",
+    "captura de carbono",
+    "infraestructura eléctrica",
+    "distribución de energía",
+    "parques renovables",
+    "marco regulatorio energético",
+    "previsibilidad inversora",
+    "RIGI",
+    "seguridad jurídica",
+    "Vaca Muerta",
+    "electrólisis",
+    "gas natural",
+    "desarrollo federal energético"
+  ],
+  "instrumentos_juridicos": [
+    "ley",
+    "decreto",
+    "resolucion",
+    "régimen de inversiones"
+  ],
+  "destinatarios": [
+    "min_economia",
+    "min_ambiente",
+    "congreso",
+    "poder_ejecutivo",
+    "secretaria_energia",
+    "cammesa",
+    "organismos_reguladores_energia"
+  ],
+  "fuente_pdf": "corpus/raw/LyP El camino hacia el cambio.pdf",
+  "origen_capitulo": {
+    "numero": 13,
+    "titulo": "Las Energías Renovables:",
+    "paginas": [
+      195,
+      204
+    ]
+  }
+}

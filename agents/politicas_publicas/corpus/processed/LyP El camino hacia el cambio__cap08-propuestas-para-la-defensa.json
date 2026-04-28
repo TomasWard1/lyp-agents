@@ -1,0 +1,77 @@
+{
+  "id": "lyp-propuestas-defensa-argentina",
+  "titulo": "Propuestas para la Defensa Argentina",
+  "fecha": "2024",
+  "autores": [
+    "Fundación Libertad y Progreso"
+  ],
+  "tema_principal": "seguridad",
+  "subtemas": [
+    "defensa nacional",
+    "fuerzas armadas",
+    "presupuesto militar",
+    "reestructuración ministerial",
+    "tecnología militar",
+    "ciberdefensa"
+  ],
+  "tipo_documento": "capitulo_libro",
+  "resumen_ejecutivo": "El capítulo propone una estrategia integral de defensa nacional basada en vigilancia, control y disuasión. Plantea incrementar el presupuesto de defensa del 0.47% al 0.9% del PBI, reestructurar el Ministerio de Defensa para mayor eficiencia, modernizar tecnológicamente las Fuerzas Armadas aprovechando la asociación con OTAN, y reorientar Fabricaciones Militares hacia la producción de municiones y materiales básicos.",
+  "propuestas_clave": [
+    "Elevar el presupuesto para Defensa del 0.47% al 0.9% del PBI, manteniendo el 1% del FONDEF para modernización",
+    "Reestructurar el Ministerio de Defensa eliminando el Gabinete de Asesores, transfiriendo auditoría interna a SIGEN, y unificando funciones administrativas",
+    "Transformar el Servicio Hidrográfico Nacional en ente autárquico independiente del Ministerio",
+    "Establecer asociaciones público-privadas con universidades nacionales e institutos científicos para programas de desarrollo tecnológico y capacitación",
+    "Priorizar adquisición de tecnología militar moderna (F-16, submarinos Scorpene, vehículos Pandur) en el marco de asociación OTAN Global Partner",
+    "Reorientar Fabricaciones Militares hacia producción de municiones, pólvora y materiales básicos con capacidad de exportación",
+    "Desarrollar capacidades en ciberdefensa, sistemas de drones autónomos y municiones inteligentes con enfoque de corto y largo plazo",
+    "Modificar la doctrina militar y cultura organizacional para adaptarse a nuevas tecnologías mediante entrenamientos con fuerzas occidentales de máxima calidad"
+  ],
+  "argumentos_centrales": "Argentina enfrenta vulnerabilidades críticas en defensa derivadas de décadas de desfinanciamiento y equipamiento obsoleto. El presupuesto actual (0.47% del PBI) es extremadamente bajo, impidiendo ejercitación, mantenimiento y modernización. La estrategia propuesta integra defensa exterior y seguridad interior bajo una doctrina de vigilancia y disuasión. Las hipótesis de conflicto latentes incluyen Malvinas, delimitación marítima con Chile, cuestiones antárticas, posible conflicto con Bolivia e influencia de actores no estatales terroristas y narcocriminales. La modernización tecnológica aprovechará la posición de Argentina como OTAN Global Partner para acceso a armamento avanzado, mientras Fabricaciones Militares se enfoca en insumos básicos que sí puede producir eficientemente. La reestructuración ministerial elimina redundancias administrativas para mayor eficiencia operativa. Estos cambios requieren visión de política de Estado transversal a gobiernos sucesivos.",
+  "keywords": [
+    "defensa nacional",
+    "fuerzas armadas",
+    "presupuesto militar",
+    "ministerio de defensa",
+    "reestructuración organizacional",
+    "modernización tecnológica",
+    "ciberdefensa",
+    "fabricaciones militares",
+    "municiones",
+    "armamento",
+    "otan",
+    "global partner",
+    "estrategia de seguridad",
+    "hipótesis de conflicto",
+    "malvinas",
+    "antártida",
+    "soberanía territorial",
+    "disuasión",
+    "vigilancia",
+    "control",
+    "drones",
+    "sistemas de armas",
+    "inteligencia militar",
+    "doctrina militar"
+  ],
+  "instrumentos_juridicos": [
+    "decreto",
+    "ley",
+    "resolucion"
+  ],
+  "destinatarios": [
+    "ministerio_defensa",
+    "poder_ejecutivo",
+    "congreso",
+    "estado_mayor_conjunto",
+    "fuerzas_armadas"
+  ],
+  "fuente_pdf": "corpus/raw/LyP El camino hacia el cambio.pdf",
+  "origen_capitulo": {
+    "numero": 8,
+    "titulo": "Propuestas Para La Defensa",
+    "paginas": [
+      98,
+      108
+    ]
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "id": "lyp-caso-argentino-cambio-paradigma",
+  "titulo": "El Caso Argentino: Del estancamiento y las crisis recurrentes a un cambio de paradigma",
+  "fecha": "2024",
+  "autores": [
+    "Fundación Libertad y Progreso"
+  ],
+  "tema_principal": "reforma_estado",
+  "subtemas": [
+    "equilibrio fiscal",
+    "desregulación económica",
+    "reforma laboral",
+    "política monetaria",
+    "reducción del gasto público"
+  ],
+  "tipo_documento": "libro",
+  "resumen_ejecutivo": "Capítulo inaugural del libro 'El camino hacia el cambio' que analiza la crisis económica argentina histórica desde 1930 hasta 2024. Evalúa el primer año de gestión de Javier Milei bajo el marco de reformas propuesto por la Fundación Libertad y Progreso, destacando logros en equilibrio fiscal, control inflacionario y desregulación, mientras identifica desafíos estructurales pendientes.",
+  "propuestas_clave": [
+    "Mantener el equilibrio fiscal mediante reducción sostenida del gasto público estructural, sustituyendo recortes reversibles por reducciones definitivas.",
+    "Continuar desregulación económica y libertad empresarial, eliminando restricciones que afecten inversión y comercio exterior.",
+    "Impulsar reforma laboral y sindical para desmantelar estructura corporativa y mejorar mercado de trabajo.",
+    "Implementar reforma previsional que reduzca presión fiscal y asegure sustentabilidad del sistema.",
+    "Completar privatizaciones de empresas y organismos estatales ineficientes.",
+    "Reformar sistema tributario y coparticipación federal de impuestos para descentralizar y mejorar eficiencia.",
+    "Avanzar en reforma judicial y política (eliminación de lista sábana) para fortalecer institucionalidad.",
+    "Reducir gasto público nacional a 28% del PBI en consonancia con Pacto de Mayo."
+  ],
+  "argumentos_centrales": "El documento sostiene que Argentina sufrió décadas de estancamiento relativo desde 1930 causado por políticas estatistas, proteccionistas y populistas iniciadas bajo Perón. Esto generó déficit fiscal crónico, inflación recurrente, deuda pública insostenible y pérdida de competitividad. El primer año de Milei (2023-2024) logró resultados económicos significativos: equilibrio fiscal primario, reducción de inflación de 211% a 117%, saneamiento del Banco Central, eliminación de restricciones cambiarias y recuperación económica en forma de V. Sin embargo, aproximadamente un tercio de las reducciones de gasto son reversibles, requiriendo reformas estructurales profundas (laboral, previsional, tributaria, judicial) para consolidar cambios y eliminar la 'república corporativa'. El análisis sostiene que las medidas implementadas responden a diagnósticos correctos de la Fundación Libertad y Progreso, aunque advierte que la debilidad parlamentaria del gobierno y tensiones institucionales representan riesgos para la continuidad de las reformas.",
+  "keywords": [
+    "equilibrio fiscal",
+    "déficit público",
+    "inflación",
+    "desregulación",
+    "reforma laboral",
+    "reforma previsional",
+    "gasto público",
+    "tipo de cambio",
+    "banco central",
+    "deuda pública",
+    "impuesto país",
+    "retenciones exportación",
+    "monotributo",
+    "subsidios",
+    "privatización",
+    "coparticipación federal",
+    "cajas jubilatorias",
+    "corporativismo sindical",
+    "apertura económica",
+    "política monetaria"
+  ],
+  "instrumentos_juridicos": [
+    "decreto",
+    "ley",
+    "reforma constitucional"
+  ],
+  "destinatarios": [
+    "congreso",
+    "poder_ejecutivo",
+    "min_economia",
+    "bcra",
+    "min_trabajo",
+    "afip",
+    "provincias",
+    "municipios"
+  ],
+  "fuente_pdf": "corpus/raw/LyP El camino hacia el cambio.pdf",
+  "origen_capitulo": {
+    "numero": 2,
+    "titulo": "El Caso Argentino",
+    "paginas": [
+      3,
+      24
+    ]
+  }
+}

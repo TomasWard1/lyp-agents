@@ -1,0 +1,72 @@
+{
+  "id": "nuevo-arancel-externo-comun",
+  "titulo": "Nuevo Arancel Externo Común",
+  "fecha": "2024",
+  "autores": [
+    "Fundación Libertad y Progreso"
+  ],
+  "tema_principal": "comercio_exterior",
+  "subtemas": [
+    "arancel externo común",
+    "mercosur",
+    "acuerdos comerciales internacionales",
+    "desregulación comercial",
+    "barreras arancelarias"
+  ],
+  "tipo_documento": "libro",
+  "resumen_ejecutivo": "El capítulo propone la reforma del Arancel Externo Común del Mercosur, cuyo promedio de 14% es casi 5 veces superior al de economías desarrolladas. Argentina debe impulsar reducción unilateral de aranceles, negociar acuerdos comerciales ambiciosos con principales mercados mundiales, y desregular el comercio exterior eliminando trámites burocráticos innecesarios para mejorar competitividad.",
+  "propuestas_clave": [
+    "Reducir unilateralmente el Arancel Externo Común del Mercosur en línea con estándares internacionales.",
+    "Impulsar reforma del AEC en negociaciones con Brasil, Uruguay y Paraguay para convergencia hacia niveles más bajos.",
+    "Negociar acuerdos de libre comercio con principales mercados mundiales: Unión Europea, Estados Unidos, China, Sudeste Asiático.",
+    "Modernizar acuerdos comerciales existentes con disciplinas de competencia, comercio digital y medio ambiente.",
+    "Eliminar los 15 regímenes especiales de comercio exterior que generan discriminación y corrupción.",
+    "Digitalizar completamente los trámites de comercio exterior mediante la Ventanilla Única de Comercio Exterior.",
+    "Rediseñar regulaciones sobre comercio exterior evitando superposiciones entre organismos públicos.",
+    "Integrar a Argentina en redes de acuerdos comerciales que coberture al menos 80% del mercado mundial."
+  ],
+  "argumentos_centrales": "El Mercosur mantiene aranceles entre los más altos globalmente (promedio 14%) mientras economías desarrolladas aplican 2.4-5.4%. Brasil y Uruguay han avanzado unilateralmente en rebajas ante el estancamiento negociador. Argentina obstaculiza reformas del bloque generando tensiones diplomáticas (caso Uruguay-China). Otros países sudamericanos tienen redes de acuerdos que alcanzan 70-88% del mercado mundial, mientras Mercosur cubre menos del 30%. La desregulación es esencial: existen 15 regímenes especiales que crean discriminación, corrupción y costos innecesarios. Un comercio más abierto requiere reducción de aranceles, eliminación de barreras burocráticas y digitalización de trámites, integrado a estabilidad macroeconómica.",
+  "keywords": [
+    "arancel externo común",
+    "mercosur",
+    "barrera arancelaria",
+    "arancel nación más favorecida",
+    "liberalización comercial",
+    "acuerdo comercial",
+    "libre comercio",
+    "protocolo ouro preto",
+    "tratado comercial",
+    "desregulación",
+    "ventanilla única comercio exterior",
+    "régimen especial comercio",
+    "drawback",
+    "comercio exterior",
+    "importación",
+    "exportación",
+    "competitividad",
+    "integración comercial",
+    "aranceles preferenciales"
+  ],
+  "instrumentos_juridicos": [
+    "ley",
+    "decreto",
+    "tratado",
+    "protocolo"
+  ],
+  "destinatarios": [
+    "min_economia",
+    "cancilleria",
+    "congreso",
+    "poder_ejecutivo",
+    "mercosur"
+  ],
+  "fuente_pdf": "corpus/raw/LyP El camino hacia el cambio.pdf",
+  "origen_capitulo": {
+    "numero": 11,
+    "titulo": "Nuevo Arancel Externo Común",
+    "paginas": [
+      161,
+      176
+    ]
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "id": "reforma-sistema-salud-cobertura-universal",
+  "titulo": "Propuestas de Reforma del Sistema de Salud: Cobertura Universal y Reorganización Institucional",
+  "fecha": "2023",
+  "autores": [
+    "Fundación Libertad y Progreso"
+  ],
+  "tema_principal": "salud",
+  "subtemas": [
+    "cobertura universal",
+    "aseguramiento",
+    "reorganización institucional",
+    "política de medicamentos",
+    "evaluación de tecnologías"
+  ],
+  "tipo_documento": "libro",
+  "resumen_ejecutivo": "Fundación Libertad y Progreso presenta un conjunto de propuestas para reformar el sistema de salud argentino enfocadas en lograr cobertura universal incorporando 18 mil personas no aseguradas, transformar estructuralmente instituciones clave como PAMI y SSalud, y modernizar el Ministerio de Salud. Las reformas buscan optimizar la gestión del aseguramiento y crear agencias especializadas en evaluación de tecnologías y patologías excepcionales.",
+  "propuestas_clave": [
+    "Incorporar al aseguramiento a más de 18 mil personas no aseguradas en acuerdo con las provincias para lograr cobertura universal",
+    "Transformar el PAMI en un agente del Seguro de Salud",
+    "Transformar la SSSalud en la Agencia Nacional del Seguro de Salud",
+    "Crear una Agencia de Evaluación de Tecnologías de salud independiente",
+    "Desarrollar una política nacional de medicamentos",
+    "Transformar el Fondo de Solidaridad y Redistribución (FSR) en el Seguro Nacional para Patologías de Excepción",
+    "Modernizar el Ministerio de Salud"
+  ],
+  "argumentos_centrales": "Fundación Libertad y Progreso considera que las reformas de fondo en salud son necesarias para modernizar el sistema y mejorar la cobertura. El capítulo reconoce que durante el primer año de gestión se abordaron problemas urgentes, pero las reformas estructurales quedan pendientes. El documento enfatiza que los procesos de cambio son dinámicos y que la división de poderes impone límites, pero destaca el impulso reformador como un rasgo positivo del gobierno que debe profundizarse para consolidar la prosperidad.",
+  "keywords": [
+    "cobertura universal",
+    "aseguramiento",
+    "pami",
+    "seguro de salud",
+    "ssalud",
+    "agencia nacional",
+    "fondo de solidaridad",
+    "patologías excepcionales",
+    "medicamentos",
+    "tecnologías sanitarias",
+    "ministerio de salud",
+    "reforma sanitaria",
+    "provincialización",
+    "política farmacéutica",
+    "gestión sanitaria",
+    "afiliación",
+    "prestadores"
+  ],
+  "instrumentos_juridicos": [
+    "ley",
+    "decreto"
+  ],
+  "destinatarios": [
+    "ministerio_salud",
+    "pami",
+    "congreso",
+    "poder_ejecutivo",
+    "gobiernos_provinciales"
+  ],
+  "fuente_pdf": "corpus/raw/LyP El camino hacia el cambio.pdf",
+  "origen_capitulo": {
+    "numero": 17,
+    "titulo": "Los Puntos Que Habíamos Propuesto Eran:",
+    "paginas": [
+      245,
+      248
+    ]
+  }
+}
