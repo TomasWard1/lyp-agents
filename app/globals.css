@@ -207,23 +207,41 @@ button.run:hover::after { transform: translateX(4px); }
   display: block;
 }
 
-/* When the Economía slide is showing the result, we collapse the chrome and
- * give the iframe almost the entire slide. */
-section.economia-slide.with-result {
-  padding: 3vh 4vw;
+/* Economía slide: split layout — controls left, result right. Always visible
+ * so the audience sees the agent build the report next to the call-to-action. */
+section.economia-slide.split {
+  display: grid;
+  grid-template-columns: minmax(360px, 38%) 1fr;
+  gap: 3vw;
+  align-items: stretch;
+  padding: 6vh 5vw;
 }
-section.economia-slide.with-result > * { transition: none; opacity: 1; transform: none; }
-.result-bar {
+section.economia-slide.split > * { opacity: 0; transform: translateY(24px); transition: opacity .9s ease, transform .9s cubic-bezier(.2,.8,.2,1); }
+section.economia-slide.split.in-view > *,
+section.economia-slide.in-view > * { opacity: 1; transform: none; }
+
+.split-left { display: flex; flex-direction: column; justify-content: center; gap: 1.2rem; min-width: 0; }
+.split-left .kicker { margin: 0; }
+.split-left .hero { margin: 0; }
+.split-left .lead { margin: 0; }
+
+.run-row { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: .5rem; }
+
+.split-right { display: flex; align-items: stretch; min-width: 0; }
+.split-right .output-frame.full { flex: 1; margin-top: 0; }
+.output-placeholder {
+  flex: 1;
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  margin-bottom: .5rem;
-  gap: 1rem;
-  position: relative;
-  z-index: 10;
+  justify-content: center;
+  border: 1px dashed var(--rule);
+  border-radius: 14px;
+  background: var(--bg-soft);
+  color: var(--ink-soft);
+  font-family: var(--sans);
+  font-size: .9rem;
+  letter-spacing: .04em;
 }
-.result-bar .kicker { margin: 0; }
-.result-bar button { pointer-events: auto; }
 
 /* Secondary / small button variants */
 button.run.secondary {
