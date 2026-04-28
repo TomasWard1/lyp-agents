@@ -1,5 +1,6 @@
 import { Deck } from "./components/Deck";
 import { EconomiaSlide } from "./components/EconomiaSlide";
+import { PoliticasPublicasSlide } from "./components/PoliticasPublicasSlide";
 
 export default function Home() {
   return (
@@ -37,14 +38,7 @@ export default function Home() {
 
       <EconomiaSlide />
 
-      <section className="slide">
-        <p className="kicker">Próximo</p>
-        <h2>Políticas Públicas — el lector de leyes.</h2>
-        <p className="lead">
-          Mira cada nueva ley, decreto o proyecto, y la compara con lo que la fundación ya
-          propuso. Si hay coincidencias, arma el resumen para entregarle al diputado.
-        </p>
-      </section>
+      <PoliticasPublicasSlide />
 
       <section className="slide">
         <p className="kicker">Próximo</p>

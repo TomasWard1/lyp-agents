@@ -1,32 +1,68 @@
 /**
- * Deploy LyP agents to Anthropic Managed Agents.
+ * Deploy LyP agents to Anthropic Managed Agents (idempotent).
  *
- * Idempotent: each resource (skill, environment, agent) is upserted by name.
- * Existing resources get a new version; nothing is duplicated. Run on every
- * change; cheap.
- *
- * Steps:
- *   1. Bundle the Python tools + few-shots into a skill ZIP and upload (or
- *      create a new version if the skill already exists).
- *   2. Upsert the shared cloud environment.
- *   3. Upsert the agent referencing the skill.
- *   4. Persist all IDs to .env.local for the Next.js app to consume.
+ * Loops over each registered agent spec:
+ *  1. Bundles the agent's tools + corpus/examples into a skill ZIP and upserts.
+ *  2. Upserts the shared cloud environment.
+ *  3. Upserts the agent referencing its skill.
+ *  4. Persists IDs to .env.local.
  */
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { dirname, resolve } from "node:path";
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync, readdirSync, statSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { economiaAgentConfig } from "../agents/economia/config";
+import { politicasPublicasAgentConfig } from "../agents/politicas_publicas/config";
 import { lypProdEnvironment } from "../environments/lyp-prod";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const API = "https://api.anthropic.com/v1";
 const BETA_MANAGED = "managed-agents-2026-04-01";
 const BETA_SKILLS = "skills-2025-10-02";
-const SKILL_DISPLAY_TITLE = "LyP Economía";
-const SKILL_NAME = "lyp-economia"; // must match SKILL.md `name` field
-const SKILL_SRC = resolve(ROOT, "agents/economia/skill");
+
+type AgentSpec = {
+  agentEnvKey: string;     // env var that holds the agent_id
+  skillEnvKey: string;     // env var that holds the skill_id
+  skillName: string;       // matches SKILL.md `name` field
+  skillTitle: string;      // human-readable display
+  agentConfig: { name: string; [k: string]: unknown };
+  agentDir: string;        // absolute path to agents/<area>/
+  toolFiles: string[];     // python files to bundle, flat
+  extraDirs?: { src: string; dest: string }[]; // examples/, corpus/, etc.
+};
+
+const SPECS: AgentSpec[] = [
+  {
+    agentEnvKey: "LYP_ECONOMIA_AGENT_ID",
+    skillEnvKey: "SKILL_ECONOMIA_ID",
+    skillName: "lyp-economia",
+    skillTitle: "LyP Economía",
+    agentConfig: economiaAgentConfig,
+    agentDir: resolve(ROOT, "agents/economia"),
+    toolFiles: [
+      "fetch_bcra.py", "fetch_indec.py", "fetch_sepa.py", "scrape_tesoro.py",
+      "detect_anomalies.py", "compose_pack.py",
+      "run_bcra.py", "run_indec.py", "run_sepa.py", "run_tesoro.py",
+    ],
+    extraDirs: [
+      { src: "prompts/examples", dest: "examples" },
+    ],
+  },
+  {
+    agentEnvKey: "LYP_POLITICAS_PUBLICAS_AGENT_ID",
+    skillEnvKey: "SKILL_POLITICAS_PUBLICAS_ID",
+    skillName: "lyp-politicas-publicas",
+    skillTitle: "LyP Políticas Públicas",
+    agentConfig: politicasPublicasAgentConfig,
+    agentDir: resolve(ROOT, "agents/politicas_publicas"),
+    toolFiles: ["fetch_bora.py", "match_corpus.py", "run_pp.py"],
+    extraDirs: [
+      { src: "corpus/processed", dest: "corpus/processed" },
+      { src: "corpus/index.json", dest: "corpus/index.json" },
+    ],
+  },
+];
 
 function loadDotenv(): void {
   const path = resolve(ROOT, ".env.local");
@@ -56,64 +92,65 @@ async function http<T>(method: string, path: string, beta: string, body?: unknow
   return (await res.json()) as T;
 }
 
-async function buildSkillZip(): Promise<string> {
-  const stage = `/tmp/${SKILL_NAME}`;
+function copyRecursive(src: string, dest: string) {
+  const stat = statSync(src);
+  if (stat.isFile()) {
+    mkdirSync(dirname(dest), { recursive: true });
+    writeFileSync(dest, readFileSync(src));
+    return;
+  }
+  mkdirSync(dest, { recursive: true });
+  for (const entry of readdirSync(src)) {
+    copyRecursive(join(src, entry), join(dest, entry));
+  }
+}
+
+function buildSkillZip(spec: AgentSpec): string {
+  const stage = `/tmp/${spec.skillName}`;
   rmSync(stage, { recursive: true, force: true });
   mkdirSync(`${stage}/tools`, { recursive: true });
-  mkdirSync(`${stage}/examples`, { recursive: true });
 
-  const toolsSrc = resolve(ROOT, "agents/economia/tools");
-  const tools = [
-    "fetch_bcra.py", "fetch_indec.py", "fetch_sepa.py", "scrape_tesoro.py",
-    "detect_anomalies.py", "compose_pack.py",
-    "run_bcra.py", "run_indec.py", "run_sepa.py", "run_tesoro.py",
-  ];
-  for (const f of tools) {
-    const src = readFileSync(`${toolsSrc}/${f}`, "utf-8");
+  const toolsSrc = join(spec.agentDir, "tools");
+  for (const f of spec.toolFiles) {
+    const src = readFileSync(join(toolsSrc, f), "utf-8");
     const flat = src
       .replace(/from agents\.economia\.tools\./g, "from ")
-      .replace(/import agents\.economia\.tools\./g, "import ");
-    writeFileSync(`${stage}/tools/${f}`, flat);
+      .replace(/import agents\.economia\.tools\./g, "import ")
+      .replace(/from agents\.politicas_publicas\.tools\./g, "from ")
+      .replace(/import agents\.politicas_publicas\.tools\./g, "import ");
+    writeFileSync(join(stage, "tools", f), flat);
   }
 
-  const examplesSrc = resolve(ROOT, "agents/economia/prompts/examples");
-  for (const f of [
-    "gacetilla-informe-comex-2026-01.md",
-    "gacetilla-informe-especial-bcra-2024-04-11.md",
-    "gacetilla-informe-semanal-2026-02-09.md",
-  ]) {
-    writeFileSync(`${stage}/examples/${f}`, readFileSync(`${examplesSrc}/${f}`, "utf-8"));
+  for (const dir of spec.extraDirs || []) {
+    const srcAbs = join(spec.agentDir, dir.src);
+    const destAbs = join(stage, dir.dest);
+    if (existsSync(srcAbs)) copyRecursive(srcAbs, destAbs);
   }
 
-  const skillMd = existsSync(`${SKILL_SRC}/SKILL.md`)
-    ? readFileSync(`${SKILL_SRC}/SKILL.md`, "utf-8")
-    : DEFAULT_SKILL_MD;
-  writeFileSync(`${stage}/SKILL.md`, skillMd);
+  const skillMd = join(spec.agentDir, "skill", "SKILL.md");
+  if (!existsSync(skillMd)) throw new Error(`Missing SKILL.md at ${skillMd}`);
+  writeFileSync(join(stage, "SKILL.md"), readFileSync(skillMd));
 
-  const zipPath = `/tmp/${SKILL_NAME}.zip`;
+  const zipPath = `/tmp/${spec.skillName}.zip`;
   rmSync(zipPath, { force: true });
-  execFileSync("zip", ["-r", `${SKILL_NAME}.zip`, SKILL_NAME, "-q"], { cwd: "/tmp" });
+  execFileSync("zip", ["-r", `${spec.skillName}.zip`, spec.skillName, "-q"], { cwd: "/tmp" });
   return zipPath;
 }
 
 async function findSkillIdByTitle(title: string): Promise<string | null> {
   const list = await http<{ data?: Array<{ id: string; display_title: string }> }>(
-    "GET",
-    "/skills",
-    BETA_SKILLS,
+    "GET", "/skills", BETA_SKILLS,
   );
   return list.data?.find((s) => s.display_title === title)?.id ?? null;
 }
 
-async function upsertSkill(zipPath: string): Promise<{ skill_id: string; version: string }> {
-  const existing = await findSkillIdByTitle(SKILL_DISPLAY_TITLE);
+async function upsertSkill(spec: AgentSpec, zipPath: string): Promise<{ skill_id: string }> {
+  const existing = await findSkillIdByTitle(spec.skillTitle);
   const url = existing ? `${API}/skills/${existing}/versions` : `${API}/skills`;
-
   const form = new FormData();
-  if (!existing) form.append("display_title", SKILL_DISPLAY_TITLE);
+  if (!existing) form.append("display_title", spec.skillTitle);
   const buf = readFileSync(zipPath);
-  form.append("files[]", new Blob([buf as unknown as ArrayBuffer]), `${SKILL_NAME}.zip`);
-
+  form.append("files[]", new Blob([buf as unknown as ArrayBuffer]), `${spec.skillName}.zip`);
   const res = await fetch(url, {
     method: "POST",
     headers: {
@@ -124,15 +161,13 @@ async function upsertSkill(zipPath: string): Promise<{ skill_id: string; version
     body: form,
   });
   if (!res.ok) throw new Error(`skill upsert ${res.status}: ${await res.text()}`);
-  const json = (await res.json()) as { id: string; latest_version: string };
-  return { skill_id: existing ?? json.id, version: json.latest_version };
+  const json = (await res.json()) as { id: string };
+  return { skill_id: existing ?? json.id };
 }
 
 async function findEnvIdByName(name: string): Promise<string | null> {
   const list = await http<{ data?: Array<{ id: string; name: string; archived_at: string | null }> }>(
-    "GET",
-    "/environments",
-    BETA_MANAGED,
+    "GET", "/environments", BETA_MANAGED,
   );
   return list.data?.find((e) => e.name === name && !e.archived_at)?.id ?? null;
 }
@@ -146,76 +181,65 @@ async function upsertEnvironment(): Promise<string> {
 
 async function findAgentIdByName(name: string): Promise<string | null> {
   const list = await http<{ data?: Array<{ id: string; name: string; archived_at: string | null }> }>(
-    "GET",
-    "/agents",
-    BETA_MANAGED,
+    "GET", "/agents", BETA_MANAGED,
   );
   return list.data?.find((a) => a.name === name && !a.archived_at)?.id ?? null;
 }
 
-async function upsertAgent(skillId: string): Promise<{ id: string; version: number }> {
+async function upsertAgent(spec: AgentSpec, skillId: string): Promise<{ id: string; version: number }> {
   const config = {
-    ...economiaAgentConfig,
+    ...spec.agentConfig,
     skills: [{ type: "custom" as const, skill_id: skillId, version: "latest" as const }],
   };
-  const existing = await findAgentIdByName(economiaAgentConfig.name);
+  const existing = await findAgentIdByName(spec.agentConfig.name);
   if (existing) {
-    // Updates require the CURRENT version as optimistic-concurrency guard.
     const cur = await http<{ version: number }>("GET", `/agents/${existing}`, BETA_MANAGED);
     return await http<{ id: string; version: number }>(
-      "POST",
-      `/agents/${existing}`,
-      BETA_MANAGED,
-      { ...config, version: cur.version },
+      "POST", `/agents/${existing}`, BETA_MANAGED, { ...config, version: cur.version },
     );
   }
   return await http<{ id: string; version: number }>("POST", "/agents", BETA_MANAGED, config);
 }
 
-const DEFAULT_SKILL_MD = `---
-name: lyp-economia
-description: Recolecta datos económicos argentinos (BCRA, INDEC, SEPA, Tesoro), detecta anomalías y compone borradores de gacetilla en HTML siguiendo el formato editorial de Fundación Libertad y Progreso.
----
-
-# Asistente de Economía — LyP
-
-Workflow:
-1. \`cd tools && python run_bcra.py\`
-2. \`python run_indec.py\`
-3. \`python run_sepa.py\`
-4. \`python run_tesoro.py --limit 1\`
-5. Componé la gacetilla en HTML siguiendo los ejemplos en \`examples/\`.
-`;
+function persistEnv(updates: Record<string, string>) {
+  const path = resolve(ROOT, ".env.local");
+  const existing = existsSync(path)
+    ? Object.fromEntries(
+        readFileSync(path, "utf-8").split("\n").map((l) => l.match(/^([A-Z_]+)=(.*)$/)).filter(Boolean).map((m) => [m![1], m![2]]),
+      )
+    : {};
+  const merged = { ...existing, ...updates };
+  const content = Object.entries(merged).map(([k, v]) => `${k}=${v}`).join("\n") + "\n";
+  writeFileSync(path, content);
+}
 
 async function main() {
   loadDotenv();
-  if (!process.env.ANTHROPIC_API_KEY) {
-    throw new Error("ANTHROPIC_API_KEY missing — set it in .env.local");
-  }
-
-  console.log("→ Bundling skill...");
-  const zipPath = await buildSkillZip();
-  console.log("  zip:", zipPath);
-
-  console.log("→ Upserting skill", SKILL_DISPLAY_TITLE);
-  const skill = await upsertSkill(zipPath);
-  console.log("  skill_id:", skill.skill_id, "version:", skill.version);
+  if (!process.env.ANTHROPIC_API_KEY) throw new Error("ANTHROPIC_API_KEY missing");
 
   console.log("→ Upserting environment", lypProdEnvironment.name);
   const envId = await upsertEnvironment();
   console.log("  env_id:", envId);
 
-  console.log("→ Upserting agent", economiaAgentConfig.name);
-  const agent = await upsertAgent(skill.skill_id);
-  console.log("  agent_id:", agent.id, "version:", agent.version);
+  const updates: Record<string, string> = {
+    ANTHROPIC_API_KEY: process.env.ANTHROPIC_API_KEY,
+    LYP_ENVIRONMENT_ID: envId,
+  };
 
-  const lines = [
-    `ANTHROPIC_API_KEY=${process.env.ANTHROPIC_API_KEY}`,
-    `LYP_ENVIRONMENT_ID=${envId}`,
-    `LYP_ECONOMIA_AGENT_ID=${agent.id}`,
-    `SKILL_ECONOMIA_ID=${skill.skill_id}`,
-  ].join("\n") + "\n";
-  writeFileSync(resolve(ROOT, ".env.local"), lines);
+  for (const spec of SPECS) {
+    console.log(`\n→ ${spec.skillTitle}`);
+    const zipPath = buildSkillZip(spec);
+    console.log("  bundle:", zipPath);
+    const skill = await upsertSkill(spec, zipPath);
+    console.log("  skill_id:", skill.skill_id);
+    process.env[spec.skillEnvKey] = skill.skill_id;
+    const agent = await upsertAgent(spec, skill.skill_id);
+    console.log("  agent_id:", agent.id, "v" + agent.version);
+    updates[spec.skillEnvKey] = skill.skill_id;
+    updates[spec.agentEnvKey] = agent.id;
+  }
+
+  persistEnv(updates);
   console.log("\n✓ IDs saved to .env.local");
 }
 
