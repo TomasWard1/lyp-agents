@@ -163,14 +163,6 @@ export function EconomiaSlide() {
           <button className="run" onClick={() => runAgent(true)} disabled={running}>
             {running ? "Trabajando…" : "Probar"}
           </button>
-          <button
-            type="button"
-            className="run secondary"
-            onClick={() => runAgent(false)}
-            disabled={running}
-          >
-            En vivo
-          </button>
         </div>
         {status.length > 0 && <div className="status">{status.join("\n")}</div>}
       </div>

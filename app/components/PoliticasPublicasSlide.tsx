@@ -55,15 +55,12 @@ export function PoliticasPublicasSlide() {
   const [data, setData] = useState<Payload | null>(null);
   const [openIdx, setOpenIdx] = useState<number | null>(null);
 
-  async function runAgent(replay = false) {
+  async function runAgent() {
     setRunning(true);
     setStatus([]);
     setData(null);
     setOpenIdx(null);
-    const url = replay
-      ? "/api/agents/politicas-publicas/run?replay=true"
-      : "/api/agents/politicas-publicas/run";
-    const res = await fetch(url, { method: "POST" });
+    const res = await fetch("/api/agents/politicas-publicas/run", { method: "POST" });
     if (!res.body) {
       setStatus((s) => [...s, "✗ no stream"]);
       setRunning(false);
@@ -106,16 +103,8 @@ export function PoliticasPublicasSlide() {
           medida, y dónde están las diferencias.
         </p>
         <div className="run-row">
-          <button className="run" onClick={() => runAgent(true)} disabled={running}>
+          <button className="run" onClick={() => runAgent()} disabled={running}>
             {running ? "Trabajando…" : "Probar"}
-          </button>
-          <button
-            type="button"
-            className="run secondary"
-            onClick={() => runAgent(false)}
-            disabled={running}
-          >
-            En vivo
           </button>
         </div>
         {status.length > 0 && <div className="status">{status.join("\n")}</div>}

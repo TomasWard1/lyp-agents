@@ -88,6 +88,11 @@ h1.hero em {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  /* Without explicit padding, descenders (g/p/y) get clipped by the gradient
+   * box on some renderers — this gives them breathing room. */
+  display: inline-block;
+  padding: 0 .04em .12em;
+  line-height: 1.05;
 }
 
 h2 {
