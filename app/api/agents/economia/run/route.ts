@@ -95,10 +95,19 @@ export async function POST() {
         if (!sendRes.ok) throw new Error(`event send ${sendRes.status}: ${await sendRes.text()}`);
         send({ type: "status", message: "→ agente ejecutando..." });
 
+        // SSE event-type mapping (short forms used by the stream endpoint —
+        // distinct from the dotted names returned by the events list endpoint):
+        //   "agent"          -> agent message / thinking content
+        //   "user"           -> user echo
+        //   "tool_use"       -> agent invoking a built-in tool
+        //   "tool_result"    -> tool result block
+        //   "model_request_start"/"_end" -> internal spans
+        //   "status_running"/"status_idle"/"status_terminated" -> session state
         const reader = streamRes.body.getReader();
         const decoder = new TextDecoder();
         let buf = "";
-        while (true) {
+        let streaming = true;
+        while (streaming) {
           const { done, value } = await reader.read();
           if (done) break;
           buf += decoder.decode(value, { stream: true });
@@ -110,14 +119,22 @@ export async function POST() {
             if (!json) continue;
             try {
               const evt = JSON.parse(json);
-              if (evt.type === "agent.message" && Array.isArray(evt.content)) {
+              if (evt.type === "agent" && Array.isArray(evt.content)) {
                 for (const c of evt.content) {
                   if (c.type === "text" && c.text) send({ type: "html_chunk", content: c.text });
                 }
-              } else if (evt.type === "agent.tool_use") {
-                const name = evt.tool_name ?? evt.content?.[0]?.name ?? "tool";
+              } else if (evt.type === "tool_use") {
+                const name = evt.tool_name ?? evt.name ?? evt.content?.[0]?.name ?? "tool";
                 send({ type: "status", message: `  → ${name}` });
-              } else if (evt.type === "session.status_idle" || evt.type === "session.completed") {
+              } else if (evt.type === "status_idle" || evt.type === "status_terminated") {
+                if (evt.usage) {
+                  const u = evt.usage;
+                  send({
+                    type: "status",
+                    message: `  ✓ session done (${u.duration_seconds?.toFixed?.(1) ?? "?"}s, in=${u.input_tokens ?? 0}+${u.cache_read_input_tokens ?? 0} cached, out=${u.output_tokens ?? 0})`,
+                  });
+                }
+                streaming = false;
                 break;
               }
             } catch {
