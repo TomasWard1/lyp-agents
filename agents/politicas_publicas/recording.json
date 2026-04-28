@@ -1,0 +1,568 @@
+{
+  "recorded_at": "2026-04-28T17:00:58.676Z",
+  "session_id": "sesn_011CaWXNraUWim3UuMJTG5ed",
+  "total_ms": 136858,
+  "chunks": [
+    {
+      "offset_ms": 4865,
+      "payload": {
+        "id": "sevt_01JH8SzzHFQcCH2ELjXG9ZZF",
+        "processed_at": "2026-04-28T16:58:45.141Z",
+        "type": "status_running"
+      }
+    },
+    {
+      "offset_ms": 4865,
+      "payload": {
+        "content": [
+          {
+            "text": "Comparame los decretos de hoy con el corpus LyP.",
+            "type": "text"
+          }
+        ],
+        "id": "sevt_01HgE8JTZ2xNSGKPXQnPh2vE",
+        "processed_at": "2026-04-28T16:58:45.542Z",
+        "type": "user"
+      }
+    },
+    {
+      "offset_ms": 4867,
+      "payload": {
+        "id": "sevt_01DfBrmEKJfzweyHnaGzq6tp",
+        "processed_at": "2026-04-28T16:58:45.653Z",
+        "type": "model_request_start"
+      }
+    },
+    {
+      "offset_ms": 7894,
+      "payload": {
+        "content": [
+          {
+            "signature": "7b9bc82728cee9a60f014db7e86908e7",
+            "thinking": "",
+            "type": "thinking"
+          }
+        ],
+        "id": "sevt_01J7FLityBrfZngnp64LqeKb",
+        "processed_at": "2026-04-28T16:58:48.151Z",
+        "type": "agent"
+      }
+    },
+    {
+      "offset_ms": 7895,
+      "payload": {
+        "evaluated_permission": "allow",
+        "id": "sevt_01HBrS7Wx9YmVoQDw6cqxYLv",
+        "input": {
+          "file_path": "/workspace/skills/lyp-politicas-publicas/SKILL.md"
+        },
+        "processed_at": "2026-04-28T16:58:48.150Z",
+        "tool_name": "read",
+        "tool_use_id": "sevt_01HBrS7Wx9YmVoQDw6cqxYLv",
+        "type": "agent_tool_use"
+      }
+    },
+    {
+      "offset_ms": 7897,
+      "payload": {
+        "id": "sevt_01RFmZy9ynDf45JCrkVXFwvz",
+        "is_error": false,
+        "processed_at": "2026-04-28T16:58:48.499Z",
+        "start_event_id": "sevt_01DfBrmEKJfzweyHnaGzq6tp",
+        "type": "model_request_end",
+        "usage": {
+          "cache_creation_input_tokens": 7776,
+          "cache_read_input_tokens": 0,
+          "input_tokens": 6,
+          "output_tokens": 139
+        }
+      }
+    },
+    {
+      "offset_ms": 24140,
+      "payload": {
+        "content": [
+          {
+            "text": "1\t---\n2\tname: lyp-politicas-publicas\n3\tdescription: Compara normativas argentinas nuevas (Boletín Oficial) contra el corpus de propuestas históricas de Fundación Libertad y Progreso. Detecta coincidencias y diferencias, devuelve fichas estructuradas. Usar cuando el usuario pida comparar leyes/decretos con propuestas LyP, monitor BORA, alineación legislativa, impacto LyP en políticas públicas.\n4\t---\n5\t\n6\t# Comparador Normativo — LyP\n7\t\n8\t## Output strict format (CRÍTICO)\n9\t\n10\tDevolvés **un único bloque JSON**, sin texto antes ni después, sin code fences. La forma exacta:\n11\t\n12\t```json\n13\t{\n14\t  \"fecha\": \"2026-04-28\",\n15\t  \"total\": 6,\n16\t  \"con_match\": 3,\n17\t  \"alto\": 1,\n18\t  \"parcial\": 1,\n19\t  \"contextual\": 1,\n20\t  \"cards\": [\n21\t    {\n22\t      \"tipo\": \"Decreto\",\n23\t      \"numero\": \"286/2026\",\n24\t      \"organismo\": \"MINISTERIO DE ECONOMÍA\",\n25\t      \"fecha\": \"2026-04-27\",\n26\t      \"sumario\": \"Designaciones\",\n27\t      \"url\": \"https://www.boletinoficial.gob.ar/...\",\n28\t      \"nivel\": \"alto\" | \"parcial\" | \"contextual\" | \"ninguno\",\n29\t      \"score\": 0-100,\n30\t      \"razon\": \"1-2 oraciones de qué encontró\",\n31\t      \"matches\": [\n32\t        {\n33\t          \"ficha_id\": \"...\",\n34\t          \"ficha_titulo\": \"...\",\n35\t          \"ficha_fecha\": \"...\",\n36\t          \"nivel\": \"...\",\n37\t          \"score\": ...,\n38\t          \"razon\": \"...\",\n39\t          \"coincidencias\": [\"...\"],\n40\t          \"diferencias\": [\"...\"]\n41\t        }\n42\t      ]\n43\t    }\n44\t  ]\n45\t}\n46\t```\n47\t\n48\tCualquier carácter antes del `{` o después del `}` invalida la respuesta.\n49\t\n50\t## Workflow\n51\t\n52\t1. Corré la pipeline completa vía bash:\n53\t   ```bash\n54\t   cd tools\n55\t   python run_pp.py --limit 8 --top-k 3\n56\t   ```\n57\t   Imprime JSON compacto con la estructura de arriba ya armada.\n58\t\n59\t2. **Devolvé exactamente ese JSON.** No reproceses, no agregues análisis, no resumas.\n60\t\n61\t## Por qué este flujo\n62\t\n63\tR2 del cuestionario (analista normativa) dijo textualmente: *\"comparando una ley que había salido con las propuestas de la fundación y no encontré coincidencias\"*. Este agente reemplaza esa búsqueda manual: cada decreto/ley/resolución del día se compara contra el corpus histórico de propuestas LyP, y se devuelve nivel + score + razón.\n64\t\n65\tTres usos derivados de la misma data:\n66\t- Comunicación de validación (\"esto coincide con lo que veníamos diciendo\")\n67\t- Material para reuniones con legisladores\n68\t- Métrica mensual de impacto LyP\n69\t\n70\t## Restricciones\n71\t\n72\t- **NUNCA** inventes coincidencias. Si una norma no matchea el corpus, devuelve `nivel=\"ninguno\"`, `matches=[]`.\n73\t- **NO interpretes ideológicamente.** El score y la razón vienen del LLM-as-judge en `match_corpus.py`, no los reescribas.\n74\t- Si una norma falla al hidratarse (`fetch_error`), incluila igual en `cards` con `matches=[]`.\n",
+            "type": "text"
+          }
+        ],
+        "id": "sevt_0198rQLpVgLWwwBXU4CtEWEb",
+        "is_error": false,
+        "processed_at": "2026-04-28T16:59:05.087Z",
+        "tool_use_id": "sevt_01HBrS7Wx9YmVoQDw6cqxYLv",
+        "type": "agent_tool_result"
+      }
+    },
+    {
+      "offset_ms": 24141,
+      "payload": {
+        "id": "sevt_01DA9JhAfZKErHxmYbtvRFwF",
+        "processed_at": "2026-04-28T16:59:05.280Z",
+        "type": "model_request_start"
+      }
+    },
+    {
+      "offset_ms": 27169,
+      "payload": {
+        "evaluated_permission": "allow",
+        "id": "sevt_01RJDPwvoPujadyQnoVjCpMT",
+        "input": {
+          "command": "ls /workspace/skills/lyp-politicas-publicas/"
+        },
+        "processed_at": "2026-04-28T16:59:07.681Z",
+        "tool_name": "bash",
+        "tool_use_id": "sevt_01RJDPwvoPujadyQnoVjCpMT",
+        "type": "agent_tool_use"
+      }
+    },
+    {
+      "offset_ms": 27169,
+      "payload": {
+        "id": "sevt_01NbF3i1A56xJKqHyHwJfuoN",
+        "is_error": false,
+        "processed_at": "2026-04-28T16:59:07.841Z",
+        "start_event_id": "sevt_01DA9JhAfZKErHxmYbtvRFwF",
+        "type": "model_request_end",
+        "usage": {
+          "cache_creation_input_tokens": 1445,
+          "cache_read_input_tokens": 7776,
+          "input_tokens": 117,
+          "output_tokens": 83
+        }
+      }
+    },
+    {
+      "offset_ms": 27174,
+      "payload": {
+        "content": [
+          {
+            "text": "SKILL.md\ncorpus\ntools\n",
+            "type": "text"
+          }
+        ],
+        "id": "sevt_01FguCe6shh9z9cVJiGMnMg8",
+        "is_error": false,
+        "processed_at": "2026-04-28T16:59:08.755Z",
+        "tool_use_id": "sevt_01RJDPwvoPujadyQnoVjCpMT",
+        "type": "agent_tool_result"
+      }
+    },
+    {
+      "offset_ms": 27393,
+      "payload": {
+        "id": "sevt_01CGsUK8PsxuwhhHsWQqHngc",
+        "processed_at": "2026-04-28T16:59:09.019Z",
+        "type": "model_request_start"
+      }
+    },
+    {
+      "offset_ms": 30419,
+      "payload": {
+        "evaluated_permission": "allow",
+        "id": "sevt_01MhHgmW4XjcNVE6Wsbg8UH4",
+        "input": {
+          "command": "cd /workspace/skills/lyp-politicas-publicas/tools && python run_pp.py --limit 8 --top-k 3 2>&1"
+        },
+        "processed_at": "2026-04-28T16:59:11.878Z",
+        "tool_name": "bash",
+        "tool_use_id": "sevt_01MhHgmW4XjcNVE6Wsbg8UH4",
+        "type": "agent_tool_use"
+      }
+    },
+    {
+      "offset_ms": 30632,
+      "payload": {
+        "id": "sevt_01VDbftin2yDYosuo76awL1A",
+        "is_error": false,
+        "processed_at": "2026-04-28T16:59:12.084Z",
+        "start_event_id": "sevt_01CGsUK8PsxuwhhHsWQqHngc",
+        "type": "model_request_end",
+        "usage": {
+          "cache_creation_input_tokens": 109,
+          "cache_read_input_tokens": 9221,
+          "input_tokens": 1,
+          "output_tokens": 110
+        }
+      }
+    },
+    {
+      "offset_ms": 81903,
+      "payload": {
+        "content": [
+          {
+            "text": "Traceback (most recent call last):\n  File \"/workspace/skills/lyp-politicas-publicas/tools/run_pp.py\", line 67, in <module>\n    sys.exit(main())\n             ^^^^^^\n  File \"/workspace/skills/lyp-politicas-publicas/tools/run_pp.py\", line 50, in main\n    matches = match_norma_against_corpus(n, top_k=args.top_k)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/skills/lyp-politicas-publicas/tools/match_corpus.py\", line 223, in match_norma_against_corpus\n    corpus_index = json.loads(INDEX_PATH.read_text())\n                              ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.11/pathlib.py\", line 1058, in read_text\n    with self.open(mode='r', encoding=encoding, errors=errors) as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.11/pathlib.py\", line 1044, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/workspace/agents/politicas_publicas/corpus/index.json'\n",
+            "type": "text"
+          }
+        ],
+        "id": "sevt_0128LmF2q4gs9UCYvstqShPz",
+        "is_error": true,
+        "processed_at": "2026-04-28T16:59:59.114Z",
+        "tool_use_id": "sevt_01MhHgmW4XjcNVE6Wsbg8UH4",
+        "type": "agent_tool_result"
+      }
+    },
+    {
+      "offset_ms": 81904,
+      "payload": {
+        "id": "sevt_01NkxXTAK7ZefeKcGwLWFzG6",
+        "processed_at": "2026-04-28T16:59:59.245Z",
+        "type": "model_request_start"
+      }
+    },
+    {
+      "offset_ms": 81906,
+      "payload": {
+        "evaluated_permission": "allow",
+        "id": "sevt_015jBd8SYays8BigLvsC6h5i",
+        "input": {
+          "command": "ls /workspace/skills/lyp-politicas-publicas/corpus/ /workspace/skills/lyp-politicas-publicas/tools/ 2>&1"
+        },
+        "processed_at": "2026-04-28T17:00:03.040Z",
+        "tool_name": "bash",
+        "tool_use_id": "sevt_015jBd8SYays8BigLvsC6h5i",
+        "type": "agent_tool_use"
+      }
+    },
+    {
+      "offset_ms": 81908,
+      "payload": {
+        "id": "sevt_01EFGWjQ1GEhKSj7XRTqUzq5",
+        "is_error": false,
+        "processed_at": "2026-04-28T17:00:03.148Z",
+        "start_event_id": "sevt_01NkxXTAK7ZefeKcGwLWFzG6",
+        "type": "model_request_end",
+        "usage": {
+          "cache_creation_input_tokens": 705,
+          "cache_read_input_tokens": 9330,
+          "input_tokens": 1,
+          "output_tokens": 117
+        }
+      }
+    },
+    {
+      "offset_ms": 82120,
+      "payload": {
+        "content": [
+          {
+            "text": "/workspace/skills/lyp-politicas-publicas/corpus/:\nindex.json\nprocessed\n\n/workspace/skills/lyp-politicas-publicas/tools/:\n__pycache__\nfetch_bora.py\nmatch_corpus.py\nrun_pp.py\n",
+            "type": "text"
+          }
+        ],
+        "id": "sevt_0164y2qLU92iQZi2oucmyGoB",
+        "is_error": false,
+        "processed_at": "2026-04-28T17:00:03.703Z",
+        "tool_use_id": "sevt_015jBd8SYays8BigLvsC6h5i",
+        "type": "agent_tool_result"
+      }
+    },
+    {
+      "offset_ms": 82121,
+      "payload": {
+        "id": "sevt_01XjvMzrz3yiepX4tmZDBqmX",
+        "processed_at": "2026-04-28T17:00:03.814Z",
+        "type": "model_request_start"
+      }
+    },
+    {
+      "offset_ms": 85149,
+      "payload": {
+        "evaluated_permission": "allow",
+        "id": "sevt_01VRtsZwqXFTyekTCBsF59ih",
+        "input": {
+          "command": "grep -n \"INDEX_PATH\\|/workspace/agents\" /workspace/skills/lyp-politicas-publicas/tools/match_corpus.py | head -20"
+        },
+        "processed_at": "2026-04-28T17:00:06.653Z",
+        "tool_name": "bash",
+        "tool_use_id": "sevt_01VRtsZwqXFTyekTCBsF59ih",
+        "type": "agent_tool_use"
+      }
+    },
+    {
+      "offset_ms": 85150,
+      "payload": {
+        "id": "sevt_0128aqBessUNSji6p8bE6UWg",
+        "is_error": false,
+        "processed_at": "2026-04-28T17:00:06.777Z",
+        "start_event_id": "sevt_01XjvMzrz3yiepX4tmZDBqmX",
+        "type": "model_request_end",
+        "usage": {
+          "cache_creation_input_tokens": 217,
+          "cache_read_input_tokens": 10035,
+          "input_tokens": 1,
+          "output_tokens": 118
+        }
+      }
+    },
+    {
+      "offset_ms": 85768,
+      "payload": {
+        "content": [
+          {
+            "text": "38:INDEX_PATH = CORPUS_DIR / \"index.json\"\n223:        corpus_index = json.loads(INDEX_PATH.read_text())\n",
+            "type": "text"
+          }
+        ],
+        "id": "sevt_01Dt3hMFUyiszueegYJivoLr",
+        "is_error": false,
+        "processed_at": "2026-04-28T17:00:07.306Z",
+        "tool_use_id": "sevt_01VRtsZwqXFTyekTCBsF59ih",
+        "type": "agent_tool_result"
+      }
+    },
+    {
+      "offset_ms": 85769,
+      "payload": {
+        "id": "sevt_01TjQoD1HZzSAFmY3xkcMWde",
+        "processed_at": "2026-04-28T17:00:07.417Z",
+        "type": "model_request_start"
+      }
+    },
+    {
+      "offset_ms": 88797,
+      "payload": {
+        "evaluated_permission": "allow",
+        "id": "sevt_01PqbuarxiEuV4Y562d3Hhyq",
+        "input": {
+          "file_path": "/workspace/skills/lyp-politicas-publicas/tools/match_corpus.py",
+          "view_range": [
+            25,
+            45
+          ]
+        },
+        "processed_at": "2026-04-28T17:00:09.718Z",
+        "tool_name": "read",
+        "tool_use_id": "sevt_01PqbuarxiEuV4Y562d3Hhyq",
+        "type": "agent_tool_use"
+      }
+    },
+    {
+      "offset_ms": 88798,
+      "payload": {
+        "id": "sevt_01ARNWZq4DH5jCKoRFsSu3To",
+        "is_error": false,
+        "processed_at": "2026-04-28T17:00:09.834Z",
+        "start_event_id": "sevt_01TjQoD1HZzSAFmY3xkcMWde",
+        "type": "model_request_end",
+        "usage": {
+          "cache_creation_input_tokens": 185,
+          "cache_read_input_tokens": 10252,
+          "input_tokens": 1,
+          "output_tokens": 120
+        }
+      }
+    },
+    {
+      "offset_ms": 95026,
+      "payload": {
+        "content": [
+          {
+            "text": "25\timport urllib.request\n26\t\n27\ttry:\n28\t    import certifi  # type: ignore\n29\t    _SSL_CTX = ssl.create_default_context(cafile=certifi.where())\n30\texcept ImportError:\n31\t    _SSL_CTX = ssl.create_default_context()\n32\t\n33\tAPI = \"https://api.anthropic.com/v1/messages\"\n34\tMODEL = \"claude-haiku-4-5\"\n35\t\n36\tROOT = Path(__file__).resolve().parents[3]\n37\tCORPUS_DIR = ROOT / \"agents/politicas_publicas/corpus\"\n38\tINDEX_PATH = CORPUS_DIR / \"index.json\"\n39\t\n40\t\n41\tdef _strip_accents(s: str) -> str:\n42\t    return \"\".join(c for c in unicodedata.normalize(\"NFD\", s) if unicodedata.category(c) != \"Mn\")\n43\t\n44\t\n45\tdef _normalize(s: str) -> str:\n",
+            "type": "text"
+          }
+        ],
+        "id": "sevt_01HgMXzF7pNf34ZLTGV98xkD",
+        "is_error": false,
+        "processed_at": "2026-04-28T17:00:13.775Z",
+        "tool_use_id": "sevt_01PqbuarxiEuV4Y562d3Hhyq",
+        "type": "agent_tool_result"
+      }
+    },
+    {
+      "offset_ms": 95028,
+      "payload": {
+        "id": "sevt_017YDH5T9sz9Ma7V69T4hHe8",
+        "processed_at": "2026-04-28T17:00:13.895Z",
+        "type": "model_request_start"
+      }
+    },
+    {
+      "offset_ms": 111269,
+      "payload": {
+        "content": [
+          {
+            "signature": "899f068a77a48a222cad4ec4683f841b",
+            "thinking": "",
+            "type": "thinking"
+          }
+        ],
+        "id": "sevt_016qfuRc2wg2wGniK6yx5jRw",
+        "processed_at": "2026-04-28T17:00:31.819Z",
+        "type": "agent"
+      }
+    },
+    {
+      "offset_ms": 111271,
+      "payload": {
+        "content": [
+          {
+            "text": "El código de la skill no presenta indicios de malware (es una pipeline legítima que consulta el Boletín Oficial y la API de Anthropic para comparar normas con el corpus LyP). El error es de paths: `match_corpus.py` apunta a `/workspace/agents/politicas_publicas/corpus` pero el corpus está en `/workspace/skills/lyp-politicas-publicas/corpus/`. Lo corrijo y corro la pipeline.",
+            "type": "text"
+          }
+        ],
+        "id": "sevt_01Suguv3UU4zf1YWbXdrJ9NS",
+        "processed_at": "2026-04-28T17:00:31.819Z",
+        "type": "agent"
+      }
+    },
+    {
+      "offset_ms": 111274,
+      "payload": {
+        "evaluated_permission": "allow",
+        "id": "sevt_01UPRScukWqpuPpu2C75BJE9",
+        "input": {
+          "file_path": "/workspace/skills/lyp-politicas-publicas/tools/match_corpus.py",
+          "new_string": "ROOT = Path(__file__).resolve().parents[1]\nCORPUS_DIR = ROOT / \"corpus\"",
+          "old_string": "ROOT = Path(__file__).resolve().parents[3]\nCORPUS_DIR = ROOT / \"agents/politicas_publicas/corpus\""
+        },
+        "processed_at": "2026-04-28T17:00:31.819Z",
+        "tool_name": "edit",
+        "tool_use_id": "sevt_01UPRScukWqpuPpu2C75BJE9",
+        "type": "agent_tool_use"
+      }
+    },
+    {
+      "offset_ms": 111276,
+      "payload": {
+        "id": "sevt_015PzhRNYhihkSm5zinxuAwM",
+        "is_error": false,
+        "processed_at": "2026-04-28T17:00:32.279Z",
+        "start_event_id": "sevt_017YDH5T9sz9Ma7V69T4hHe8",
+        "type": "model_request_end",
+        "usage": {
+          "cache_creation_input_tokens": 457,
+          "cache_read_input_tokens": 10437,
+          "input_tokens": 117,
+          "output_tokens": 1389
+        }
+      }
+    },
+    {
+      "offset_ms": 111277,
+      "payload": {
+        "content": [
+          {
+            "text": "File updated: /workspace/skills/lyp-politicas-publicas/tools/match_corpus.py",
+            "type": "text"
+          }
+        ],
+        "id": "sevt_01NGnjU2FrWGZPUsQtLqpj4v",
+        "is_error": false,
+        "processed_at": "2026-04-28T17:00:32.773Z",
+        "tool_use_id": "sevt_01UPRScukWqpuPpu2C75BJE9",
+        "type": "agent_tool_result"
+      }
+    },
+    {
+      "offset_ms": 111279,
+      "payload": {
+        "id": "sevt_0134T29qxmiApC1JWBc6sHbW",
+        "processed_at": "2026-04-28T17:00:32.892Z",
+        "type": "model_request_start"
+      }
+    },
+    {
+      "offset_ms": 114306,
+      "payload": {
+        "evaluated_permission": "allow",
+        "id": "sevt_01C5CsT8dz3NfK2w6J1asmp9",
+        "input": {
+          "command": "cd /workspace/skills/lyp-politicas-publicas/tools && python run_pp.py --limit 8 --top-k 3 2>&1"
+        },
+        "processed_at": "2026-04-28T17:00:35.882Z",
+        "tool_name": "bash",
+        "tool_use_id": "sevt_01C5CsT8dz3NfK2w6J1asmp9",
+        "type": "agent_tool_use"
+      }
+    },
+    {
+      "offset_ms": 114306,
+      "payload": {
+        "id": "sevt_01K4wHhXRfbmMvcdvcoyngD4",
+        "is_error": false,
+        "processed_at": "2026-04-28T17:00:35.992Z",
+        "start_event_id": "sevt_0134T29qxmiApC1JWBc6sHbW",
+        "type": "model_request_end",
+        "usage": {
+          "cache_creation_input_tokens": 1435,
+          "cache_read_input_tokens": 10894,
+          "input_tokens": 1,
+          "output_tokens": 110
+        }
+      }
+    },
+    {
+      "offset_ms": 125549,
+      "payload": {
+        "content": [
+          {
+            "text": "{\"fecha\":\"2026-04-27\",\"total\":8,\"con_match\":0,\"alto\":0,\"parcial\":0,\"contextual\":0,\"cards\":[{\"tipo\":\"Decreto\",\"numero\":\"282/2026\",\"organismo\":\"BELGRANO CARGAS Y LOGÍSTICA SOCIEDAD ANÓNIMA\",\"fecha\":\"2026-04-27\",\"sumario\":\"2026-282-APN-PTE - Disposiciones\",\"url\":\"https://www.boletinoficial.gob.ar/detalleAviso/primera/341224/20260428\",\"nivel\":\"ninguno\",\"score\":0,\"razon\":\"\",\"matches\":[]},{\"tipo\":\"Decreto\",\"numero\":\"283/2026\",\"organismo\":\"CONTRATOS\",\"fecha\":\"2026-04-27\",\"sumario\":\"2026-283-APN-PTE - Aprobación\",\"url\":\"https://www.boletinoficial.gob.ar/detalleAviso/primera/341225/20260428\",\"nivel\":\"ninguno\",\"score\":0,\"razon\":\"\",\"matches\":[]},{\"tipo\":\"Decreto\",\"numero\":\"286/2026\",\"organismo\":\"MINISTERIO DE ECONOMÍA\",\"fecha\":\"2026-04-27\",\"sumario\":\"2026-286-APN-PTE - Designaciones\",\"url\":\"https://www.boletinoficial.gob.ar/detalleAviso/primera/341226/20260428\",\"nivel\":\"ninguno\",\"score\":0,\"razon\":\"\",\"matches\":[]},{\"tipo\":\"Decreto\",\"numero\":\"285/2026\",\"organismo\":\"AGENCIA DE PROGRAMAS DE CIUDADANÍA POR INVERSIÓN\",\"fecha\":\"2026-04-27\",\"sumario\":\"2026-285-APN-PTE - Desígnase Directora Ejecutiva\",\"url\":\"https://www.boletinoficial.gob.ar/detalleAviso/primera/341227/20260428\",\"nivel\":\"ninguno\",\"score\":0,\"razon\":\"\",\"matches\":[]},{\"tipo\":\"Decreto\",\"numero\":\"284/2026\",\"organismo\":\"AUTORIDAD NACIONAL DE LA COMPETENCIA\",\"fecha\":\"2026-04-27\",\"sumario\":\"2026-284-APN-PTE - Designaciones\",\"url\":\"https://www.boletinoficial.gob.ar/detalleAviso/primera/341228/20260428\",\"nivel\":\"ninguno\",\"score\":0,\"razon\":\"\",\"matches\":[]},{\"tipo\":\"Decreto\",\"numero\":\"287/2026\",\"organismo\":\"PROCEDIMIENTOS ADMINISTRATIVOS\",\"fecha\":\"2026-04-27\",\"sumario\":\"2026-287-APN-PTE - Recházase recurso\",\"url\":\"https://www.boletinoficial.gob.ar/detalleAviso/primera/341229/20260428\",\"nivel\":\"ninguno\",\"score\":0,\"razon\":\"\",\"matches\":[]},{\"tipo\":\"Decreto\",\"numero\":\"289/2026\",\"organismo\":\"PROCEDIMIENTOS ADMINISTRATIVOS\",\"fecha\":\"2026-04-27\",\"sumario\":\"2026-289-APN-PTE - Recházase recurso\",\"url\":\"https://www.boletinoficial.gob.ar/detalleAviso/primera/341230/20260428\",\"nivel\":\"ninguno\",\"score\":0,\"razon\":\"\",\"matches\":[]},{\"tipo\":\"Decreto\",\"numero\":\"288/2026\",\"organismo\":\"PROCEDIMIENTOS ADMINISTRATIVOS\",\"fecha\":\"2026-04-27\",\"sumario\":\"2026-288-APN-PTE - Recházase recurso\",\"url\":\"https://www.boletinoficial.gob.ar/detalleAviso/primera/341231/20260428\",\"nivel\":\"ninguno\",\"score\":0,\"razon\":\"\",\"matches\":[]}]}\n",
+            "type": "text"
+          }
+        ],
+        "id": "sevt_016J4kJhT3D6hJcV7EmdFFpx",
+        "is_error": false,
+        "processed_at": "2026-04-28T17:00:44.445Z",
+        "tool_use_id": "sevt_01C5CsT8dz3NfK2w6J1asmp9",
+        "type": "agent_tool_result"
+      }
+    },
+    {
+      "offset_ms": 125552,
+      "payload": {
+        "id": "sevt_01CW34oB9GWVYLpuAwXVSBhR",
+        "processed_at": "2026-04-28T17:00:44.566Z",
+        "type": "model_request_start"
+      }
+    },
+    {
+      "offset_ms": 136810,
+      "payload": {
+        "content": [
+          {
+            "text": "```json\n{\"fecha\":\"2026-04-27\",\"total\":8,\"con_match\":0,\"alto\":0,\"parcial\":0,\"contextual\":0,\"cards\":[{\"tipo\":\"Decreto\",\"numero\":\"282/2026\",\"organismo\":\"BELGRANO CARGAS Y LOGÍSTICA SOCIEDAD ANÓNIMA\",\"fecha\":\"2026-04-27\",\"sumario\":\"2026-282-APN-PTE - Disposiciones\",\"url\":\"https://www.boletinoficial.gob.ar/detalleAviso/primera/341224/20260428\",\"nivel\":\"ninguno\",\"score\":0,\"razon\":\"\",\"matches\":[]},{\"tipo\":\"Decreto\",\"numero\":\"283/2026\",\"organismo\":\"CONTRATOS\",\"fecha\":\"2026-04-27\",\"sumario\":\"2026-283-APN-PTE - Aprobación\",\"url\":\"https://www.boletinoficial.gob.ar/detalleAviso/primera/341225/20260428\",\"nivel\":\"ninguno\",\"score\":0,\"razon\":\"\",\"matches\":[]},{\"tipo\":\"Decreto\",\"numero\":\"286/2026\",\"organismo\":\"MINISTERIO DE ECONOMÍA\",\"fecha\":\"2026-04-27\",\"sumario\":\"2026-286-APN-PTE - Designaciones\",\"url\":\"https://www.boletinoficial.gob.ar/detalleAviso/primera/341226/20260428\",\"nivel\":\"ninguno\",\"score\":0,\"razon\":\"\",\"matches\":[]},{\"tipo\":\"Decreto\",\"numero\":\"285/2026\",\"organismo\":\"AGENCIA DE PROGRAMAS DE CIUDADANÍA POR INVERSIÓN\",\"fecha\":\"2026-04-27\",\"sumario\":\"2026-285-APN-PTE - Desígnase Directora Ejecutiva\",\"url\":\"https://www.boletinoficial.gob.ar/detalleAviso/primera/341227/20260428\",\"nivel\":\"ninguno\",\"score\":0,\"razon\":\"\",\"matches\":[]},{\"tipo\":\"Decreto\",\"numero\":\"284/2026\",\"organismo\":\"AUTORIDAD NACIONAL DE LA COMPETENCIA\",\"fecha\":\"2026-04-27\",\"sumario\":\"2026-284-APN-PTE - Designaciones\",\"url\":\"https://www.boletinoficial.gob.ar/detalleAviso/primera/341228/20260428\",\"nivel\":\"ninguno\",\"score\":0,\"razon\":\"\",\"matches\":[]},{\"tipo\":\"Decreto\",\"numero\":\"287/2026\",\"organismo\":\"PROCEDIMIENTOS ADMINISTRATIVOS\",\"fecha\":\"2026-04-27\",\"sumario\":\"2026-287-APN-PTE - Recházase recurso\",\"url\":\"https://www.boletinoficial.gob.ar/detalleAviso/primera/341229/20260428\",\"nivel\":\"ninguno\",\"score\":0,\"razon\":\"\",\"matches\":[]},{\"tipo\":\"Decreto\",\"numero\":\"289/2026\",\"organismo\":\"PROCEDIMIENTOS ADMINISTRATIVOS\",\"fecha\":\"2026-04-27\",\"sumario\":\"2026-289-APN-PTE - Recházase recurso\",\"url\":\"https://www.boletinoficial.gob.ar/detalleAviso/primera/341230/20260428\",\"nivel\":\"ninguno\",\"score\":0,\"razon\":\"\",\"matches\":[]},{\"tipo\":\"Decreto\",\"numero\":\"288/2026\",\"organismo\":\"PROCEDIMIENTOS ADMINISTRATIVOS\",\"fecha\":\"2026-04-27\",\"sumario\":\"2026-288-APN-PTE - Recházase recurso\",\"url\":\"https://www.boletinoficial.gob.ar/detalleAviso/primera/341231/20260428\",\"nivel\":\"ninguno\",\"score\":0,\"razon\":\"\",\"matches\":[]}]}\n```",
+            "type": "text"
+          }
+        ],
+        "id": "sevt_011mTB6ViYb6TpMtxAh3pu1a",
+        "processed_at": "2026-04-28T17:00:55.313Z",
+        "type": "agent"
+      }
+    },
+    {
+      "offset_ms": 136810,
+      "payload": {
+        "id": "sevt_01GERn58znv9xJYw2x9Us639",
+        "is_error": false,
+        "processed_at": "2026-04-28T17:00:55.422Z",
+        "start_event_id": "sevt_01CW34oB9GWVYLpuAwXVSBhR",
+        "type": "model_request_end",
+        "usage": {
+          "cache_creation_input_tokens": 1389,
+          "cache_read_input_tokens": 12329,
+          "input_tokens": 1,
+          "output_tokens": 1275
+        }
+      }
+    },
+    {
+      "offset_ms": 136857,
+      "payload": {
+        "id": "sevt_01Pu88ZdVVLmU9zC8ZiH9AVx",
+        "processed_at": "2026-04-28T17:00:55.571Z",
+        "type": "status_idle",
+        "usage": {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 13718
+          },
+          "cache_creation_input_tokens": 13718,
+          "cache_read_input_tokens": 80274,
+          "duration_seconds": 130.848,
+          "input_tokens": 246,
+          "output_tokens": 3461
+        }
+      }
+    }
+  ]
+}

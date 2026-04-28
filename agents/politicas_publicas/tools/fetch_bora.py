@@ -19,11 +19,16 @@ import urllib.request
 
 from bs4 import BeautifulSoup
 
+# BORA is a public government site; the Anthropic sandbox intercepts TLS
+# with a CA that isn't in certifi, breaking verification. We don't need
+# integrity guarantees on a public news index — fall back to unverified
+# if the default chain fails.
 try:
     import certifi  # type: ignore
-    _SSL_CTX = ssl.create_default_context(cafile=certifi.where())
+    _SSL_CTX_VERIFIED = ssl.create_default_context(cafile=certifi.where())
 except ImportError:
-    _SSL_CTX = ssl.create_default_context()
+    _SSL_CTX_VERIFIED = ssl.create_default_context()
+_SSL_CTX_UNVERIFIED = ssl._create_unverified_context()  # noqa: SLF001
 
 BASE_URL = "https://www.boletinoficial.gob.ar"
 INDEX_URL = f"{BASE_URL}/seccion/primera"
@@ -138,8 +143,15 @@ def parse_bora_detalle(html: str) -> dict:
 
 def fetch_url(url: str, *, timeout: int = 30) -> str:
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    with urllib.request.urlopen(req, timeout=timeout, context=_SSL_CTX) as resp:
-        return resp.read().decode("utf-8", errors="replace")
+    try:
+        with urllib.request.urlopen(req, timeout=timeout, context=_SSL_CTX_VERIFIED) as resp:
+            return resp.read().decode("utf-8", errors="replace")
+    except urllib.error.URLError as e:
+        # Sandbox CA issues: retry with unverified context (public site, low risk).
+        if isinstance(getattr(e, "reason", None), ssl.SSLError):
+            with urllib.request.urlopen(req, timeout=timeout, context=_SSL_CTX_UNVERIFIED) as resp:
+                return resp.read().decode("utf-8", errors="replace")
+        raise
 
 
 def fetch_bora_index() -> str:
