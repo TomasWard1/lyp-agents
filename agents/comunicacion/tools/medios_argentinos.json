@@ -1,0 +1,18 @@
+{
+  "medios_web": [
+    { "nombre": "La Nación", "url": "https://www.lanacion.com.ar/", "tipo": "diario", "alineacion": "centro-derecha", "alcance_estimado": 850000 },
+    { "nombre": "Clarín", "url": "https://www.clarin.com/", "tipo": "diario", "alineacion": "centro", "alcance_estimado": 920000 },
+    { "nombre": "Infobae", "url": "https://www.infobae.com/", "tipo": "portal", "alineacion": "centro", "alcance_estimado": 1500000 },
+    { "nombre": "Ámbito Financiero", "url": "https://www.ambito.com/", "tipo": "diario_economico", "alineacion": "centro-derecha", "alcance_estimado": 320000 },
+    { "nombre": "El Cronista", "url": "https://www.cronista.com/", "tipo": "diario_economico", "alineacion": "centro-derecha", "alcance_estimado": 280000 },
+    { "nombre": "Perfil", "url": "https://www.perfil.com/", "tipo": "diario", "alineacion": "centro", "alcance_estimado": 240000 },
+    { "nombre": "Página/12", "url": "https://www.pagina12.com.ar/", "tipo": "diario", "alineacion": "centro-izquierda", "alcance_estimado": 380000 },
+    { "nombre": "La Política Online", "url": "https://www.lapoliticaonline.com/", "tipo": "portal_politico", "alineacion": "centro", "alcance_estimado": 180000 }
+  ],
+  "voceros_lyp": [
+    { "nombre": "Agustín Etchebarne", "rol": "Director Ejecutivo", "areas": ["politica fiscal", "desregulacion", "reforma del estado"] },
+    { "nombre": "Manuel Solanet", "rol": "Director Reforma Estatal", "areas": ["reforma estatal", "empleo publico", "gasto"] },
+    { "nombre": "Aldo Abram", "rol": "Presidente", "areas": ["politica monetaria", "dolarizacion", "tipo de cambio"] },
+    { "nombre": "Roque Fernández", "rol": "Consejero Académico", "areas": ["macroeconomia", "deuda", "politica monetaria"] }
+  ]
+}

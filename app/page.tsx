@@ -4,6 +4,7 @@ import { PoliticasPublicasSlide } from "./components/PoliticasPublicasSlide";
 import { DesarrolloHumanoSlide } from "./components/DesarrolloHumanoSlide";
 import { AdministracionSlide } from "./components/AdministracionSlide";
 import { DesarrolloInstitucionalSlide } from "./components/DesarrolloInstitucionalSlide";
+import { ComunicacionSlide } from "./components/ComunicacionSlide";
 
 export default function Home() {
   return (
@@ -49,12 +50,14 @@ export default function Home() {
 
       <DesarrolloInstitucionalSlide />
 
+      <ComunicacionSlide />
+
       <section className="slide">
-        <p className="kicker">Último</p>
-        <h2>Prensa.</h2>
+        <p className="kicker">Cierre</p>
+        <h2>Seis tareas. Seis asistentes. Un equipo.</h2>
         <p className="lead">
-          Tres asistentes más: uno investiga potenciales donantes, otro lee facturas y las carga
-          al sistema contable, y el último monitorea menciones en medios.
+          Cada uno hace el primer 80% del trabajo aburrido. El equipo se queda con las
+          decisiones, el criterio y el toque humano que ningún modelo puede reemplazar.
         </p>
       </section>
     </Deck>

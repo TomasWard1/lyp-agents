@@ -17,6 +17,7 @@ import { politicasPublicasAgentConfig } from "../agents/politicas_publicas/confi
 import { desarrolloHumanoAgentConfig } from "../agents/desarrollo_humano/config";
 import { administracionAgentConfig } from "../agents/administracion/config";
 import { desarrolloInstitucionalAgentConfig } from "../agents/desarrollo_institucional/config";
+import { comunicacionAgentConfig } from "../agents/comunicacion/config";
 import { lypProdEnvironment } from "../environments/lyp-prod";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -101,6 +102,18 @@ const SPECS: AgentSpec[] = [
     toolFiles: ["fetch_url.py", "score_donor.py"],
     extraDirs: [
       { src: "tools/trusted_sources.json", dest: "tools/trusted_sources.json" },
+    ],
+  },
+  {
+    agentEnvKey: "LYP_COMUNICACION_AGENT_ID",
+    skillEnvKey: "SKILL_COMUNICACION_ID",
+    skillName: "lyp-comunicacion",
+    skillTitle: "LyP Comunicación",
+    agentConfig: comunicacionAgentConfig,
+    agentDir: resolve(ROOT, "agents/comunicacion"),
+    toolFiles: ["fetch_url.py", "dedupe_classify.py"],
+    extraDirs: [
+      { src: "tools/medios_argentinos.json", dest: "tools/medios_argentinos.json" },
     ],
   },
 ];
