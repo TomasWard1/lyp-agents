@@ -2,73 +2,68 @@
   "tema": "Brechas de aprendizaje en secundaria post-pandemia",
   "sources_sugeridas": [
     {
-      "titulo": "Aprender 2024: solo 2 de cada 10 estudiantes resuelven matemática avanzada al terminar secundaria",
-      "url": "https://www.argentina.gob.ar/educacion/evaluacion-e-informacion-educativa",
-      "fuente": "Ministerio de Educación — Aprender 2024",
-      "snippet": "Los resultados del operativo Aprender 2024 muestran que el 49% de los estudiantes de fin de secundaria está por debajo del nivel básico en matemática, contra el 41% pre-pandemia. En lengua, el rezago se redujo respecto a 2022 pero sigue 6 puntos por encima de 2019."
+      "titulo": "Aprender 2024: solo 14,2% de los estudiantes alcanzó nivel satisfactorio en Matemática",
+      "url": "https://www.infobae.com/educacion/2025/06/04/preocupantes-resultados-de-aprender-2024-solo-el-142-de-los-estudiantes-logro-nivel-satisfactorio-en-matematica/",
+      "fuente": "Infobae · cobertura Aprender 2024",
+      "snippet": "Los resultados oficiales del operativo Aprender 2024 sobre 379.050 estudiantes muestran que sólo el 14,2% de los chicos en el último año de secundaria alcanza el nivel satisfactorio en Matemática. El 54,6% queda por debajo del nivel básico. En Lengua, el 58% logra el satisfactorio y el 15,8% queda por debajo del básico."
     },
     {
-      "titulo": "Argentinos por la Educación: el 70% no alcanza saberes esperados al terminar la secundaria",
-      "url": "https://argentinosporlaeducacion.org/",
-      "fuente": "Observatorio Argentinos por la Educación",
-      "snippet": "El informe cruza Aprender con datos de trayectorias escolares: solo 13 de cada 100 alumnos que entran a primer grado terminan la secundaria en tiempo y forma con saberes esperados en lengua y matemática."
+      "titulo": "Solo el 10% de los estudiantes termina la secundaria a tiempo y con los aprendizajes esperados",
+      "url": "https://www.infobae.com/educacion/2025/09/25/solo-el-10-de-los-estudiantes-termina-la-secundaria-a-tiempo-y-con-los-aprendizajes-esperados/",
+      "fuente": "Infobae · informe Argentinos por la Educación 2025",
+      "snippet": "El último informe del Observatorio de Argentinos por la Educación cruza Aprender con datos de trayectorias escolares: apenas 10 de cada 100 alumnos logra completar la escuela media en el tiempo esperado, sin repetir y con aprendizajes satisfactorios en Lengua y Matemática."
     },
     {
-      "titulo": "UNICEF: la pandemia profundizó desigualdades educativas en América Latina",
-      "url": "https://www.unicef.org/lac/",
-      "fuente": "UNICEF LACRO",
-      "snippet": "Argentina perdió en promedio 1.5 años de aprendizaje efectivo durante 2020-2021. La brecha entre quintil más alto y más bajo en habilidades de lectura se amplió 22% respecto a 2019."
+      "titulo": "Argentina avanzó en la cobertura de secundaria, pero crece la brecha entre escuelas estatales y privadas",
+      "url": "https://www.infobae.com/educacion/2025/03/27/argentina-avanzo-en-la-cobertura-de-secundaria-pero-crece-la-brecha-entre-escuelas-estatales-y-privadas/",
+      "fuente": "Infobae · cobertura Argentinos por la Educación",
+      "snippet": "En los últimos diez años, la brecha social entre escuelas estatales y privadas se redujo en todos los países latinoamericanos analizados salvo Argentina, el único donde la brecha creció: pasó de 0,8 en 2012 a 1,0 en 2022."
     },
     {
-      "titulo": "Cippec: presupuesto educativo nacional cayó 38% real en 2024",
-      "url": "https://www.cippec.org/",
-      "fuente": "Cippec",
-      "snippet": "El gasto educativo nacional en términos reales tuvo la mayor caída interanual de la serie histórica. El financiamiento universitario cayó 32% y el de educación obligatoria 41%."
+      "titulo": "La inversión educativa nacional se redujo 40% en 2024: la caída más grande desde 1992",
+      "url": "https://www.infobae.com/educacion/2024/10/17/la-inversion-educativa-nacional-se-redujo-40-en-2024-es-la-caida-mas-grande-desde-1992/",
+      "fuente": "Infobae · análisis Argentinos por la Educación / Cippec",
+      "snippet": "La función Educación y Cultura registró una caída real de 40,2% en 2024 y la Secretaría de Educación 42,99%. Para 2025 la inversión nacional sería del 0,88% del PBI, menor al 0,91% de 2024 y al 1,48% de 2023."
     },
     {
-      "titulo": "Plan de Alfabetización: 18 provincias adheridas, evaluación pendiente",
-      "url": "https://www.argentina.gob.ar/educacion",
-      "fuente": "Ministerio de Capital Humano",
-      "snippet": "El Plan Nacional de Alfabetización lanzado en 2024 reporta adhesión de 18 jurisdicciones. La primera evaluación de impacto sobre fluidez lectora en tercer grado se hará en noviembre 2025."
+      "titulo": "Plan Nacional de Alfabetización — sitio oficial",
+      "url": "https://www.argentina.gob.ar/capital-humano/educacion/plan-nacional-de-alfabetizacion",
+      "fuente": "Ministerio de Capital Humano / Secretaría de Educación",
+      "snippet": "El Plan Nacional de Alfabetización tiene adhesión de las 24 jurisdicciones del país (suscriptas en el Compromiso Federal por la Alfabetización del 28/05/2024). Pasó de 2,4% del gasto educativo nacional en 2024 a 6,4% en 2025."
     }
   ],
   "investigacion": {
     "datos": [
-      { "label": "Por debajo de nivel básico en matemática (fin secundaria)", "valor": "49%", "fuente": "Aprender 2024", "comparativo": "+8 pp vs 2019" },
-      { "label": "Estudiantes que terminan secundaria con saberes esperados", "valor": "13%", "fuente": "Argentinos por la Educación 2025", "comparativo": "de cada 100 que entraron a primer grado" },
-      { "label": "Aprendizaje perdido durante 2020-2021", "valor": "1.5 años", "fuente": "UNICEF LACRO", "comparativo": "promedio nacional, mayor en quintiles bajos" },
-      { "label": "Caída real del presupuesto educativo nacional", "valor": "-38%", "fuente": "Cippec", "comparativo": "interanual 2024 vs 2023" }
+      { "label": "Por debajo de nivel básico en matemática (fin secundaria)", "valor": "54,6%", "fuente": "Aprender 2024", "comparativo": "14,2% nivel satisfactorio; 0% en avanzado desde 2022" },
+      { "label": "Estudiantes que terminan secundaria con saberes esperados", "valor": "10%", "fuente": "Argentinos por la Educación 2025", "comparativo": "de cada 100 que entraron a primer grado" },
+      { "label": "Caída real del presupuesto educativo nacional 2024", "valor": "-40,2%", "fuente": "Argentinos por la Educación / Cippec", "comparativo": "función Educación y Cultura — la mayor desde 1992" },
+      { "label": "Brecha de NSE entre escuelas estatales y privadas", "valor": "1,0 (vs 0,8 en 2012)", "fuente": "Argentinos por la Educación 2025", "comparativo": "Argentina, único país de la región donde la brecha creció" }
     ],
     "voces": [
       {
-        "actor": "Ministerio de Capital Humano",
-        "postura": "El Plan de Alfabetización es la palanca: revertir la base lecto-escritora antes de los 8 años para que no se arrastre hasta la secundaria.",
+        "actor": "Ministerio de Capital Humano (Secretaría de Educación)",
+        "postura": "El Plan de Alfabetización es la palanca: revertir la base lecto-escritora antes de los 8 años para que el rezago no se arrastre hasta la secundaria. Adhesión de las 24 jurisdicciones y aumento del peso presupuestario del 2,4% al 6,4% del gasto educativo nacional.",
         "fuente": "Ministerio de Capital Humano"
       },
       {
         "actor": "Argentinos por la Educación",
-        "postura": "El problema es estructural y precede a la pandemia. Sin trayectorias escolares completas, ningún plan de contenidos alcanza.",
+        "postura": "El problema es estructural y precede a la pandemia. Sin trayectorias escolares completas y mediciones rigurosas, ningún plan de contenidos alcanza. Solo 10 de 100 alumnos terminan la secundaria con saberes esperados.",
         "fuente": "Observatorio Argentinos por la Educación"
       },
       {
         "actor": "Cippec",
-        "postura": "El recorte presupuestario amenaza programas focalizados que funcionaban (jornada extendida, becas) y deja sin red a los quintiles bajos.",
+        "postura": "El recorte presupuestario amenaza programas focalizados que funcionaban. El financiamiento educativo en 2024 cayó 40% en términos reales — la mayor caída desde 1992 — y el ajuste continuaría en 2025.",
         "fuente": "Cippec"
-      },
-      {
-        "actor": "UNICEF",
-        "postura": "La recuperación pedagógica requiere inversión sostenida y políticas focalizadas en los más rezagados, no recortes generales.",
-        "fuente": "UNICEF LACRO"
       }
     ],
     "consenso": [
-      "Los resultados de aprendizaje en secundaria son críticos y empeoraron tras la pandemia.",
-      "La brecha por nivel socioeconómico es la dimensión más urgente.",
-      "Sin medir resultados (pruebas estandarizadas), cualquier diagnóstico es ciego."
+      "Los resultados de aprendizaje en secundaria son críticos: 54,6% por debajo del nivel básico en matemática, sólo 10% termina en tiempo y forma.",
+      "La brecha por nivel socioeconómico entre escuelas estatales y privadas se ensancha — Argentina es el único país de la región donde la brecha creció en la última década.",
+      "Sin medir resultados (Aprender + monitoreo provincial), cualquier diagnóstico es ciego."
     ],
     "disenso": [
-      "¿La salida es más presupuesto (Cippec/UNICEF) o más eficiencia del gasto y rediseño del incentivo (Ministerio)?",
-      "¿El foco va a primaria (alfabetización temprana) o también a recuperación intensiva en secundaria?",
+      "¿La salida es más presupuesto (Cippec) o eficiencia del gasto y rediseño del incentivo (Ministerio)?",
+      "¿El foco va a primaria (alfabetización temprana) o a recuperación intensiva en secundaria también?",
       "¿Política nacional uniforme o devolución total a las provincias con criterios mínimos?"
     ]
   },
@@ -79,35 +74,35 @@
         "titulo": "Capital Humano, Desregulación y Reforma del Estado",
         "fecha": "2024",
         "propuesta_relacionada": "Implementar programa de Vouchers educativos con 75% de subvención estatal para educación privada.",
-        "conexion": "Frente a la caída de aprendizajes y la inequidad por quintil, LyP propone trasladar el subsidio de la oferta (escuela) a la demanda (familia). El voucher permite que las familias de bajos ingresos accedan a escuelas de mejor desempeño y obliga a las escuelas a competir por matrícula y resultado.",
-        "argumento_aplicable": "El gasto educativo per cápita argentino está entre los más altos de la región y los resultados están entre los peores. El problema no es cuánto se gasta sino cómo: subsidiar la oferta sin condicionarla a desempeño protege escuelas, no estudiantes."
+        "conexion": "Frente a la caída de aprendizajes (54,6% por debajo de básico en matemática) y la ampliación de la brecha socioeconómica (única en la región), LyP propone trasladar el subsidio de la oferta (escuela) a la demanda (familia). El voucher permite que las familias de bajos ingresos accedan a escuelas con mejor desempeño y obliga a las escuelas a competir por matrícula y resultado.",
+        "argumento_aplicable": "El gasto educativo nacional cayó 40% en 2024 pero el problema no es sólo cuánto: subsidiar la oferta sin condicionarla a desempeño protege escuelas, no estudiantes. La brecha NSE creciente lo demuestra: la plata fluyó a la oferta y los pobres siguen perdiendo."
       },
       {
         "id": "lyp-capital-humano-desregulacion-reforma-estado",
         "titulo": "Capital Humano, Desregulación y Reforma del Estado",
         "fecha": "2024",
         "propuesta_relacionada": "Lanzar Plan de Alfabetización nacional para estudiantes de tercer grado.",
-        "conexion": "LyP respaldó el Plan de Alfabetización como medida de base. El dato de 49% por debajo de nivel básico en matemática a fin de secundaria refuerza la tesis: si la base lectora falla en primaria, el rezago se acumula y explota en secundaria.",
-        "argumento_aplicable": "Medir y exponer públicamente el resultado de cada provincia. Sin transparencia comparativa, no hay incentivo a corregir."
+        "conexion": "LyP respaldó el Plan de Alfabetización como medida de base. La adhesión federal de las 24 jurisdicciones y el salto presupuestario al 6,4% del gasto educativo nacional valida el diseño. El dato de 54,6% por debajo del nivel básico en matemática a fin de secundaria refuerza la tesis: si la base lectora falla en primaria, el rezago se acumula y explota en secundaria.",
+        "argumento_aplicable": "Medir y exponer públicamente el resultado de cada provincia. Sin transparencia comparativa (Aprender expandido + monitor jurisdiccional), no hay incentivo a corregir."
       }
     ]
   },
   "memo_borrador": {
-    "titulo": "Brechas de aprendizaje en secundaria: la urgencia es la calidad, no el presupuesto",
-    "tldr": "Los resultados Aprender 2024 confirman un diagnóstico que LyP viene haciendo hace años: el problema educativo argentino no es de cuánto se gasta, sino de cómo se gasta y a quién protege el sistema. Voucher educativo + alfabetización temprana + transparencia de resultados son la receta.",
-    "diagnostico": "El 49% de los estudiantes egresa de secundaria sin nivel básico en matemática, y solo 13 de cada 100 que entran a primer grado terminan con saberes esperados. La pandemia profundizó la brecha pero no la creó: el deterioro es estructural y de larga data. Aumentar el presupuesto sin cambiar incentivos sería repetir la receta que nos trajo hasta acá.",
-    "propuesta_lyp": "Avanzar con vouchers educativos focalizados en los quintiles 1 y 2 (75% de subvención estatal), reforzar el Plan de Alfabetización con metas verificables por provincia, y publicar un ranking público de resultados por escuela. La salida es competencia + transparencia, no más presupuesto sin condiciones.",
+    "titulo": "Brechas de aprendizaje en secundaria: la urgencia es la calidad y los incentivos, no más presupuesto",
+    "tldr": "Aprender 2024 confirma lo que LyP viene argumentando: 54,6% de los chicos sale de la secundaria sin nivel básico en matemática, sólo 10 de cada 100 termina en tiempo y forma, y la brecha entre escuelas estatales y privadas se amplía. Voucher + alfabetización temprana + transparencia de resultados son la receta.",
+    "diagnostico": "Aprender 2024 mostró que 54,6% de los estudiantes egresa de secundaria sin nivel básico en matemática y sólo 14,2% alcanza el satisfactorio. El Observatorio Argentinos por la Educación (2025) suma que apenas 10 de cada 100 terminan en tiempo y con saberes esperados. La inversión nacional en educación cayó 40% en 2024 — la mayor caída desde 1992 — y la brecha NSE entre escuelas estatales y privadas creció de 0,8 a 1,0, única en la región.",
+    "propuesta_lyp": "Avanzar con vouchers educativos focalizados en quintiles 1 y 2 (75% de subvención estatal), reforzar el Plan de Alfabetización con metas verificables por provincia y mantener su trayectoria presupuestaria, y publicar un ranking de resultados por escuela. La salida es competencia + transparencia, no más presupuesto sin condiciones.",
     "argumentos": [
-      "El gasto educativo argentino es uno de los más altos de la región y los resultados están entre los peores: el cuello de botella es el incentivo, no el monto.",
-      "La inequidad por quintil que UNICEF documenta es exactamente lo que el voucher resuelve: traslada el poder de elegir desde el sistema hacia la familia.",
-      "El Plan de Alfabetización ya tiene 18 provincias adheridas. Falta cerrar el círculo con evaluación pública y consecuencias por desempeño.",
+      "El gasto educativo argentino fue históricamente alto en términos del PBI y los resultados están entre los peores: el cuello de botella es el incentivo, no el monto.",
+      "La inequidad por NSE que documentan las pruebas 2024 es exactamente lo que el voucher ataca: traslada el poder de elegir desde el sistema hacia la familia.",
+      "El Plan de Alfabetización ya tiene a las 24 jurisdicciones adheridas y subió a 6,4% del gasto educativo. Falta cerrar el círculo con evaluación pública y consecuencias por desempeño.",
       "Sin ranking transparente por escuela, no hay manera de que las familias elijan ni de que el sistema corrija."
     ],
     "fuentes_citadas": [
-      "Aprender 2024 — Ministerio de Educación",
+      "Aprender 2024 — Ministerio de Capital Humano",
       "Argentinos por la Educación — Informe secundaria 2025",
-      "UNICEF LACRO — Educación post-pandemia",
-      "Cippec — Presupuesto educativo 2024"
+      "Argentinos por la Educación — Presupuesto Educativo Nacional 2025",
+      "Cippec — El financiamiento educativo en la Argentina"
     ]
   }
 }

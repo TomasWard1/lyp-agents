@@ -2,8 +2,8 @@
   "target": {
     "nombre": "Marcos Galperín",
     "tipo": "persona",
-    "rol": "Fundador y CEO de MercadoLibre (NASDAQ: MELI)",
-    "ubicacion": "Montevideo, Uruguay (residente fiscal desde 2017)"
+    "rol": "Fundador y Chairman de MercadoLibre (NASDAQ: MELI). Dejó el puesto de CEO en mayo de 2025 tras 26 años.",
+    "ubicacion": "Montevideo, Uruguay (residente fiscal — vivió 16 de los últimos 20 años allí)"
   },
   "score": 84,
   "score_breakdown": {
@@ -11,17 +11,17 @@
       "points": 33,
       "of": 35,
       "evidencias": [
-        "Posteos públicos consistentes en X defendiendo libre mercado, baja regulación e inversión privada como motor.",
-        "Mudanza fiscal a Uruguay (2017) citada públicamente como respuesta a la presión impositiva y regulatoria argentina — narrativa libertaria pura.",
-        "Apariciones en medios afines (Infobae, La Nación) defendiendo apertura económica y crítica al cepo cambiario."
+        "Posteos públicos consistentes en X (@marcos_galperin) defendiendo libre mercado, baja regulación y estabilidad de reglas como motor de inversión.",
+        "Frase pública sostenida desde 2022: «la gente está cansada del cambio de reglas» — defensa estructural de la previsibilidad regulatoria.",
+        "Cambio de residencia fiscal a Uruguay como respuesta documentada a la presión impositiva y la regulación argentina (estudio del Banco Mundial 2024 lo cita explícitamente)."
       ]
     },
     "capacidad": {
       "points": 22,
       "of": 25,
       "evidencias": [
-        "Forbes lo ubica entre los argentinos de mayor patrimonio neto (rango USD 6-9 mil millones según año).",
-        "Capacidad demostrada de financiar iniciativas a gran escala vía Endeavor Argentina y MELI Foundation."
+        "Forbes 2025 lo ubicó como el argentino más rico con USD 8.000 millones (puesto 382 global). Forbes 2026 lo bajó al #2 detrás de Paolo Rocca, pero patrimonio sigue en rango USD 7-9 mil millones.",
+        "Capacidad demostrada de financiar iniciativas a gran escala vía Endeavor Argentina y MELI Fund."
       ]
     },
     "precedente": {
@@ -29,15 +29,15 @@
       "of": 20,
       "evidencias": [
         "Aporte sostenido a Endeavor Argentina (red de emprendedores) — alineado con valores de mérito y capital humano.",
-        "Sin precedente público documentado de donación a think tanks liberales argentinos: oportunidad abierta."
+        "Sin precedente público documentado de donación a think tanks liberales argentinos. Es oportunidad abierta — Galperin canaliza filantropía vía Endeavor / educación, no vía investigación de política pública."
       ]
     },
     "red": {
       "points": 10,
       "of": 10,
       "evidencias": [
-        "Cercanía pública con Javier Milei: posteos de apoyo a anuncios de gabinete y reformas pro-mercado en X.",
-        "Vínculo con el ecosistema Atlas Network vía Endeavor (interlocutores compartidos con LyP)."
+        "Vínculo público con Javier Milei: posteos de respaldo a anuncios de gobierno y reformas pro-mercado en X.",
+        "Vínculo con el ecosistema Atlas Network vía Endeavor (interlocutores compartidos con LyP en eventos regionales)."
       ]
     },
     "acceso": {
@@ -51,85 +51,92 @@
   },
   "senales": [
     {
-      "fuente": "Forbes Argentina",
-      "url": "https://www.forbesargentina.com/",
-      "snippet": "Galperín lidera el ranking de argentinos más ricos con un patrimonio estimado en USD 8.000 millones tras la apreciación de MercadoLibre.",
+      "fuente": "Infobae · Ranking Forbes 2025",
+      "url": "https://www.infobae.com/economia/2025/04/01/ranking-forbes-2025-quienes-son-los-6-argentinos-que-integran-la-celebre-lista-de-los-mas-ricos-del-mundo/",
+      "snippet": "Galperín fue ubicado en el puesto 382 global con un patrimonio estimado de USD 8.000 millones, encabezando el ranking de argentinos más ricos publicado por Forbes en abril 2025.",
       "dim": "capacidad",
       "weight": 0.95
     },
     {
-      "fuente": "La Nación",
-      "url": "https://www.lanacion.com.ar/",
-      "snippet": "Galperín volvió a defender en X la baja de impuestos como condición para que vuelva la inversión: «un país no se construye con presión fiscal récord».",
+      "fuente": "Infobae · Ranking Forbes 2026",
+      "url": "https://www.infobae.com/economia/2026/03/10/ranking-forbes-2026-paolo-rocca-supero-a-marcos-galperin-y-es-el-nuevo-empresario-mas-rico-de-la-argentina/",
+      "snippet": "En el ranking Forbes 2026 Paolo Rocca superó a Galperín como el empresario más rico de la Argentina, aunque Galperín se mantiene en la lista global de billonarios.",
+      "dim": "capacidad",
+      "weight": 0.7
+    },
+    {
+      "fuente": "Infobae · Banco Mundial",
+      "url": "https://www.infobae.com/economia/2024/10/09/el-banco-mundial-analizo-las-razones-por-las-que-galperin-y-otros-empresarios-argentinos-se-fueron-a-uruguay/",
+      "snippet": "El Banco Mundial identificó cinco incentivos por los que empresarios como Galperín se mudaron a Uruguay: tributación territorial, tasa más baja para no residentes, competitividad del impuesto corporativo, tratados de doble imposición y secreto financiero.",
       "dim": "ideologia",
       "weight": 0.9
     },
     {
-      "fuente": "Infobae",
-      "url": "https://www.infobae.com/",
-      "snippet": "El fundador de MercadoLibre apoyó públicamente las reformas de desregulación impulsadas por el gobierno de Milei.",
+      "fuente": "Infobae · entrevista 2022",
+      "url": "https://www.infobae.com/economia/2022/04/29/marcos-galperin-fundador-de-mercado-libre-la-gente-esta-cansada-del-cambio-de-reglas/",
+      "snippet": "Galperín, en entrevista pública: «la gente está cansada del cambio de reglas». Crítica estructural a la presión fiscal y la regulación argentina como motivos del éxodo.",
       "dim": "ideologia",
-      "weight": 0.85
+      "weight": 0.95
     },
     {
-      "fuente": "El Cronista",
-      "url": "https://www.cronista.com/",
-      "snippet": "Endeavor Argentina, donde Galperín aporta tiempo y recursos, presentó la nueva camada de emprendedores con foco en salida exportadora.",
-      "dim": "precedente",
-      "weight": 0.7
+      "fuente": "Infobae · cambio CEO MercadoLibre",
+      "url": "https://www.infobae.com/economia/2025/05/25/clima-de-negocios-por-que-marcos-galperin-solto-las-riendas-de-mercado-libre-y-los-posibles-horizontes-del-argentino-mas-rico/",
+      "snippet": "En mayo 2025, Galperín anunció que dejaría el rol de CEO de MercadoLibre tras 26 años, manteniéndose como fundador y chairman. La transición se completó a fin de 2025.",
+      "dim": "acceso",
+      "weight": 0.6
     },
     {
       "fuente": "X / Twitter",
       "url": "https://x.com/marcos_galperin",
-      "snippet": "Hilo de Galperín celebrando la reducción del riesgo país y la apertura comercial; engagement directo con economistas del ecosistema liberal.",
+      "snippet": "Cuenta verificada activa, con engagement directo con economistas pro-mercado, comentarios sobre reformas y críticas a regulación. Canal abierto para outreach digital.",
       "dim": "red",
       "weight": 0.85
     },
     {
       "fuente": "Atlas Network",
       "url": "https://www.atlasnetwork.org/",
-      "snippet": "LyP es miembro del network. Endeavor (vinculada a Galperín) coincide con think tanks Atlas en eventos regionales.",
+      "snippet": "LyP es miembro del Atlas Network, network global de think tanks pro-libertad. Endeavor (vinculada a Galperín) coincide con think tanks Atlas en eventos LatAm — interlocutores compartidos.",
       "dim": "red",
       "weight": 0.6
     },
     {
-      "fuente": "LinkedIn",
-      "url": "https://www.linkedin.com/in/marcos-galperin/",
-      "snippet": "Founder & CEO MercadoLibre. Board: Endeavor Global, Globant. MBA Stanford.",
+      "fuente": "LinkedIn (perfil público)",
+      "url": "https://www.linkedin.com/in/marcosgalperin/",
+      "snippet": "Founder & Chairman MercadoLibre. Board: Endeavor Global, Globant. MBA Stanford. Datos profesionales públicos para mapeo de red.",
       "dim": "acceso",
       "weight": 0.5
     },
     {
-      "fuente": "La Nación",
-      "url": "https://www.lanacion.com.ar/",
-      "snippet": "Galperín se mudó a Montevideo en 2017: «en Argentina la presión fiscal y la imprevisibilidad regulatoria hacen inviable la inversión productiva».",
-      "dim": "ideologia",
-      "weight": 0.95
+      "fuente": "Endeavor Argentina",
+      "url": "https://endeavor.org.ar/",
+      "snippet": "Galperín es uno de los referentes históricos y aportantes de Endeavor Argentina, organización que fomenta el emprendedorismo de alto impacto en el país.",
+      "dim": "precedente",
+      "weight": 0.8
     }
   ],
   "banderas": [
     {
       "color": "amarilla",
-      "texto": "Reside fuera de Argentina (Uruguay) desde 2017 — engagement local presencial es más difícil; priorizar canales digitales o eventos regionales (Punta del Este, Atlas LatAm)."
+      "texto": "Reside fuera de Argentina (Uruguay) desde hace casi dos décadas — engagement local presencial es más difícil. Priorizar canales digitales o eventos regionales (Punta del Este, IDEA, Atlas LatAm)."
     },
     {
       "color": "amarilla",
-      "texto": "Sin precedente público de donación a think tanks liberales argentinos. Es un primer pedido — el approach inicial debe construir fit antes de pedir capital."
+      "texto": "Sin precedente público de donación a think tanks liberales argentinos. Su filantropía se canaliza vía Endeavor (emprendedorismo) y MELI Fund (educación). Es un primer pedido — el approach inicial debe construir fit antes de pedir capital."
     }
   ],
   "approach": {
     "estrategia": "intro_calida",
-    "razon": "Score 84 con ideología ya alineada y red existente vía Atlas/Endeavor. Una intro fría tendría baja conversion: vale la pena invertir en una intro cálida vía algún miembro del board de Endeavor o algún policy person del ecosistema Atlas que ya lo conozca.",
-    "primer_paso": "Pedir intro a Martín Migoya (Globant, board Endeavor) o a contacto de Atlas Network LatAm. Material de presentación: el último policy paper de LyP sobre desregulación + invitación al próximo Foro LyP."
+    "razon": "Score 84 con ideología ya alineada y red existente vía Atlas/Endeavor. Una intro fría tendría baja conversion: vale la pena invertir en una intro cálida vía algún miembro del board de Endeavor (donde Galperín tiene historia) o algún policy person del ecosistema Atlas Network LatAm que ya lo conozca.",
+    "primer_paso": "Pedir intro a algún board member de Endeavor Argentina (Martín Migoya/Globant es candidato natural) o a contacto de Atlas Network LatAm. Material de presentación: el último policy paper de LyP sobre desregulación + invitación al próximo Foro LyP. Evitar pedir donación directa en el primer contacto."
   },
   "fuentes_consultadas": [
-    "Forbes Argentina",
-    "La Nación",
     "Infobae",
-    "El Cronista",
-    "X / Twitter",
+    "Forbes Argentina",
+    "Banco Mundial",
     "Atlas Network",
-    "LinkedIn"
+    "X / Twitter",
+    "LinkedIn",
+    "Endeavor Argentina"
   ],
   "fuentes_no_aportaron": [
     "Templeton — sin grants directos a personas físicas argentinas en la base."
