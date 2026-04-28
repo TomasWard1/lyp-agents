@@ -219,8 +219,11 @@ section.economia-slide.with-result > * { transition: none; opacity: 1; transform
   align-items: center;
   margin-bottom: .5rem;
   gap: 1rem;
+  position: relative;
+  z-index: 10;
 }
 .result-bar .kicker { margin: 0; }
+.result-bar button { pointer-events: auto; }
 
 /* Secondary / small button variants */
 button.run.secondary {

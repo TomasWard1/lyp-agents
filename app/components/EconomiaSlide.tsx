@@ -138,10 +138,14 @@ footer .fuente { font-family: var(--sans); font-size: .78rem; color: var(--ink-s
           <header className="result-bar">
             <p className="kicker">Agente 1 — Economía · resultado</p>
             <button
+              type="button"
               className="run secondary small"
-              onClick={() => {
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
                 setGacetillaHtml("");
                 setStatus([]);
+                setRunning(false);
               }}
             >
               ↺ Volver

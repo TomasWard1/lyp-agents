@@ -116,36 +116,7 @@ export async function POST(req: NextRequest) {
         const decoder = new TextDecoder();
         let buf = "";
         let streaming = true;
-        // Strip everything emitted before the first `<article` and after `</article>` —
-        // the agent sometimes prepends a preamble or wraps in code fences. We
-        // accumulate text chunks, find the article boundary, and only forward
-        // what's strictly inside.
-        let textAccum = "";
-        let articleStarted = false;
-        let articleEnded = false;
-        const flushArticleSlice = () => {
-          if (articleEnded) return;
-          if (!articleStarted) {
-            const idx = textAccum.indexOf("<article");
-            if (idx === -1) return;
-            textAccum = textAccum.slice(idx);
-            articleStarted = true;
-          }
-          const endIdx = textAccum.indexOf("</article>");
-          if (endIdx !== -1) {
-            const final = textAccum.slice(0, endIdx + "</article>".length);
-            textAccum = "";
-            articleEnded = true;
-            send({ type: "html_chunk", content: final });
-            return;
-          }
-          // Hold back the last 16 chars in case </article> straddles a chunk boundary.
-          const safeLen = Math.max(0, textAccum.length - 16);
-          if (safeLen > 0) {
-            send({ type: "html_chunk", content: textAccum.slice(0, safeLen) });
-            textAccum = textAccum.slice(safeLen);
-          }
-        };
+        const streamer = makeArticleStreamer(send);
         while (streaming) {
           const { done, value } = await reader.read();
           if (done) break;
@@ -160,16 +131,13 @@ export async function POST(req: NextRequest) {
               const evt = JSON.parse(json);
               if (evt.type === "agent" && Array.isArray(evt.content)) {
                 for (const c of evt.content) {
-                  if (c.type === "text" && c.text) {
-                    textAccum += c.text;
-                    flushArticleSlice();
-                  }
+                  if (c.type === "text" && c.text) streamer.push(c.text);
                 }
-              } else if (evt.type === "tool_use") {
-                const tool = String(evt.tool_name ?? evt.name ?? evt.content?.[0]?.name ?? "");
-                const friendly = friendlyToolLabel(tool);
-                if (friendly) send({ type: "status", message: friendly });
+              } else if (evt.type === "agent_tool_use" || evt.type === "tool_use") {
+                const label = describeTool(evt);
+                if (label) send({ type: "status", message: label });
               } else if (evt.type === "status_idle" || evt.type === "status_terminated") {
+                streamer.finalize();
                 send({ type: "status", message: "Listo. Borrador armado." });
                 streaming = false;
                 break;
@@ -197,39 +165,100 @@ export async function POST(req: NextRequest) {
   });
 }
 
-type ReplayChunk = { offset_ms: number; payload: { type: string; content?: Array<{ type: string; text?: string }>; tool_name?: string; usage?: { duration_seconds?: number; input_tokens?: number; cache_read_input_tokens?: number; output_tokens?: number } } };
+type AgentEvent = {
+  type: string;
+  content?: Array<{ type: string; text?: string }>;
+  tool_name?: string;
+  input?: { command?: string; file_path?: string };
+};
+type ReplayChunk = { offset_ms: number; payload: AgentEvent };
 type Recording = { recorded_at: string; total_ms: number; chunks: ReplayChunk[] };
+
+/** Buffers agent text and emits HTML chunks while balancing <article> nesting.
+ * Necessary because the gacetilla wraps inner <article class="kpi"> elements,
+ * so a naïve indexOf("</article>") would terminate at the first KPI close. */
+function makeArticleStreamer(send: (p: unknown) => void) {
+  let buf = "";
+  let started = false;
+  let ended = false;
+  let cursor = 0;
+  const opens = /<article[\s>]/g;
+  const closes = /<\/article>/g;
+
+  const flush = (isFinal = false) => {
+    if (ended) return;
+    if (!started) {
+      const i = buf.indexOf("<article");
+      if (i === -1) return;
+      buf = buf.slice(i);
+      cursor = 0;
+      started = true;
+    }
+    // Walk from cursor forward, tracking <article> nesting depth from start.
+    // (We re-scan from buf[0] each time — small cost, simpler code.)
+    let depth = 0;
+    let endAt = -1;
+    const re = /<article[\s>]|<\/article>/g;
+    let m: RegExpExecArray | null;
+    while ((m = re.exec(buf))) {
+      if (m[0].startsWith("</")) {
+        depth -= 1;
+        if (depth === 0) { endAt = m.index + m[0].length; break; }
+      } else {
+        depth += 1;
+      }
+    }
+    if (endAt !== -1) {
+      send({ type: "html_chunk", content: buf.slice(cursor, endAt) });
+      buf = "";
+      cursor = 0;
+      ended = true;
+      return;
+    }
+    if (isFinal) {
+      send({ type: "html_chunk", content: buf.slice(cursor) });
+      ended = true;
+      return;
+    }
+    // Progressive: emit up to (length - 24) to avoid splitting tags.
+    const safe = Math.max(cursor, buf.length - 24);
+    if (safe > cursor) {
+      send({ type: "html_chunk", content: buf.slice(cursor, safe) });
+      cursor = safe;
+    }
+    void opens; void closes; // appease linters; reserved for future use
+  };
+
+  return {
+    push(text: string) { buf += text; flush(false); },
+    finalize() { flush(true); },
+  };
+}
+
+/** Translate tool invocations into Spanish status updates the audience can read. */
+function describeTool(evt: AgentEvent): string | null {
+  const name = (evt.tool_name ?? "").toLowerCase();
+  const cmd = evt.input?.command ?? "";
+  const path = evt.input?.file_path ?? "";
+  if (cmd.includes("run_bcra")) return "Consultando Banco Central…";
+  if (cmd.includes("run_indec")) return "Consultando INDEC…";
+  if (cmd.includes("run_sepa")) return "Mirando precios de supermercado…";
+  if (cmd.includes("run_tesoro")) return "Buscando licitaciones del Tesoro…";
+  if (cmd.includes("detect_anomalies")) return "Detectando movimientos raros…";
+  if (cmd.startsWith("ls ") || cmd.startsWith("cd ")) return "Mirando qué herramientas hay…";
+  if (cmd) return "Ejecutando un script…";
+  if (name === "read" && path) return `Leyendo ${path.split("/").pop()}…`;
+  if (name === "bash") return "Ejecutando un comando…";
+  if (name) return `Usando ${name}…`;
+  return null;
+}
 
 async function runReplay(send: (p: unknown) => void) {
   const rec = JSON.parse(readFileSync(RECORDING_PATH, "utf-8")) as Recording;
   const scale = Math.min(1, REPLAY_MAX_MS / rec.total_ms);
   send({ type: "status", message: "Buscando los datos de hoy…" });
 
-  let textAccum = "";
-  let articleStarted = false;
-  let articleEnded = false;
-  const flush = () => {
-    if (articleEnded) return;
-    if (!articleStarted) {
-      const i = textAccum.indexOf("<article");
-      if (i === -1) return;
-      textAccum = textAccum.slice(i);
-      articleStarted = true;
-    }
-    const e = textAccum.indexOf("</article>");
-    if (e !== -1) {
-      send({ type: "html_chunk", content: textAccum.slice(0, e + "</article>".length) });
-      textAccum = "";
-      articleEnded = true;
-      return;
-    }
-    const safe = Math.max(0, textAccum.length - 16);
-    if (safe > 0) {
-      send({ type: "html_chunk", content: textAccum.slice(0, safe) });
-      textAccum = textAccum.slice(safe);
-    }
-  };
-
+  const streamer = makeArticleStreamer(send);
   const t0 = Date.now();
   for (const chunk of rec.chunks) {
     const target = chunk.offset_ms * scale;
@@ -238,27 +267,17 @@ async function runReplay(send: (p: unknown) => void) {
     const evt = chunk.payload;
     if (evt.type === "agent" && Array.isArray(evt.content)) {
       for (const c of evt.content) {
-        if (c.type === "text" && c.text) {
-          textAccum += c.text;
-          flush();
-        }
+        if (c.type === "text" && c.text) streamer.push(c.text);
       }
-    } else if (evt.type === "tool_use") {
-      const tool = String(evt.tool_name ?? evt.content?.[0]?.type ?? "");
-      const friendly = friendlyToolLabel(tool);
-      if (friendly) send({ type: "status", message: friendly });
+    } else if (evt.type === "agent_tool_use" || evt.type === "tool_use") {
+      const label = describeTool(evt);
+      if (label) send({ type: "status", message: label });
     } else if (evt.type === "status_idle" || evt.type === "status_terminated") {
+      streamer.finalize();
       send({ type: "status", message: "Listo. Borrador armado." });
     }
   }
-}
-
-function friendlyToolLabel(tool: string): string | null {
-  const t = tool.toLowerCase();
-  if (t.includes("bash")) return "Consultando una fuente…";
-  if (t.includes("read") || t.includes("file")) return "Leyendo material editorial…";
-  if (t.includes("web")) return "Revisando una página oficial…";
-  return null;
+  streamer.finalize();
 }
 
 function spawnPython(mod: string, timeoutMs = 30_000): Promise<{ stdout: string; stderr: string }> {
