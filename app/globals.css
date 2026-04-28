@@ -807,3 +807,134 @@ section.pp-slide.split .split-right { min-height: 0; max-height: 88vh; }
   margin-right: .35rem;
 }
 @keyframes adm-spin { to { transform: rotate(360deg); } }
+
+/* ---------- Desarrollo Institucional — donor research ---------- */
+.di-target-card {
+  margin-top: 1.5rem;
+  padding: 1.1rem;
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 8px;
+  display: flex; flex-direction: column; gap: .9rem;
+}
+.di-target-meta { display: flex; flex-direction: column; gap: .15rem; }
+.di-target-name { font-family: var(--serif); font-size: 1.15rem; color: #fff; font-weight: 600; line-height: 1.2; }
+.di-target-rol { font-size: .82rem; color: rgba(255,255,255,.78); }
+.di-target-loc { font-size: .72rem; color: rgba(255,255,255,.5); }
+
+.di-trusted label {
+  display: block; font-size: .62rem;
+  text-transform: uppercase; letter-spacing: .12em;
+  color: rgba(255,255,255,.55); margin-bottom: .35rem; font-weight: 600;
+}
+.di-trusted-pills { display: flex; flex-wrap: wrap; gap: .3rem; }
+.di-pill {
+  font-family: var(--sans); font-size: .68rem;
+  padding: .25rem .55rem; border-radius: 999px;
+  background: rgba(211,31,44,.12); color: #ff8a92;
+  border: 1px solid rgba(211,31,44,.25);
+}
+
+.di-right {
+  padding: 1.2rem; overflow-y: auto;
+  max-height: calc(88vh - 2rem); overscroll-behavior: contain;
+  --ink: #14161d;
+  --ink-soft: #4d5366;
+  --rule: #d8cfb8;
+}
+.di-output { display: flex; flex-direction: column; gap: 1.2rem; }
+.di-stage {
+  background: #fff; border: 1px solid var(--rule); border-radius: 8px;
+  padding: 1.1rem 1.2rem; font-family: var(--sans); color: var(--ink);
+  animation: dh-fade-in .35s ease-out;
+}
+.di-stage > header { margin-bottom: .8rem; }
+.di-stage > header h3 {
+  font-family: var(--serif); font-size: 1.05rem; margin: 0;
+  font-weight: 600; color: var(--ink); line-height: 1.3;
+}
+
+/* Score panel — big number + dim breakdown bars */
+.di-score-row { display: grid; grid-template-columns: auto 1fr; gap: 1.4rem; align-items: center; }
+.di-score-num {
+  display: flex; flex-direction: column; align-items: center;
+  padding: .8rem 1.2rem; border-radius: 8px;
+  font-family: var(--serif);
+}
+.di-score-value { font-size: 3rem; font-weight: 700; line-height: 1; }
+.di-score-of { font-size: .82rem; color: var(--ink-soft); margin-top: .15rem; }
+.di-score-high { background: linear-gradient(135deg, #d4f4dd, #f0fbf3); color: #1d6d3a; }
+.di-score-high .di-score-of { color: #2c7a4b; }
+.di-score-med { background: linear-gradient(135deg, #fff3c8, #fefae5); color: #8a6d00; }
+.di-score-med .di-score-of { color: #c19a00; }
+.di-score-low { background: linear-gradient(135deg, #fde2e4, #fef0f1); color: var(--lyp-red); }
+
+.di-score-bars { display: flex; flex-direction: column; gap: .35rem; }
+.di-dim-row { display: flex; justify-content: space-between; font-size: .75rem; }
+.di-dim-label { color: var(--ink); font-weight: 600; }
+.di-dim-pts { font-family: var(--mono); color: var(--ink-soft); font-size: .72rem; }
+.di-dim-bar { height: 4px; background: #ebe5d4; border-radius: 2px; overflow: hidden; }
+.di-dim-bar > span { display: block; height: 100%; background: var(--lyp-red); transition: width .3s; }
+
+/* Señales list */
+.di-senales { list-style: none; padding: 0; margin: 0; }
+.di-senales li {
+  padding: .7rem 0; border-bottom: 1px dashed var(--rule);
+}
+.di-senales li:last-child { border-bottom: none; }
+.di-senal-meta {
+  display: flex; align-items: center; gap: .55rem; margin-bottom: .3rem;
+  font-size: .78rem;
+}
+.di-senal-meta a { color: var(--lyp-red); font-weight: 600; }
+.di-senal-meta a:hover { color: #ff5760; }
+.di-senal-text { font-size: .85rem; line-height: 1.5; color: var(--ink); margin: 0; }
+
+.di-dim-tag {
+  font-size: .58rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .1em;
+  padding: .15rem .5rem; border-radius: 3px;
+  background: #e8edf5; color: #2e3b52;
+}
+.di-dim-tag-ideologia { background: #fde2e4; color: var(--lyp-red); }
+.di-dim-tag-capacidad { background: #d4f4dd; color: #1d6d3a; }
+.di-dim-tag-precedente { background: #fff3c8; color: #8a6d00; }
+.di-dim-tag-red { background: #e8edf5; color: #2e3b52; }
+.di-dim-tag-acceso { background: #f0e8f5; color: #5e2e83; }
+
+.di-no-aporto {
+  margin-top: .8rem; padding: .55rem .75rem;
+  background: #fbf8f1; border-radius: 4px;
+  font-size: .76rem; color: var(--ink-soft);
+}
+.di-no-aporto strong { color: var(--ink); margin-right: .3rem; }
+
+/* Approach card — banderas + primer paso */
+.di-banderas { display: flex; flex-direction: column; gap: .4rem; margin-bottom: .8rem; }
+.di-bandera {
+  display: flex; align-items: flex-start; gap: .5rem;
+  padding: .55rem .75rem; border-radius: 4px;
+  font-size: .82rem; line-height: 1.45; color: var(--ink);
+}
+.di-bandera-amarilla { background: #fff3c8; }
+.di-bandera-roja { background: #fde2e4; }
+.di-bandera-dot {
+  display: inline-block; width: 8px; height: 8px;
+  border-radius: 50%; margin-top: .35rem; flex-shrink: 0;
+}
+.di-bandera-amarilla .di-bandera-dot { background: #c19a00; }
+.di-bandera-roja .di-bandera-dot { background: var(--lyp-red); }
+
+.di-approach-razon { font-size: .85rem; line-height: 1.5; color: var(--ink); margin: 0 0 .8rem; }
+
+.di-primer-paso {
+  background: #fbf8f1; padding: .7rem .85rem;
+  border-radius: 4px; border-left: 2px solid var(--lyp-red);
+  margin-bottom: 1rem;
+}
+.di-primer-paso label {
+  display: block; font-size: .58rem;
+  text-transform: uppercase; letter-spacing: .12em;
+  color: var(--lyp-red); margin-bottom: .2rem; font-weight: 700;
+}
+.di-primer-paso p { font-size: .85rem; line-height: 1.45; color: var(--ink); margin: 0; }

@@ -1,0 +1,137 @@
+{
+  "target": {
+    "nombre": "Marcos Galperín",
+    "tipo": "persona",
+    "rol": "Fundador y CEO de MercadoLibre (NASDAQ: MELI)",
+    "ubicacion": "Montevideo, Uruguay (residente fiscal desde 2017)"
+  },
+  "score": 84,
+  "score_breakdown": {
+    "ideologia": {
+      "points": 33,
+      "of": 35,
+      "evidencias": [
+        "Posteos públicos consistentes en X defendiendo libre mercado, baja regulación e inversión privada como motor.",
+        "Mudanza fiscal a Uruguay (2017) citada públicamente como respuesta a la presión impositiva y regulatoria argentina — narrativa libertaria pura.",
+        "Apariciones en medios afines (Infobae, La Nación) defendiendo apertura económica y crítica al cepo cambiario."
+      ]
+    },
+    "capacidad": {
+      "points": 22,
+      "of": 25,
+      "evidencias": [
+        "Forbes lo ubica entre los argentinos de mayor patrimonio neto (rango USD 6-9 mil millones según año).",
+        "Capacidad demostrada de financiar iniciativas a gran escala vía Endeavor Argentina y MELI Foundation."
+      ]
+    },
+    "precedente": {
+      "points": 12,
+      "of": 20,
+      "evidencias": [
+        "Aporte sostenido a Endeavor Argentina (red de emprendedores) — alineado con valores de mérito y capital humano.",
+        "Sin precedente público documentado de donación a think tanks liberales argentinos: oportunidad abierta."
+      ]
+    },
+    "red": {
+      "points": 10,
+      "of": 10,
+      "evidencias": [
+        "Cercanía pública con Javier Milei: posteos de apoyo a anuncios de gabinete y reformas pro-mercado en X.",
+        "Vínculo con el ecosistema Atlas Network vía Endeavor (interlocutores compartidos con LyP)."
+      ]
+    },
+    "acceso": {
+      "points": 7,
+      "of": 10,
+      "evidencias": [
+        "Activo en X (@marcos_galperin) con respuestas frecuentes a interlocutores del sector — canal directo posible.",
+        "Asistente recurrente al Council of the Americas y eventos de IDEA — overlap con asistentes LyP."
+      ]
+    }
+  },
+  "senales": [
+    {
+      "fuente": "Forbes Argentina",
+      "url": "https://www.forbesargentina.com/",
+      "snippet": "Galperín lidera el ranking de argentinos más ricos con un patrimonio estimado en USD 8.000 millones tras la apreciación de MercadoLibre.",
+      "dim": "capacidad",
+      "weight": 0.95
+    },
+    {
+      "fuente": "La Nación",
+      "url": "https://www.lanacion.com.ar/",
+      "snippet": "Galperín volvió a defender en X la baja de impuestos como condición para que vuelva la inversión: «un país no se construye con presión fiscal récord».",
+      "dim": "ideologia",
+      "weight": 0.9
+    },
+    {
+      "fuente": "Infobae",
+      "url": "https://www.infobae.com/",
+      "snippet": "El fundador de MercadoLibre apoyó públicamente las reformas de desregulación impulsadas por el gobierno de Milei.",
+      "dim": "ideologia",
+      "weight": 0.85
+    },
+    {
+      "fuente": "El Cronista",
+      "url": "https://www.cronista.com/",
+      "snippet": "Endeavor Argentina, donde Galperín aporta tiempo y recursos, presentó la nueva camada de emprendedores con foco en salida exportadora.",
+      "dim": "precedente",
+      "weight": 0.7
+    },
+    {
+      "fuente": "X / Twitter",
+      "url": "https://x.com/marcos_galperin",
+      "snippet": "Hilo de Galperín celebrando la reducción del riesgo país y la apertura comercial; engagement directo con economistas del ecosistema liberal.",
+      "dim": "red",
+      "weight": 0.85
+    },
+    {
+      "fuente": "Atlas Network",
+      "url": "https://www.atlasnetwork.org/",
+      "snippet": "LyP es miembro del network. Endeavor (vinculada a Galperín) coincide con think tanks Atlas en eventos regionales.",
+      "dim": "red",
+      "weight": 0.6
+    },
+    {
+      "fuente": "LinkedIn",
+      "url": "https://www.linkedin.com/in/marcos-galperin/",
+      "snippet": "Founder & CEO MercadoLibre. Board: Endeavor Global, Globant. MBA Stanford.",
+      "dim": "acceso",
+      "weight": 0.5
+    },
+    {
+      "fuente": "La Nación",
+      "url": "https://www.lanacion.com.ar/",
+      "snippet": "Galperín se mudó a Montevideo en 2017: «en Argentina la presión fiscal y la imprevisibilidad regulatoria hacen inviable la inversión productiva».",
+      "dim": "ideologia",
+      "weight": 0.95
+    }
+  ],
+  "banderas": [
+    {
+      "color": "amarilla",
+      "texto": "Reside fuera de Argentina (Uruguay) desde 2017 — engagement local presencial es más difícil; priorizar canales digitales o eventos regionales (Punta del Este, Atlas LatAm)."
+    },
+    {
+      "color": "amarilla",
+      "texto": "Sin precedente público de donación a think tanks liberales argentinos. Es un primer pedido — el approach inicial debe construir fit antes de pedir capital."
+    }
+  ],
+  "approach": {
+    "estrategia": "intro_calida",
+    "razon": "Score 84 con ideología ya alineada y red existente vía Atlas/Endeavor. Una intro fría tendría baja conversion: vale la pena invertir en una intro cálida vía algún miembro del board de Endeavor o algún policy person del ecosistema Atlas que ya lo conozca.",
+    "primer_paso": "Pedir intro a Martín Migoya (Globant, board Endeavor) o a contacto de Atlas Network LatAm. Material de presentación: el último policy paper de LyP sobre desregulación + invitación al próximo Foro LyP."
+  },
+  "fuentes_consultadas": [
+    "Forbes Argentina",
+    "La Nación",
+    "Infobae",
+    "El Cronista",
+    "X / Twitter",
+    "Atlas Network",
+    "LinkedIn"
+  ],
+  "fuentes_no_aportaron": [
+    "Templeton — sin grants directos a personas físicas argentinas en la base."
+  ]
+}

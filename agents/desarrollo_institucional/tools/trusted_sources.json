@@ -1,0 +1,50 @@
+{
+  "preferentes": [
+    {
+      "categoria": "Atlas Network",
+      "url": "https://www.atlasnetwork.org/",
+      "razon": "Directorio del network de think tanks liberales. LyP es miembro — los donantes históricos del network suelen tener intersección."
+    },
+    {
+      "categoria": "Templeton",
+      "url": "https://www.templeton.org/grants/grant-database",
+      "razon": "Base pública de grants de la John Templeton Foundation. Funder histórico de research liberty/freedom."
+    },
+    {
+      "categoria": "Templeton World Charity",
+      "url": "https://www.templetonworldcharity.org/",
+      "razon": "Funder afín, grants públicos en directorio."
+    },
+    {
+      "categoria": "La Nación (Argentina)",
+      "url": "https://www.lanacion.com.ar/",
+      "razon": "Cobertura business + ideológica, cubre figuras pro-mercado argentinas."
+    },
+    {
+      "categoria": "Forbes Argentina",
+      "url": "https://www.forbesargentina.com/",
+      "razon": "Perfiles de patrimonio y entrevistas con empresarios argentinos."
+    },
+    {
+      "categoria": "Infobae",
+      "url": "https://www.infobae.com/",
+      "razon": "Prensa argentina mainstream con cobertura de figuras públicas y tomas pro/anti gobierno."
+    },
+    {
+      "categoria": "El Cronista",
+      "url": "https://www.cronista.com/",
+      "razon": "Diario económico argentino — declaraciones de empresarios sobre regulación, impuestos, política."
+    },
+    {
+      "categoria": "LinkedIn (perfil público)",
+      "url": "https://www.linkedin.com/",
+      "razon": "Datos profesionales públicos: roles actuales y previos, juntas directivas."
+    },
+    {
+      "categoria": "X / Twitter (perfil público)",
+      "url": "https://x.com/",
+      "razon": "Postura pública del decision-maker — posteos sobre regulación, mercado, política."
+    }
+  ],
+  "fallback": "Búsqueda web abierta (Google, DuckDuckGo) sólo si los preferentes no aportan suficientes señales."
+}

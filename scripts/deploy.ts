@@ -16,6 +16,7 @@ import { economiaAgentConfig } from "../agents/economia/config";
 import { politicasPublicasAgentConfig } from "../agents/politicas_publicas/config";
 import { desarrolloHumanoAgentConfig } from "../agents/desarrollo_humano/config";
 import { administracionAgentConfig } from "../agents/administracion/config";
+import { desarrolloInstitucionalAgentConfig } from "../agents/desarrollo_institucional/config";
 import { lypProdEnvironment } from "../environments/lyp-prod";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -88,6 +89,18 @@ const SPECS: AgentSpec[] = [
     extraDirs: [
       { src: "tools/proveedores_catalogo.json", dest: "tools/proveedores_catalogo.json" },
       { src: "tools/factura-demo.pdf", dest: "tools/factura-demo.pdf" },
+    ],
+  },
+  {
+    agentEnvKey: "LYP_DESARROLLO_INSTITUCIONAL_AGENT_ID",
+    skillEnvKey: "SKILL_DESARROLLO_INSTITUCIONAL_ID",
+    skillName: "lyp-desarrollo-institucional",
+    skillTitle: "LyP Desarrollo Institucional",
+    agentConfig: desarrolloInstitucionalAgentConfig,
+    agentDir: resolve(ROOT, "agents/desarrollo_institucional"),
+    toolFiles: ["fetch_url.py", "score_donor.py"],
+    extraDirs: [
+      { src: "tools/trusted_sources.json", dest: "tools/trusted_sources.json" },
     ],
   },
 ];

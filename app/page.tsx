@@ -3,6 +3,7 @@ import { EconomiaSlide } from "./components/EconomiaSlide";
 import { PoliticasPublicasSlide } from "./components/PoliticasPublicasSlide";
 import { DesarrolloHumanoSlide } from "./components/DesarrolloHumanoSlide";
 import { AdministracionSlide } from "./components/AdministracionSlide";
+import { DesarrolloInstitucionalSlide } from "./components/DesarrolloInstitucionalSlide";
 
 export default function Home() {
   return (
@@ -46,9 +47,11 @@ export default function Home() {
 
       <AdministracionSlide />
 
+      <DesarrolloInstitucionalSlide />
+
       <section className="slide">
-        <p className="kicker">Después siguen</p>
-        <h2>Donantes y prensa.</h2>
+        <p className="kicker">Último</p>
+        <h2>Prensa.</h2>
         <p className="lead">
           Tres asistentes más: uno investiga potenciales donantes, otro lee facturas y las carga
           al sistema contable, y el último monitorea menciones en medios.
