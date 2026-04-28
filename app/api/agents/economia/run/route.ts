@@ -57,10 +57,7 @@ export async function POST(req: NextRequest) {
       }
 
       if (!apiKey || !agentId || !envId) {
-        send({
-          type: "status",
-          message: "[modo local] Sin agent deployeado. Corriendo runners Python directamente...",
-        });
+        send({ type: "status", message: "Buscando los datos de hoy…" });
         await runLocalFallback(send);
         send({ type: "done" });
         controller.close();
@@ -68,7 +65,7 @@ export async function POST(req: NextRequest) {
       }
 
       try {
-        send({ type: "status", message: "→ creando sesión..." });
+        send({ type: "status", message: "Conectando con el asistente…" });
         const sessionRes = await fetch(`${API_BASE}/sessions`, {
           method: "POST",
           headers: authHeaders(apiKey, BETA_MANAGED),
@@ -76,10 +73,8 @@ export async function POST(req: NextRequest) {
         });
         if (!sessionRes.ok) throw new Error(`session create ${sessionRes.status}: ${await sessionRes.text()}`);
         const session = (await sessionRes.json()) as { id: string };
-        send({ type: "status", message: `  session ${session.id}` });
 
         // Open the stream FIRST (race-condition: only events after open are delivered).
-        send({ type: "status", message: "→ abriendo stream..." });
         const streamRes = await fetch(`${API_BASE}/sessions/${session.id}/stream?beta=true`, {
           method: "GET",
           headers: { ...authHeaders(apiKey, BETA_STREAM), accept: "text/event-stream" },
@@ -107,7 +102,7 @@ export async function POST(req: NextRequest) {
           }),
         });
         if (!sendRes.ok) throw new Error(`event send ${sendRes.status}: ${await sendRes.text()}`);
-        send({ type: "status", message: "→ agente ejecutando..." });
+        send({ type: "status", message: "Buscando los datos de hoy…" });
 
         // SSE event-type mapping (short forms used by the stream endpoint —
         // distinct from the dotted names returned by the events list endpoint):
@@ -171,16 +166,11 @@ export async function POST(req: NextRequest) {
                   }
                 }
               } else if (evt.type === "tool_use") {
-                const name = evt.tool_name ?? evt.name ?? evt.content?.[0]?.name ?? "tool";
-                send({ type: "status", message: `  → ${name}` });
+                const tool = String(evt.tool_name ?? evt.name ?? evt.content?.[0]?.name ?? "");
+                const friendly = friendlyToolLabel(tool);
+                if (friendly) send({ type: "status", message: friendly });
               } else if (evt.type === "status_idle" || evt.type === "status_terminated") {
-                if (evt.usage) {
-                  const u = evt.usage;
-                  send({
-                    type: "status",
-                    message: `  ✓ session done (${u.duration_seconds?.toFixed?.(1) ?? "?"}s, in=${u.input_tokens ?? 0}+${u.cache_read_input_tokens ?? 0} cached, out=${u.output_tokens ?? 0})`,
-                  });
-                }
+                send({ type: "status", message: "Listo. Borrador armado." });
                 streaming = false;
                 break;
               }
@@ -212,9 +202,8 @@ type Recording = { recorded_at: string; total_ms: number; chunks: ReplayChunk[] 
 
 async function runReplay(send: (p: unknown) => void) {
   const rec = JSON.parse(readFileSync(RECORDING_PATH, "utf-8")) as Recording;
-  // Compress timeline: cap to REPLAY_MAX_MS, scale offsets uniformly.
   const scale = Math.min(1, REPLAY_MAX_MS / rec.total_ms);
-  send({ type: "status", message: `→ replay (${(rec.total_ms / 1000).toFixed(0)}s comprimido a ${((rec.total_ms * scale) / 1000).toFixed(0)}s)` });
+  send({ type: "status", message: "Buscando los datos de hoy…" });
 
   let textAccum = "";
   let articleStarted = false;
@@ -255,16 +244,21 @@ async function runReplay(send: (p: unknown) => void) {
         }
       }
     } else if (evt.type === "tool_use") {
-      const name = evt.tool_name ?? evt.content?.[0]?.type ?? "tool";
-      send({ type: "status", message: `  → ${name}` });
+      const tool = String(evt.tool_name ?? evt.content?.[0]?.type ?? "");
+      const friendly = friendlyToolLabel(tool);
+      if (friendly) send({ type: "status", message: friendly });
     } else if (evt.type === "status_idle" || evt.type === "status_terminated") {
-      const u = evt.usage;
-      if (u) send({
-        type: "status",
-        message: `  ✓ replay done (origen ${u.duration_seconds?.toFixed?.(1) ?? "?"}s, in=${u.input_tokens ?? 0}+${u.cache_read_input_tokens ?? 0} cached, out=${u.output_tokens ?? 0})`,
-      });
+      send({ type: "status", message: "Listo. Borrador armado." });
     }
   }
+}
+
+function friendlyToolLabel(tool: string): string | null {
+  const t = tool.toLowerCase();
+  if (t.includes("bash")) return "Consultando una fuente…";
+  if (t.includes("read") || t.includes("file")) return "Leyendo material editorial…";
+  if (t.includes("web")) return "Revisando una página oficial…";
+  return null;
 }
 
 function spawnPython(mod: string, timeoutMs = 30_000): Promise<{ stdout: string; stderr: string }> {
@@ -285,23 +279,24 @@ function spawnPython(mod: string, timeoutMs = 30_000): Promise<{ stdout: string;
 
 async function runLocalFallback(send: (p: unknown) => void) {
   const tools = [
-    { name: "BCRA", mod: "agents.economia.tools.run_bcra", timeoutMs: 30_000 },
+    { name: "Banco Central", mod: "agents.economia.tools.run_bcra", timeoutMs: 30_000 },
     { name: "INDEC", mod: "agents.economia.tools.run_indec", timeoutMs: 30_000 },
-    { name: "SEPA", mod: "agents.economia.tools.run_sepa", timeoutMs: 240_000 },
+    { name: "Precios de supermercado", mod: "agents.economia.tools.run_sepa", timeoutMs: 240_000 },
     { name: "Tesoro", mod: "agents.economia.tools.run_tesoro", timeoutMs: 30_000 },
   ];
   const collected: Record<string, unknown> = {};
   for (const t of tools) {
-    send({ type: "status", message: `→ ${t.name}` });
+    send({ type: "status", message: `Consultando ${t.name}…` });
     try {
       const { stdout } = await spawnPython(t.mod, t.timeoutMs);
-      collected[t.name.toLowerCase()] = JSON.parse(stdout);
-      send({ type: "status", message: `  ✓ ${t.name} ok` });
+      const key = t.mod.split(".").pop()!.replace("run_", "");
+      collected[key] = JSON.parse(stdout);
     } catch (e: unknown) {
       const msg = e instanceof Error ? e.message : String(e);
-      send({ type: "status", message: `  ✗ ${t.name}: ${msg.slice(0, 120)}` });
+      send({ type: "status", message: `No se pudo leer ${t.name} (${msg.slice(0, 80)})` });
     }
   }
+  send({ type: "status", message: "Listo. Borrador armado." });
   send({ type: "html_chunk", content: renderFallbackGacetilla(collected) });
 }
 

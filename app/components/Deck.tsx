@@ -7,8 +7,7 @@ import { useEffect, useRef, useState, Children, isValidElement } from "react";
  * the viewport. Slides reveal on scroll-into-view via IntersectionObserver
  * (the .in-view class triggers the fade/slide CSS in globals.css).
  *
- * Also renders a small right-side progress dot column so the audience knows
- * how many slides are left.
+ * Keyboard: ↓/→/Space/PageDown next, ↑/←/PageUp prev, Home/End jump.
  */
 export function Deck({ children }: { children: React.ReactNode }) {
   const ref = useRef<HTMLElement>(null);
@@ -18,13 +17,13 @@ export function Deck({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     const root = ref.current;
     if (!root) return;
-    const slides = root.querySelectorAll<HTMLElement>("section.slide");
+    const slides = Array.from(root.querySelectorAll<HTMLElement>("section.slide"));
     const obs = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
           if (e.isIntersecting) {
             e.target.classList.add("in-view");
-            const idx = Array.from(slides).indexOf(e.target as HTMLElement);
+            const idx = slides.indexOf(e.target as HTMLElement);
             if (idx >= 0) setActive(idx);
           }
         }
@@ -32,8 +31,46 @@ export function Deck({ children }: { children: React.ReactNode }) {
       { threshold: 0.55 },
     );
     slides.forEach((s) => obs.observe(s));
-    return () => obs.disconnect();
-  }, []);
+
+    const goTo = (i: number) => {
+      const target = slides[Math.max(0, Math.min(slides.length - 1, i))];
+      target?.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+
+    const onKey = (e: KeyboardEvent) => {
+      // Don't hijack inputs/buttons that need keys.
+      const t = e.target as HTMLElement;
+      if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+      switch (e.key) {
+        case "ArrowDown":
+        case "ArrowRight":
+        case "PageDown":
+        case " ":
+          e.preventDefault();
+          goTo(active + 1);
+          break;
+        case "ArrowUp":
+        case "ArrowLeft":
+        case "PageUp":
+          e.preventDefault();
+          goTo(active - 1);
+          break;
+        case "Home":
+          e.preventDefault();
+          goTo(0);
+          break;
+        case "End":
+          e.preventDefault();
+          goTo(slides.length - 1);
+          break;
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      obs.disconnect();
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [active]);
 
   return (
     <>

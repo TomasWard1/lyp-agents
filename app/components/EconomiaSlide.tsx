@@ -102,42 +102,55 @@ footer .fuente { font-family: var(--sans); font-size: .78rem; color: var(--ink-s
     setRunning(false);
   }
 
+  const showResult = !!srcDoc;
+
   return (
-    <section className="slide">
-      <p className="kicker">Agente 01 — Economía</p>
-      <h1 className="hero">
-        Datos crudos a borrador <em>en vivo</em>.
-      </h1>
-
-      <div className="runner">
-        <p className="lead">
-          BCRA · INDEC · SEPA · Tesoro. Anomalías y composición editorial en formato LyP.
-        </p>
-        <div style={{ display: "flex", gap: ".7rem", flexWrap: "wrap" }}>
-          <button className="run" onClick={() => runAgent(true)} disabled={running}>
-            {running ? "Corriendo..." : "Ejecutar (demo)"}
-          </button>
-          <button
-            className="run"
-            onClick={() => runAgent(false)}
-            disabled={running}
-            style={{ background: "transparent", color: "var(--ink-soft)", boxShadow: "none", border: "1px solid var(--rule)" }}
-          >
-            Live
-          </button>
-        </div>
-        {status.length > 0 && <div className="status">{status.join("\n")}</div>}
-      </div>
-
-      {srcDoc && (
-        <div className="output-frame">
-          <iframe
-            title="Borrador de gacetilla"
-            sandbox=""
-            srcDoc={srcDoc}
-            style={{ width: "100%", height: "70vh", border: 0, display: "block" }}
-          />
-        </div>
+    <section className={`slide economia-slide ${showResult ? "with-result" : ""}`}>
+      {!showResult && (
+        <>
+          <p className="kicker">Agente 1 — Economía</p>
+          <h1 className="hero">
+            Del dato suelto al <em>borrador listo</em>.
+          </h1>
+          <div className="runner">
+            <p className="lead">
+              El agente busca los números del Banco Central, INDEC, precios de supermercado y
+              licitaciones del Tesoro. Detecta lo raro y arma un primer borrador del informe.
+            </p>
+            <div style={{ display: "flex", gap: ".7rem", flexWrap: "wrap" }}>
+              <button className="run" onClick={() => runAgent(true)} disabled={running}>
+                {running ? "Trabajando..." : "Probar"}
+              </button>
+              <button
+                className="run secondary"
+                onClick={() => runAgent(false)}
+                disabled={running}
+              >
+                En vivo
+              </button>
+            </div>
+            {status.length > 0 && <div className="status">{status.join("\n")}</div>}
+          </div>
+        </>
+      )}
+      {showResult && (
+        <>
+          <header className="result-bar">
+            <p className="kicker">Agente 1 — Economía · resultado</p>
+            <button
+              className="run secondary small"
+              onClick={() => {
+                setGacetillaHtml("");
+                setStatus([]);
+              }}
+            >
+              ↺ Volver
+            </button>
+          </header>
+          <div className="output-frame full">
+            <iframe title="Borrador del informe" sandbox="" srcDoc={srcDoc} />
+          </div>
+        </>
       )}
     </section>
   );
