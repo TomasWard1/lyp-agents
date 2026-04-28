@@ -227,23 +227,28 @@ button.run.pdf-float::after { content: ""; }
   display: block;
 }
 
-/* Economía slide: split layout — controls left, result right. Always visible
- * so the audience sees the agent build the report next to the call-to-action. */
-section.economia-slide.split {
+/* Generic split layout — controls left, result right. Used by Economía and
+ * Políticas Públicas. Slide stays viewport-height; overflow lives inside the
+ * right column so snap-scroll keeps working. */
+section.slide.split {
   display: grid;
   grid-template-columns: minmax(360px, 38%) 1fr;
   gap: 3vw;
   align-items: stretch;
   padding: 6vh 5vw;
 }
-section.economia-slide.split > * { opacity: 0; transform: translateY(24px); transition: opacity .9s ease, transform .9s cubic-bezier(.2,.8,.2,1); }
-section.economia-slide.split.in-view > *,
-section.economia-slide.in-view > * { opacity: 1; transform: none; }
+section.slide.split > * { opacity: 0; transform: translateY(24px); transition: opacity .9s ease, transform .9s cubic-bezier(.2,.8,.2,1); }
+section.slide.split.in-view > * { opacity: 1; transform: none; }
 
-.split-left { display: flex; flex-direction: column; justify-content: center; gap: 1.2rem; min-width: 0; }
+.split-left { display: flex; flex-direction: column; justify-content: center; gap: 1rem; min-width: 0; }
 .split-left .kicker { margin: 0; }
-.split-left .hero { margin: 0; }
-.split-left .lead { margin: 0; }
+.split-left .hero {
+  margin: 0;
+  /* Smaller in split: leaves room without clipping wide words like "corpus LyP" */
+  font-size: clamp(1.8rem, 3.4vw, 3.4rem);
+  max-width: 100%;
+}
+.split-left .lead { margin: 0; font-size: clamp(.95rem, 1.1vw, 1.05rem); }
 
 .run-row { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: .5rem; }
 
@@ -308,6 +313,7 @@ button.run.small {
 
 /* Políticas Públicas slide: accordion of normativa cards */
 section.pp-slide.split { padding: 6vh 5vw; }
+section.pp-slide.split .split-right { min-height: 0; max-height: 88vh; }
 .pp-summary {
   font-family: var(--sans);
   color: var(--ink-soft);
@@ -338,7 +344,8 @@ section.pp-slide.split { padding: 6vh 5vw; }
   display: flex;
   align-items: stretch;
   min-width: 0;
-  height: 100%;
+  min-height: 0;
+  max-height: 100%;
 }
 .pp-accordion {
   flex: 1;
@@ -346,9 +353,12 @@ section.pp-slide.split { padding: 6vh 5vw; }
   flex-direction: column;
   gap: .55rem;
   overflow-y: auto;
+  overscroll-behavior: contain;
   padding-right: .5rem;
   scrollbar-width: thin;
   scrollbar-color: var(--lyp-red) transparent;
+  /* Hard cap so the slide stays inside the viewport and the deck snap survives */
+  max-height: calc(88vh - 2rem);
 }
 .pp-accordion::-webkit-scrollbar { width: 6px; }
 .pp-accordion::-webkit-scrollbar-thumb { background: var(--lyp-red); border-radius: 3px; }
