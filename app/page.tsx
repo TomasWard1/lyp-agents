@@ -1,6 +1,7 @@
 import { Deck } from "./components/Deck";
 import { EconomiaSlide } from "./components/EconomiaSlide";
 import { PoliticasPublicasSlide } from "./components/PoliticasPublicasSlide";
+import { DesarrolloHumanoSlide } from "./components/DesarrolloHumanoSlide";
 
 export default function Home() {
   return (
@@ -40,14 +41,7 @@ export default function Home() {
 
       <PoliticasPublicasSlide />
 
-      <section className="slide">
-        <p className="kicker">Próximo</p>
-        <h2>Investigación — el archivero.</h2>
-        <p className="lead">
-          Recolecta papers y estudios académicos, explica el contexto en el que fueron escritos.
-          La interpretación final queda en manos del equipo.
-        </p>
-      </section>
+      <DesarrolloHumanoSlide />
 
       <section className="slide">
         <p className="kicker">Después siguen</p>
