@@ -1,0 +1,73 @@
+{
+  "id": "penalidades-sector-agropecuario",
+  "titulo": "Las Penalidades del Sector Agropecuario",
+  "fecha": "2024",
+  "autores": [
+    "Fundación Libertad y Progreso"
+  ],
+  "tema_principal": "economia",
+  "subtemas": [
+    "sector agropecuario",
+    "derechos de exportación",
+    "retenciones",
+    "brecha cambiaria",
+    "competitividad"
+  ],
+  "tipo_documento": "libro",
+  "resumen_ejecutivo": "El capítulo analiza las principales distorsiones que afectan al sector agropecuario argentino: deterioro macroeconómico, costos logísticos elevados, presión impositiva, derechos de exportación, brecha cambiaria y retenciones. Argentina es el único país de la OCDE que castiga con impuestos (25,5% de ingresos agrícolas) en lugar de subsidiar la producción agrícola, generando desinversión y pérdida de competitividad.",
+  "propuestas_clave": [
+    "Reducir los derechos de exportación sobre productos agrícolas, particularmente sobre soja que alcanza 26% de alícuota",
+    "Eliminar o reducir significativamente las retenciones sobre exportaciones agropecuarias",
+    "Reducir costos logísticos e infraestructura que generan sobrecostos del 51% en importaciones versus región",
+    "Establecer subsidios o apoyo gubernamental al sector agropecuario en lugar de impuestos, alineándose con países OCDE",
+    "Eliminar controles de capitales que generan brecha cambiaria paralela",
+    "Unificar el tipo de cambio para eliminar la brecha cambiaria que alcanzó 162,9% en octubre 2023",
+    "Mejorar competitividad mediante reducción de carga tributaria agregada sobre el sector",
+    "Facilitar financiamiento a tasas razonables mediante estabilidad macroeconómica"
+  ],
+  "argumentos_centrales": "El sector agropecuario argentino enfrenta una penalidad estructural única entre naciones desarrolladas: es el único país OCDE que castiga con impuestos (25,5% de ingresos agrícolas promedio 2000-2022) en lugar de subsidiar. Esta carga se agrava por derechos de exportación que alcanzaron máximos históricos de 38% en soja (2008), retenciones que combinadas con brecha cambiaria reducen el ingreso neto del productor a 46,7% en escenarios de 30% retenciones y 50% brecha, costos logísticos 51-70% superiores a la región, y acceso limitado a financiamiento. El resultado: Argentina pasó de 15.075 empresas exportadoras en 2006 a 8.798 en 2023, afectando inversión, rotación de cultivos y empleo.",
+  "keywords": [
+    "derechos de exportación",
+    "retenciones",
+    "brecha cambiaria",
+    "dólar oficial",
+    "dólar paralelo",
+    "sector agropecuario",
+    "soja",
+    "maíz",
+    "trigo",
+    "subsidios agrícolas",
+    "competitividad",
+    "costos logísticos",
+    "financiamiento agrícola",
+    "presión impositiva",
+    "controles de capitales",
+    "estabilidad macroeconómica",
+    "producción agrícola",
+    "exportaciones",
+    "ingresos agrícolas",
+    "tipo de cambio"
+  ],
+  "instrumentos_juridicos": [
+    "ley",
+    "decreto",
+    "resolucion"
+  ],
+  "destinatarios": [
+    "min_economia",
+    "min_agricultura",
+    "congreso",
+    "poder_ejecutivo",
+    "afip",
+    "bcra"
+  ],
+  "fuente_pdf": "corpus/raw/LyP El camino hacia el cambio.pdf",
+  "origen_capitulo": {
+    "numero": 14,
+    "titulo": "Las Penalidades Del Sector",
+    "paginas": [
+      205,
+      212
+    ]
+  }
+}

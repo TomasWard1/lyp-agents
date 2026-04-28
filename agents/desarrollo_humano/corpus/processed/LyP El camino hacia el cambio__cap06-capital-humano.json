@@ -1,0 +1,91 @@
+{
+  "id": "lyp-capital-humano-desregulacion-reforma-estado",
+  "titulo": "Capital Humano, Desregulación y Reforma del Estado - Capítulo 6 de 'El camino hacia el cambio'",
+  "fecha": "2024",
+  "autores": [
+    "Fundación Libertad y Progreso"
+  ],
+  "tema_principal": "desregulacion",
+  "subtemas": [
+    "reforma estatal",
+    "capital humano",
+    "politica social",
+    "educacion",
+    "salud"
+  ],
+  "tipo_documento": "libro",
+  "resumen_ejecutivo": "Capítulo que documenta medidas de desregulación y reforma estatal implementadas durante el primer año del gobierno de Milei (2024-2025), con énfasis en la eliminación de intermediarios en planes sociales, digitalización de trámites, creación del Ministerio de Desregulación, reformas en salud y justicia, cambios en relaciones exteriores, y reforma laboral mediante DNU 70/2023 y Ley 27742.",
+  "propuestas_clave": [
+    "Aumentar la Tarjeta Alimentar en 100% y eliminar intermediarios de planes sociales y comedores.",
+    "Digitalizar trámites de ANSES mediante diversos canales y reestructurar el plan Potenciar Trabajo.",
+    "Implementar programa de Vouchers educativos con 75% de subvención estatal para educación privada.",
+    "Desregular el mercado aéreo, permitiendo ingreso de nuevos operadores y nuevas líneas de transporte.",
+    "Desregular mercado de warrants permitiendo libre emisión.",
+    "Autorizar pago de propinas mediante medios electrónicos y permitir que compañías de seguros operen libremente.",
+    "Desregular servicio de transporte de pasajeros permitiendo que transportistas determinen el servicio.",
+    "Reglamentar reforma laboral permitiendo regularizar empleados no registrados y modificar sistema de cese laboral.",
+    "Establecer Fondo de Cese como mecanismo opcional de indemnización con aporte máximo del 8% de remuneración.",
+    "Permitir venta libre de medicamentos sin prescripción en góndolas de farmacias.",
+    "Eliminar intermediación de obras sociales frente a prepagas y permitir derivación directa de aportes.",
+    "Implementar receta electrónica para prescripción de medicamentos.",
+    "Desregular comercio eliminando estampillado, Valores Criterio y veedor local de productos importados.",
+    "Desregular servicio de correo y operadores postales.",
+    "Crear Mesa de Diálogo Social entre sectores público y económico.",
+    "Lanzar Plan de Alfabetización nacional para estudiantes de tercer grado.",
+    "Declarar esencial servicio de aeronáutica civil y comercial garantizando nivel mínimo de servicio.",
+    "Auditar universidades nacionales mediante SIGEN y regular administración financiera de universidades.",
+    "Eliminar Ministerio de la Mujer, Género y Diversidad y cerrar 81 centros de Acceso a la Justicia.",
+    "Cerrar INADI y crear Registro Único Nacional Automotor con inscripción digital de 0km.",
+    "Crear Comisión para reformar Código Penal y lograr inclusión argentina en GAFI.",
+    "Adherir a OCDE e iniciar diálogo estratégico con Estados Unidos.",
+    "Desregular obras sociales y prepagas para impulsar libre competencia."
+  ],
+  "argumentos_centrales": "El documento presenta un balance del primer año de gobierno de Milei, documentando medidas de desregulación y reforma estatal como respuesta a ineficiencias administrativas acumuladas. La premisa es que regulaciones excesivas obstaculizaban la actividad económica, la calidad de servicios públicos y la competencia. Se señala que el Ministerio de Capital Humano logró detectar corrupción mediante auditorías y eliminó intermediarios que malversaban fondos públicos. La reforma laboral (DNU 70/2023 y Ley 27742) buscó reducir el costo del despido mediante fondos de capitalización alternativos, simplificar registración y dar seguridad jurídica, aunque fue limitada por decisión judicial y negociaciones parlamentarias. En salud, se propuso desregular obras sociales y prepagas para generar competencia, implementar receta electrónica y permitir venta libre de medicamentos. Se menciona que estas medidas enfrentaron resistencias sindicales y políticas pero representan cambios estructurales hacia un Estado más eficiente y menos intervencionista.",
+  "keywords": [
+    "desregulacion",
+    "reforma estatal",
+    "ministerio capital humano",
+    "planes sociales",
+    "vouchers educativos",
+    "mercado aereo",
+    "reforma laboral",
+    "fondo de cese",
+    "indemnizacion",
+    "obras sociales",
+    "prepagas",
+    "receta electronica",
+    "medicamentos",
+    "transporte pasajeros",
+    "comercio exterior",
+    "corrupcion",
+    "digitalización",
+    "ANSES",
+    "educacion privada",
+    "competencia"
+  ],
+  "instrumentos_juridicos": [
+    "decreto",
+    "ley",
+    "decreto de necesidad y urgencia"
+  ],
+  "destinatarios": [
+    "min_capital_humano",
+    "min_desregulacion",
+    "min_salud",
+    "min_justicia",
+    "min_relaciones_exteriores",
+    "ANSES",
+    "SIGEN",
+    "poder_ejecutivo",
+    "congreso"
+  ],
+  "fuente_pdf": "corpus/raw/LyP El camino hacia el cambio.pdf",
+  "origen_capitulo": {
+    "numero": 6,
+    "titulo": "Capital Humano",
+    "paginas": [
+      65,
+      86
+    ]
+  }
+}

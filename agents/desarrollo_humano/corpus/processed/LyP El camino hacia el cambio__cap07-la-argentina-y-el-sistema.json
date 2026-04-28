@@ -1,0 +1,72 @@
+{
+  "id": "argentina-sistema-alianzas-defensa",
+  "titulo": "La Argentina y el Sistema de Alianzas",
+  "fecha": "2024",
+  "autores": [
+    "Fundación Libertad y Progreso"
+  ],
+  "tema_principal": "seguridad",
+  "subtemas": [
+    "defensa nacional",
+    "política exterior",
+    "seguridad marítima",
+    "ciberdefensa",
+    "modernización militar"
+  ],
+  "tipo_documento": "libro",
+  "resumen_ejecutivo": "Análisis de la posición estratégica de Argentina en el contexto internacional actual, identificando vulnerabilidades y dependencias en defensa, fronteras, tecnología militar y seguridad marítima. Propone alineamiento con el bloque occidental liderado por EE.UU. y modernización de las Fuerzas Armadas mediante el Libro Blanco 2023 y el FONDEF.",
+  "propuestas_clave": [
+    "Alinear la política exterior argentina con el bloque occidental liderado por Estados Unidos, Europa e Israel.",
+    "Modernizar y profesionalizar las Fuerzas Armadas con presupuesto dedicado para renovación de equipos y capacidades.",
+    "Reafirmar la soberanía sobre las Islas Malvinas mediante reclamación continua y cumplimiento de Resolución 2065 de la ONU.",
+    "Fortalecer la defensa y seguridad marítima del Atlántico Sur, protegiendo la Zona Económica Exclusiva de 200 millas náuticas.",
+    "Integrar tecnologías militares emergentes incluyendo drones autónomos, robótica e Inteligencia Artificial en las Fuerzas Armadas.",
+    "Reforzar el control fronterizo con Bolivia y Paraguay, especialmente en la Triple Frontera, contra narcotráfico y delitos transnacionales.",
+    "Potenciar la Industria Nacional de Defensa mediante colaboración público-privada y con el ámbito universitario-científico.",
+    "Implementar ciberdefensa como eje prioritario para proteger infraestructura digital del Estado y población contra amenazas cibernéticas."
+  ],
+  "argumentos_centrales": "Argentina enfrenta un contexto internacional multipolar con múltiples centros de poder y sistemas de alianzas intercambiables (OTAN, BRICS, Ruta de la Seda). El gobierno de Milei ha optado por un alineamiento claro con el bloque occidental. La vulnerabilidad argentina radica en: (1) debilidad operativa de Fuerzas Armadas obsoletas; (2) dependencia tecnológica militar de potencias externas; (3) hipótesis de conflicto latentes sobre Malvinas y Antártida; (4) depredación pesquera (2.600 millones USD anuales); (5) inseguridad fronteriza con narcotráfico desde Triple Frontera y Bolivia; (6) rezago en ciberdefensa e Inteligencia Artificial. El Libro Blanco 2023 y el FONDEF proponen financiamiento previsible para modernización, adquisiciones (F-16, submarinos), seguridad marítima, cooperación regional (OTAN Partner Extra), ciberdefensa y autonomía estratégica mediante industria local.",
+  "keywords": [
+    "defensa nacional",
+    "islas malvinas",
+    "zona económica exclusiva",
+    "antártida",
+    "tratado antártico",
+    "triple frontera",
+    "narcotráfico",
+    "ciberdefensa",
+    "modernización militar",
+    "fuerzas armadas",
+    "seguridad marítima",
+    "soberanía territorial",
+    "alianzas estratégicas",
+    "otan",
+    "tecnología militar",
+    "drones",
+    "inteligencia artificial",
+    "industria de defensa",
+    "depredación pesquera",
+    "terrorismo transnacional"
+  ],
+  "instrumentos_juridicos": [
+    "ley",
+    "decreto",
+    "tratado",
+    "resolución"
+  ],
+  "destinatarios": [
+    "min_defensa",
+    "congreso",
+    "poder_ejecutivo",
+    "cancilleria"
+  ],
+  "fuente_pdf": "corpus/raw/LyP El camino hacia el cambio.pdf",
+  "origen_capitulo": {
+    "numero": 7,
+    "titulo": "La Argentina Y El Sistema",
+    "paginas": [
+      87,
+      97
+    ]
+  }
+}

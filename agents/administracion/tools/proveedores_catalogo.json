@@ -1,0 +1,22 @@
+{
+  "proveedores": [
+    { "id": "PROV-00214", "razon_social": "La Imprenta Nueva S.R.L.", "cuit": "30-71234567-8", "ultima_factura": "12/02/2026" },
+    { "id": "PROV-00187", "razon_social": "Catering del Plata S.A.", "cuit": "30-70988234-1", "ultima_factura": "08/03/2026" },
+    { "id": "PROV-00302", "razon_social": "Iguazú Travel S.R.L.", "cuit": "30-71455678-9", "ultima_factura": "21/01/2026" },
+    { "id": "PROV-00098", "razon_social": "DataCenter Argentina S.A.", "cuit": "30-69012345-7", "ultima_factura": "30/03/2026" }
+  ],
+  "categorias": [
+    "Imprenta y publicaciones",
+    "Catering y eventos",
+    "Viajes y viáticos",
+    "Servicios profesionales",
+    "Gastos generales",
+    "Tecnología y software"
+  ],
+  "centros_costo": [
+    "Departamento de Investigación",
+    "Departamento de Comunicación",
+    "Administración general",
+    "Eventos institucionales"
+  ]
+}

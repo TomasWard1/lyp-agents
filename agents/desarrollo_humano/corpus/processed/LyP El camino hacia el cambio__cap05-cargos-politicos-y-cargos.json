@@ -1,0 +1,71 @@
+{
+  "id": "lyp-cargos-politicos-reforma-estado",
+  "titulo": "Cargos Políticos y Cargos de Selección Profesional",
+  "fecha": "2024",
+  "autores": [
+    "Fundación Libertad y Progreso"
+  ],
+  "tema_principal": "reforma_estado",
+  "subtemas": [
+    "estructura_administrativa",
+    "gestión_recursos_humanos",
+    "carrera_administrativa",
+    "contratación_pública",
+    "desregulación"
+  ],
+  "tipo_documento": "libro",
+  "resumen_ejecutivo": "Propuesta de reforma estructural del Poder Ejecutivo Nacional que redefine la distinción entre cargos políticos (ministros y viceministros) y cargos de selección profesional (directores nacionales, presidentes de organismos). Busca modernizar la administración pública mediante contratación por concurso, gestión por resultados y reducción del empleo público excedente, reemplazando la carrera administrativa por contratos de duración determinada para cargos de conducción.",
+  "propuestas_clave": [
+    "Definir como cargos políticos exclusivamente los de ministros y viceministros; cubrir direcciones nacionales y presidentes de organismos por concurso y contrato profesional.",
+    "Reemplazar el régimen de carrera administrativa por contratos de tiempo determinado (5 años) para funcionarios con responsabilidad de conducción.",
+    "Establecer concursos abiertos para cargos de director nacional, director general y presidentes de organismos descentralizados, valorando desempeño previo.",
+    "Incorporar metas y resultados en los contratos de conducción, vinculando el cumplimiento con remuneración e posibilidad de renovación.",
+    "Crear una Unidad Ejecutora de Reforma Administrativa (UERA) con duración de 12 meses para supervisar la implementación de la nueva estructura.",
+    "Restructurar el Poder Ejecutivo en 7 ministerios principales (Interior y Justicia, Relaciones Exteriores, Economía y Trabajo, Cultura-Educación-Tecnología, Salud, Defensa, Jefatura de Gabinete) con viceministros y direcciones nacionales.",
+    "Aplicar régimen de disponibilidad para personal excedente hasta 12 meses, con mejoras: subsidio estatal para capacitación, exención de aportes patronales al nuevo empleador privado.",
+    "Preservar carrera administrativa solo para fuerzas armadas, cuerpo diplomático, poder judicial y fuerzas de seguridad."
+  ],
+  "argumentos_centrales": "La propuesta argumenta que la distinción entre cargos políticos y profesionales es esencial para un buen gobierno. Mientras los cargos políticos deben responder a la fuerza política elegida, los cargos de conducción administrativa requieren selección por mérito mediante concursos para garantizar continuidad y profesionalidad. El cambio de carrera administrativa a contratos por resultados busca flexibilidad laboral similar al sector privado, mejorar la gestión pública y reducir el gasto público excedente. La jurisprudencia de la Corte Suprema reconoce que el derecho a la estabilidad del artículo 14 bis no es absoluto cuando colisiona con el interés general. La reforma requiere una unidad ejecutora temporal que normalice procedimientos, dotaciones y contratos tipo antes de que la administración funcione bajo nuevos parámetros. El documento también documenta desregulaciones concretas del gobierno Milei (2023-2025) en economía, defensa y seguridad como evidencia de que avances parciales ya están en curso.",
+  "keywords": [
+    "cargos políticos",
+    "cargos de conducción",
+    "contratación por concurso",
+    "carrera administrativa",
+    "contrato de tiempo determinado",
+    "gestión por resultados",
+    "disponibilidad laboral",
+    "reforma administrativa",
+    "estructura ministerial",
+    "viceministros",
+    "direcciones nacionales",
+    "organismos descentralizados",
+    "metas y objetivos",
+    "selección profesional",
+    "empleado público",
+    "racionalización de personal",
+    "remuneración por desempeño",
+    "estabilidad laboral",
+    "reforma del estado",
+    "modernización administrativa"
+  ],
+  "instrumentos_juridicos": [
+    "ley",
+    "decreto",
+    "resolución"
+  ],
+  "destinatarios": [
+    "congreso",
+    "poder_ejecutivo",
+    "jefe_de_gabinete",
+    "ministerios"
+  ],
+  "fuente_pdf": "corpus/raw/LyP El camino hacia el cambio.pdf",
+  "origen_capitulo": {
+    "numero": 5,
+    "titulo": "Cargos Políticos Y Cargos",
+    "paginas": [
+      47,
+      64
+    ]
+  }
+}

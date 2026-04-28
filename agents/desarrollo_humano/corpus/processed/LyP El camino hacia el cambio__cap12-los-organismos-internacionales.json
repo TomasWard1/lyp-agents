@@ -1,0 +1,77 @@
+{
+  "id": "organismos-internacionales-financiamiento-verde",
+  "titulo": "Los Organismos Internacionales y el Financiamiento Verde / La Transición Energética",
+  "fecha": "2024",
+  "autores": [
+    "Fundación Libertad y Progreso"
+  ],
+  "tema_principal": "comercio_exterior",
+  "subtemas": [
+    "cambio climático",
+    "transición energética",
+    "financiamiento verde",
+    "gas natural",
+    "energía nuclear",
+    "bonos de carbono"
+  ],
+  "tipo_documento": "libro",
+  "resumen_ejecutivo": "Capítulo que analiza la posición de Argentina en foros internacionales de cambio climático (COP, ODS, Acuerdo de París) y propone una estrategia pragmática de transición energética. Propugna aprovechar la posición de absorbedor neto de emisiones y los recursos de Vaca Muerta para atraer financiamiento verde, manteniendo libertad económica y crecimiento. Plantea pilares basados en gas natural como pivote intermedio, energía nuclear, renovables y soluciones naturales de captura de carbono.",
+  "propuestas_clave": [
+    "Mantener presencia activa en organismos internacionales de clima (COP, ODS) para acceder a financiamiento verde y bonos de carbono sin resignar libertad económica.",
+    "Posicionar a Argentina como proveedor seguro de gas natural licuado (GNL) para mercados asiáticos y europeos, explotando Vaca Muerta con cronograma de previsibilidad.",
+    "Ampliar infraestructura de gasoductos, plantas de licuefacción y puertos para exportación de gas, aprovechando el RIGI como incentivo.",
+    "Desarrollar energía nuclear mediante expansión de centrales actuales y producción en masa de reactores modulares pequeños (CAREM) para exportación.",
+    "Implementar Soluciones Basadas en la Naturaleza (SBN): reforestación del Chaco, mejora de prácticas agrícolas sostenibles y ganadería eficiente para captura natural de carbono.",
+    "Promover tecnologías de Captura y Almacenamiento de Carbono (CCS) como complemento a métodos naturales.",
+    "Electrificar transporte urbano y medios de calefacción residencial para eficientizar consumo energético.",
+    "Explotar reservas de uranio nacionales para autosuficiencia en combustible nuclear y exportación como commodity de alto valor."
+  ],
+  "argumentos_centrales": "Argentina goza de una posición privilegiada en el contexto climático global: es absorbedor neto de emisiones de gases de efecto invernadero y no responsable significativa de su emisión histórica. Esto le permite acceder a financiamiento verde de organismos multilaterales (bonos de carbono, fondos para infraestructura sostenible) sin comprometer crecimiento económico. La fundación rechaza regulaciones estatistas que limiten desarrollo, pero argumenta que es posible y conveniente mantener presencia en foros internacionales para captar recursos. El gas natural de Vaca Muerta representa una oportunidad histórica: emite 30% menos GEI que petróleo, puede financer la transición hacia renovables, genera exportaciones por USD 30.000 millones hacia 2030, y posiciona a Argentina como proveedor confiable frente a conflictos geopolíticos. La energía nuclear complementa esta estrategia (8% actual, ampliable) por su confiabilidad sin intermitencia. Las capacidades naturales del país en agricultura y forestación (SBN) permiten compensar emisiones y consolidar status de absorbedor neto. Esto permite liderar un modelo pragmático de desarrollo sostenible sin regulaciones coercitivas.",
+  "keywords": [
+    "cambio climático",
+    "COP",
+    "Acuerdo de París",
+    "ODS",
+    "gases de efecto invernadero",
+    "emisiones de CO2",
+    "financiamiento verde",
+    "bonos de carbono",
+    "transición energética",
+    "gas natural",
+    "GNL",
+    "Vaca Muerta",
+    "fracking",
+    "energía nuclear",
+    "energías renovables",
+    "captura de carbono",
+    "soluciones basadas en naturaleza",
+    "CAREM",
+    "uranio",
+    "eficiencia energética",
+    "matriz energética",
+    "electrificación transporte",
+    "gasoducto",
+    "RIGI"
+  ],
+  "instrumentos_juridicos": [
+    "tratado",
+    "decreto",
+    "ley"
+  ],
+  "destinatarios": [
+    "congreso",
+    "poder_ejecutivo",
+    "bcra",
+    "min_economia",
+    "organismos_internacionales"
+  ],
+  "fuente_pdf": "corpus/raw/LyP El camino hacia el cambio.pdf",
+  "origen_capitulo": {
+    "numero": 12,
+    "titulo": "Los Organismos Internacionales",
+    "paginas": [
+      177,
+      194
+    ]
+  }
+}

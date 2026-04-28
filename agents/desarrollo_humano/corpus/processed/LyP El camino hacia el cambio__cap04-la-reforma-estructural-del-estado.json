@@ -1,0 +1,69 @@
+{
+  "id": "reforma-estructural-estado-lyp",
+  "titulo": "La Reforma Estructural del Estado: Una Tarea Todavía Incompleta",
+  "fecha": "",
+  "autores": [
+    "Fundación Libertad y Progreso"
+  ],
+  "tema_principal": "reforma_estado",
+  "subtemas": [
+    "organigrama del poder ejecutivo",
+    "eficiencia administrativa",
+    "reducción de niveles jerárquicos",
+    "organismos descentralizados",
+    "desregulación"
+  ],
+  "tipo_documento": "libro",
+  "resumen_ejecutivo": "Capítulo que propone una reforma estructural integral del Estado argentino basada en tres premisas: concentración en funciones básicas, mejora de servicios y eficiencia fiscal. Analiza los avances parciales del gobierno Milei y detalla los componentes faltantes de la propuesta de LyP, incluyendo reducción de niveles administrativos, eliminación de gabinetes superpuestos, y aplicación del criterio de diseño base cero.",
+  "propuestas_clave": [
+    "Reducir el número de niveles jerárquicos de cinco a cuatro: presidente, ministro, viceministro y director nacional.",
+    "Eliminar los gabinetes superpuestos (Presidencia, Jefatura de Gabinete) y establecer un único gabinete con responsabilidades claras por ministerio.",
+    "Aplicar el criterio de diseño 'base cero' para rediseñar la administración desde cero en lugar de modificar la estructura existente.",
+    "Implementar el principio de subsidiaridad: limitar el Estado a funciones indelegables y trasladar responsabilidades a gobiernos provinciales y municipales.",
+    "Separar funciones sustantivas (políticas y regulación) de funciones de apoyo (contabilidad, recursos humanos) con estructuras y responsables diferenciados.",
+    "Limitar a máximo 8 unidades administrativas dependientes de cada unidad superior para mejorar eficiencia de control.",
+    "Eliminar la figura del asesor en cargos ejecutivos (presidente y ministros) para clarificar líneas de decisión.",
+    "Reformar el régimen laboral del sector público, introducir contabilidad pública por resultados y digitalizar trámites administrativos."
+  ],
+  "argumentos_centrales": "LyP argumenta que el aparato estatal argentino creció en ineficiencia durante décadas, duplicándose el empleo público entre 2003-2015 sin justificativo, y el gasto público pasó de 27% a 39,5% del PBI. Aunque el gobierno Milei realizó avances (reducción de ministerios a 8), aún persisten deficiencias estructurales: mantiene cinco niveles jerárquicos, gabinetes superpuestos y ramificaciones excesivas. La reforma debe partir de un diseño base cero que clarifique líneas de decisión, concentre funciones en ministros únicos responsables, aplique subsidiaridad real, y separe funciones sustantivas de apoyo. Esto resolvería las deformaciones acumuladas, reduciría el gasto público sin perder servicios, y facilitaría políticamente la implementación integral frente a reformas incrementales.",
+  "keywords": [
+    "organigrama",
+    "poder ejecutivo",
+    "estructura administrativa",
+    "niveles jerárquicos",
+    "ministerios",
+    "secretarías",
+    "subsecretarías",
+    "direcciones nacionales",
+    "organismos descentralizados",
+    "eficiencia administrativa",
+    "gasto público",
+    "empleo público",
+    "desregulación",
+    "funciones sustantivas",
+    "funciones de apoyo",
+    "diseño base cero",
+    "subsidiaridad",
+    "líneas de decisión",
+    "privatización",
+    "reforma laboral sector público"
+  ],
+  "instrumentos_juridicos": [
+    "decreto",
+    "ley"
+  ],
+  "destinatarios": [
+    "poder_ejecutivo",
+    "jefatura_de_gabinete",
+    "congreso"
+  ],
+  "fuente_pdf": "corpus/raw/LyP El camino hacia el cambio.pdf",
+  "origen_capitulo": {
+    "numero": 4,
+    "titulo": "La Reforma Estructural Del Estado;",
+    "paginas": [
+      37,
+      46
+    ]
+  }
+}

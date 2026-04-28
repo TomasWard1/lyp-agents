@@ -1,0 +1,70 @@
+{
+  "id": "indicadores-primer-ano-milei",
+  "titulo": "Los Indicadores Del Primer Año De Javier Milei",
+  "fecha": "2024",
+  "autores": [
+    "Fundación Libertad y Progreso"
+  ],
+  "tema_principal": "fiscal",
+  "subtemas": [
+    "inflacion",
+    "deficit_fiscal",
+    "tipo_de_cambio",
+    "empleo_publico",
+    "pobreza",
+    "riesgo_pais"
+  ],
+  "tipo_documento": "informe",
+  "resumen_ejecutivo": "Análisis de los indicadores económicos del primer año de gobierno de Javier Milei (dic.2023-dic.2024). Destaca la reducción de la inflación mensual desde 25,5% a 2,2%-3,7%, el logro de superávit fiscal primario de 2,2% del PBI (primer resultado positivo en 14 años), la disminución de la brecha cambiaria de 150% a 1,5%, y la reducción de personal de la administración pública en 41.000 personas (10%). Señala que la pobreza inicial de 41,7% alcanzó máximo de 52,9% en junio pero bajó a 36,8% en diciembre.",
+  "propuestas_clave": [
+    "Mantener el cese del déficit fiscal y eliminar la financiación del BCRA al Tesoro para terminar con la emisión monetaria exógena.",
+    "Implementar crawling-peg del 2% mensual en el tipo de cambio oficial para anclar expectativas inflacionarias.",
+    "Reducir la dotación de personal de la administración pública nacional mediante cierre de áreas y organismos descentralizados.",
+    "Consolidar la estructura de ministerios reducida de 18 a 8 organismos.",
+    "Eliminar la deuda remunerada del BCRA para reducir el déficit cuasifiscal y la emisión endógena.",
+    "Mantener la unificación del mercado cambiario y liberalización del mercado de cambios.",
+    "Continuar la agenda de reformas estructurales que sustenten la reducción del riesgo país y recuperación de credibilidad fiscal."
+  ],
+  "argumentos_centrales": "El documento evalúa positivamente el primer año de gestión de Milei en términos de estabilización macroeconómica. El gobierno logró revertir años de déficit fiscal crónico mediante el cese de la emisión monetaria (tanto exógena como endógena), lo que permitió una caída persistente de la inflación de 25,5% a niveles de 2,2%-3,7%. El sinceramiento del tipo de cambio oficial (aumento del 118%) y la implementación del crawling-peg contribuyeron a reducir la brecha cambiaria de máximos de 150% a 1,5%, recuperando credibilidad en el mercado. La reducción de 41.000 empleados públicos (10%) y la consolidación de 8 ministerios (antes 18) representan un ajuste del gasto estatal. Si bien la pobreza alcanzó 52,9% en junio por el shock inflacionario inicial, bajó a 36,8% en diciembre cuando los salarios recuperaron poder adquisitivo. El EMBI Argentina se redujo de más de 2.500 a 708 puntos, reflejando menor percepción de riesgo de insolvencia. LyP considera estas medidas necesarias para romper con malas gestiones previas y encaminar al país hacia la libertad económica.",
+  "keywords": [
+    "inflacion",
+    "deficit_fiscal",
+    "tipo_de_cambio",
+    "brecha_cambiaria",
+    "cepo_cambiario",
+    "crawling_peg",
+    "sinceramiento_cambio",
+    "emision_monetaria",
+    "bcra",
+    "deficit_cuasifiscal",
+    "empleo_publico",
+    "ajuste_fiscal",
+    "pobreza",
+    "riesgo_pais",
+    "embi",
+    "superavit_primario",
+    "gasto_publico",
+    "administracion_publica",
+    "deuda_remunerada",
+    "estabilizacion_macroeconomica"
+  ],
+  "instrumentos_juridicos": [
+    "decreto",
+    "resolucion"
+  ],
+  "destinatarios": [
+    "poder_ejecutivo",
+    "bcra",
+    "min_economia",
+    "congreso"
+  ],
+  "fuente_pdf": "corpus/raw/LyP El camino hacia el cambio.pdf",
+  "origen_capitulo": {
+    "numero": 3,
+    "titulo": "Los Indicadores Del Primer Año",
+    "paginas": [
+      25,
+      36
+    ]
+  }
+}

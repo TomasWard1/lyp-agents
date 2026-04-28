@@ -1,0 +1,73 @@
+{
+  "id": "lyp-politica-comercial-externa-argentina",
+  "titulo": "La política comercial externa argentina - Reflexiones Finales y Propuesta de Reforma",
+  "fecha": "2024",
+  "autores": [
+    "Fundación Libertad y Progreso"
+  ],
+  "tema_principal": "comercio_exterior",
+  "subtemas": [
+    "aranceles y derechos de importación",
+    "derechos de exportación",
+    "integración MERCOSUR",
+    "acuerdos comerciales bilaterales",
+    "reintegros a la exportación"
+  ],
+  "tipo_documento": "libro",
+  "resumen_ejecutivo": "Propuesta de reforma integral de la política comercial argentina enfocada en tres ejes: reducir la presión impositiva sobre el comercio exterior (derechos de exportación, aranceles, tasa estadística), desregular el comercio y lograr una mayor integración internacional. El documento diagnostica a Argentina como una economía cerrada (arancel promedio 12% vs 4% OCDE) y propone tanto cambios unilaterales dentro de MERCOSUR como una posible salida del bloque para mayor libertad comercial.",
+  "propuestas_clave": [
+    "Reducir y eliminar progresivamente los derechos de exportación para todos los bienes y servicios, coordinadamente con la reducción del gasto público (impacto: ~1,5 puntos del PBI).",
+    "Aplicar de forma amplia los regímenes unilaterales de excepción dentro de MERCOSUR para reducir aranceles a bienes intermedios, insumos esenciales e informática, tendiendo hacia un arancel único.",
+    "Eliminar la Tasa Estadística de importación/exportación, tributo prácticamente inexistente en otros países.",
+    "Rediseñar la estructura de reintegros a la exportación para que sea uniforme entre sectores, automática, transparente y refleje el verdadero peso tributario sobre exportadores.",
+    "Reinterpretar la cláusula de consenso del MERCOSUR para modificar la exigencia de unanimidad, permitiendo votación mayoritaria en decisiones comerciales.",
+    "Habilitar negociaciones bilaterales de acuerdos comerciales sin veto de otros miembros del MERCOSUR, aplicando la cláusula de nación más favorecida.",
+    "Evaluar y eventualmente ejecutar una salida unilateral del MERCOSUR previa renegociación de tratados bilaterales, requiriendo mayoría agravada constitucional.",
+    "Continuar eliminando barreras administrativas al comercio exterior (estampillado, canal rojo, vedurías sectoriales)."
+  ],
+  "argumentos_centrales": "Argentina practica proteccionismo desde los años treinta que la ha dejado rezagada en integración económica global. Como evidencia: arancel promedio 12% (vs 4% OCDE), solo 8,7% de empresas exportan (7.500), comercio internacional representa 15,9% del PBI (vs 45% regional), tres provincias explican 70% de exportaciones. Los derechos de exportación no tienen análogos mundiales y distorsionan precios y rentabilidad. El MERCOSUR, aunque importante (primer socio, 20% de exportaciones argentinas, 14% del comercio intrabloque), actúa como barrera por su cláusula de consenso que permite veto unilateral. La reforma busca reposicionar Argentina en el comercio mundial, atraer inversiones, generar empleo y sacar empresas de la pobreza mediante apertura pragmática enfocada en interés nacional, no ideología.",
+  "keywords": [
+    "arancel",
+    "derecho de exportación",
+    "tasa estadística",
+    "MERCOSUR",
+    "reintegro exportación",
+    "comercio exterior",
+    "arancel externo común",
+    "bilateralización",
+    "cláusula de consenso",
+    "integración comercial",
+    "proteccionismo",
+    "facilitación del comercio",
+    "acuerdo comercial",
+    "insumo esencial",
+    "bien de capital",
+    "nomenclatura arancelaria",
+    "desgravación",
+    "desregulación comercial",
+    "presión tributaria comercio",
+    "competitividad exportadora"
+  ],
+  "instrumentos_juridicos": [
+    "ley",
+    "decreto",
+    "tratado",
+    "reforma_constitucional"
+  ],
+  "destinatarios": [
+    "min_economia",
+    "min_relaciones_exteriores",
+    "congreso",
+    "poder_ejecutivo",
+    "afip"
+  ],
+  "fuente_pdf": "corpus/raw/LyP El camino hacia el cambio.pdf",
+  "origen_capitulo": {
+    "numero": 10,
+    "titulo": "Reflexiones Finales",
+    "paginas": [
+      142,
+      160
+    ]
+  }
+}

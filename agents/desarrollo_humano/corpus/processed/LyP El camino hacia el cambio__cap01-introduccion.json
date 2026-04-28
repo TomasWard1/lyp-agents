@@ -1,0 +1,27 @@
+{
+  "id": "lyp-el-camino-hacia-el-cambio-introduccion",
+  "titulo": "El camino hacia el cambio - Capítulo 1: Introducción",
+  "fecha": "2025-06",
+  "autores": [
+    "Manuel Solanet",
+    "Franco Marconi"
+  ],
+  "tema_principal": "reforma_estado",
+  "subtemas": [],
+  "tipo_documento": "libro",
+  "resumen_ejecutivo": "",
+  "propuestas_clave": [],
+  "argumentos_centrales": "",
+  "keywords": [],
+  "instrumentos_juridicos": [],
+  "destinatarios": [],
+  "fuente_pdf": "corpus/raw/LyP El camino hacia el cambio.pdf",
+  "origen_capitulo": {
+    "numero": 1,
+    "titulo": "Introducción",
+    "paginas": [
+      1,
+      2
+    ]
+  }
+}

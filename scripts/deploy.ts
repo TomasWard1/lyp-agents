@@ -14,6 +14,8 @@ import { fileURLToPath } from "node:url";
 
 import { economiaAgentConfig } from "../agents/economia/config";
 import { politicasPublicasAgentConfig } from "../agents/politicas_publicas/config";
+import { desarrolloHumanoAgentConfig } from "../agents/desarrollo_humano/config";
+import { administracionAgentConfig } from "../agents/administracion/config";
 import { lypProdEnvironment } from "../environments/lyp-prod";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -60,6 +62,32 @@ const SPECS: AgentSpec[] = [
     extraDirs: [
       { src: "corpus/processed", dest: "corpus/processed" },
       { src: "corpus/index.json", dest: "corpus/index.json" },
+    ],
+  },
+  {
+    agentEnvKey: "LYP_DESARROLLO_HUMANO_AGENT_ID",
+    skillEnvKey: "SKILL_DESARROLLO_HUMANO_ID",
+    skillName: "lyp-desarrollo-humano",
+    skillTitle: "LyP Desarrollo Humano",
+    agentConfig: desarrolloHumanoAgentConfig,
+    agentDir: resolve(ROOT, "agents/desarrollo_humano"),
+    toolFiles: ["fetch_url.py", "find_lyp_fichas.py"],
+    extraDirs: [
+      { src: "corpus/processed", dest: "corpus/processed" },
+      { src: "corpus/index.json", dest: "corpus/index.json" },
+    ],
+  },
+  {
+    agentEnvKey: "LYP_ADMINISTRACION_AGENT_ID",
+    skillEnvKey: "SKILL_ADMINISTRACION_ID",
+    skillName: "lyp-administracion",
+    skillTitle: "LyP Administración",
+    agentConfig: administracionAgentConfig,
+    agentDir: resolve(ROOT, "agents/administracion"),
+    toolFiles: ["match_proveedor.py"],
+    extraDirs: [
+      { src: "tools/proveedores_catalogo.json", dest: "tools/proveedores_catalogo.json" },
+      { src: "tools/factura-demo.pdf", dest: "tools/factura-demo.pdf" },
     ],
   },
 ];

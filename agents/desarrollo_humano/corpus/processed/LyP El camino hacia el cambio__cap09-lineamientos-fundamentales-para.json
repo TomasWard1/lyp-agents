@@ -1,0 +1,83 @@
+{
+  "id": "lyp-politica-exterior-lineamientos",
+  "titulo": "Lineamientos Fundamentales Para Pensar Nuestra Política Exterior",
+  "fecha": "2024",
+  "autores": [
+    "Fundación Libertad y Progreso"
+  ],
+  "tema_principal": "comercio_exterior",
+  "subtemas": [
+    "relaciones bilaterales",
+    "soberanía territorial",
+    "integración regional",
+    "defensa",
+    "negociaciones comerciales"
+  ],
+  "tipo_documento": "libro",
+  "resumen_ejecutivo": "Capítulo sobre política exterior que propone un enfoque pragmático basado en intereses estratégicos nacionales, evitando ideologismo y localismo. Aborda cuestiones territoriales pendientes (Malvinas, Antártida), relaciones bilaterales clave (Brasil, Europa, Estados Unidos, China) y enfatiza la necesidad de recuperar peso relativo internacional para avanzar en objetivos de soberanía y desarrollo económico.",
+  "propuestas_clave": [
+    "Defender el Tratado Antártico y su regla del consenso para frenar nuevas reclamaciones de soberanía.",
+    "Ampliar cooperación en ciencias con países del Pacífico Sur como Chile y Nueva Zelanda.",
+    "Asignar prioridad a la defensa como instrumento de protección de intereses diplomáticos.",
+    "Estrategia flexible sobre Malvinas: dialogar sobre comercio, recursos naturales y cooperación sin condicionar a soberanía.",
+    "Planificar estrategia con Brasil para transformación productiva, innovación científico-tecnológica y desarrollo de corredores logísticos bioceánicos.",
+    "Crear autoridad sanitaria común con Brasil e integración de normas, procedimientos y medidas sanitarias y fitosanitarias.",
+    "Implementar acuerdos de transferencia tecnológica y desarrollo conjunto con Brasil.",
+    "Finiquitar y dinamizar Tratado de Libre Comercio Mercosur-Unión Europea.",
+    "Flexibilizar relación bilateral con Gran Bretaña en aspectos comerciales, científicos y de cooperación antártica, manteniendo reclamo de soberanía sobre Malvinas.",
+    "Fortalecer participación de empresas europeas en licitaciones argentinas de energía, transporte e infraestructura.",
+    "Negociar Tratado de Libre Comercio con Estados Unidos aprovechando alineamiento político actual.",
+    "Profundizar cooperación bilateral con Estados Unidos en lucha contra terrorismo, narcotráfico e inteligencia criminal.",
+    "Transparentar acuerdos y negociaciones con China, eliminando opacidad contractual.",
+    "Mantener alianza estratégica con China en alimentos, profundizando sinergia en oleaginosas, carne y lácteos.",
+    "Rechazar participación china en infraestructura 5G por riesgos de seguridad nacional y espionaje.",
+    "Equilibrar relaciones con China y Estados Unidos sin subordinación política a ninguna potencia."
+  ],
+  "argumentos_centrales": "La política exterior argentina debe superar el ideologismo y el localismo que ha caracterizado gobiernos anteriores. El documento enfatiza que la realpolitik prevalece sobre el derecho internacional, por lo que Argentina necesita recuperar peso relativo económico y defensivo para avanzar en objetivos de soberanía territorial (Malvinas, Antártida). Las relaciones bilaterales deben ser pragmáticas y multidimensionales: con Brasil, profundizar integración productiva y energética; con Europa, finalizar el acuerdo Mercosur-UE y atraer inversiones; con Estados Unidos, aprovechar convergencia ideológica para negociar tratado comercial; con China, mantener sinergia comercial pero rechazar dependencia política y tecnológica. La defensa debe ser entendida no como militarismo sino como capacidad de proteger intereses diplomáticos. El documento critica errores históricos como la oferta a Putin de ser puerta de entrada en Latinoamérica y reclama coherencia en la defensa de democracia y derechos humanos.",
+  "keywords": [
+    "política exterior",
+    "relaciones bilaterales",
+    "Malvinas",
+    "Antártida",
+    "soberanía territorial",
+    "Mercosur",
+    "Unión Europea",
+    "Brasil",
+    "Estados Unidos",
+    "China",
+    "tratado de libre comercio",
+    "integración regional",
+    "defensa nacional",
+    "cooperación internacional",
+    "narcotráfico",
+    "terrorismo",
+    "infraestructura energética",
+    "corredor bioceánico",
+    "comercio exterior",
+    "inversión extranjera directa"
+  ],
+  "instrumentos_juridicos": [
+    "tratado",
+    "acuerdo comercial",
+    "protocolo adicional",
+    "memorando de entendimiento",
+    "resolución ONU",
+    "decreto"
+  ],
+  "destinatarios": [
+    "cancilleria",
+    "poder_ejecutivo",
+    "congreso",
+    "ministerio_defensa",
+    "ministerio_economia"
+  ],
+  "fuente_pdf": "corpus/raw/LyP El camino hacia el cambio.pdf",
+  "origen_capitulo": {
+    "numero": 9,
+    "titulo": "Lineamientos Fundamentales Para",
+    "paginas": [
+      109,
+      141
+    ]
+  }
+}
