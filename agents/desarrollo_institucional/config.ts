@@ -18,7 +18,7 @@ export const desarrolloInstitucionalAgentConfig = {
   name: "LyP / Desarrollo Institucional — Donor research",
   description:
     "Investiga potenciales donantes (persona, empresa o fundación) priorizando fuentes de confianza (Atlas Network, Templeton, prensa argentina, LinkedIn, X). Devuelve ficha ejecutiva con score de match LyP, banderas y approach sugerido.",
-  model: "claude-opus-4-7" as const,
+  model: "claude-sonnet-4-6" as const,
   system: SYSTEM_PROMPT,
   tools: [{ type: "agent_toolset_20260401" as const }],
   skills: desarrolloInstitucionalSkillId

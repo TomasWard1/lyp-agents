@@ -16,7 +16,7 @@ export const comunicacionAgentConfig = {
   name: "LyP / Comunicación — Red de menciones",
   description:
     "Recopila menciones diarias de Fundación Libertad y Progreso y sus voceros en medios argentinos web. Deduplica, clasifica por tono y tema, estima alcance. Devuelve un dashboard con feed + agregaciones.",
-  model: "claude-opus-4-7" as const,
+  model: "claude-sonnet-4-6" as const,
   system: SYSTEM_PROMPT,
   tools: [{ type: "agent_toolset_20260401" as const }],
   skills: comunicacionSkillId

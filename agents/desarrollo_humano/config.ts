@@ -16,7 +16,7 @@ export const desarrolloHumanoAgentConfig = {
   name: "LyP / Desarrollo Humano — Sherlock",
   description:
     "Recibe un tema y una lista de fuentes, las baja, sintetiza neutral primero (datos, voces, consenso/disenso), después cruza con el corpus de propuestas históricas LyP, y devuelve un borrador de policy memo.",
-  model: "claude-opus-4-7" as const,
+  model: "claude-sonnet-4-6" as const,
   system: SYSTEM_PROMPT,
   tools: [{ type: "agent_toolset_20260401" as const }],
   skills: desarrolloHumanoSkillId
