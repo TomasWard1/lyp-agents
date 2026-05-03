@@ -1,5 +1,7 @@
 "use client";
 
+import { StatusReel } from "./StatusReel";
+
 import { useEffect, useState } from "react";
 
 type Mention = {
@@ -107,16 +109,6 @@ export function ComunicacionSlide() {
         <h1 className="hero">
           De menciones sueltas a un <em>panorama</em>.
         </h1>
-        <div className="data-chips">
-          <span className="data-chip">La Nación</span>
-          <span className="data-chip">Clarín</span>
-          <span className="data-chip">Infobae</span>
-          <span className="data-chip">Ámbito</span>
-          <span className="data-chip">El Cronista</span>
-          <span className="data-chip">Perfil</span>
-          <span className="data-chip">Página/12</span>
-          <span className="data-chip">La Política Online</span>
-        </div>
 
         <div className="com-input-card">
           <div className="com-day">
@@ -128,7 +120,7 @@ export function ComunicacionSlide() {
           </button>
         </div>
 
-        {status.length > 0 && <div className="status">{status.join("\n")}</div>}
+        <StatusReel messages={status} />
       </div>
 
       <div className="split-right com-right">

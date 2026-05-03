@@ -1,5 +1,7 @@
 "use client";
 
+import { StatusReel } from "./StatusReel";
+
 import { useEffect, useState } from "react";
 
 type Source = { titulo: string; url: string; fuente: string; snippet: string };
@@ -121,13 +123,6 @@ export function DesarrolloHumanoSlide() {
         <h1 className="hero">
           De fuentes sueltas a un <em>policy memo</em>.
         </h1>
-        <div className="data-chips">
-          <span className="data-chip">Perplexity (URLs pegadas)</span>
-          <span className="data-chip">Aprender 2024</span>
-          <span className="data-chip">Argentinos por la Educación</span>
-          <span className="data-chip">Cippec</span>
-          <span className="data-chip">Corpus LyP</span>
-        </div>
 
         <div className="dh-funnel">
           <div className="dh-step">
@@ -193,7 +188,7 @@ export function DesarrolloHumanoSlide() {
           )}
         </div>
 
-        {status.length > 0 && <div className="status">{status.join("\n")}</div>}
+        <StatusReel messages={status} />
       </div>
 
       <div className="split-right dh-right">

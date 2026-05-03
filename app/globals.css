@@ -1131,11 +1131,12 @@ section.pp-slide.split .split-right { min-height: 0; max-height: 88vh; }
 .com-link:hover { color: #ff5760; }
 
 /* Persistent docs link in landing top-right */
+.slide-docs-link,
 .docs-link {
-  position: fixed;
+  position: absolute;
   top: 1.4rem;
   right: 1.6rem;
-  z-index: 50;
+  z-index: 5;
   font-family: var(--sans);
   font-size: .78rem;
   font-weight: 700;
@@ -1150,6 +1151,7 @@ section.pp-slide.split .split-right { min-height: 0; max-height: 88vh; }
   box-shadow: 0 4px 14px var(--lyp-red-glow);
   transition: background .15s, transform .15s, box-shadow .15s;
 }
+.slide-docs-link:hover,
 .docs-link:hover {
   background: var(--lyp-red-dark);
   color: #fff;
@@ -1340,4 +1342,67 @@ button.run:not(:disabled) {
   .di-dim-bar > span {
     animation: none !important;
   }
+}
+
+/* ---------- Status reel — single fade-up message that ends in green tick ---------- */
+.status-reel {
+  margin-top: 1rem;
+  min-height: 1.8rem;
+  display: flex;
+  align-items: center;
+}
+.status-line {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  font-family: var(--sans);
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--lyp-red);
+  letter-spacing: .005em;
+  animation: status-up .45s cubic-bezier(.2, .8, .2, 1);
+}
+.status-line .status-text {
+  background: linear-gradient(110deg, var(--lyp-red), #ff5760);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.status-line.is-error .status-text {
+  background: none;
+  color: var(--lyp-red-dark);
+  -webkit-text-fill-color: currentColor;
+}
+.status-line.is-done {
+  color: #2c7a4b;
+}
+.status-line.is-done .status-text {
+  background: none;
+  color: #2c7a4b;
+  -webkit-text-fill-color: currentColor;
+}
+.status-tick {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #2c7a4b;
+  color: #fff;
+  flex-shrink: 0;
+  animation: tick-pop .55s cubic-bezier(.2, 1.6, .4, 1);
+  box-shadow: 0 4px 14px rgba(44, 122, 75, .35);
+}
+@keyframes status-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes tick-pop {
+  0% { opacity: 0; transform: scale(.3); }
+  60% { transform: scale(1.18); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .status-line, .status-tick { animation: none !important; }
 }

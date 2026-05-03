@@ -9,8 +9,6 @@ import { ComunicacionSlide } from "./components/ComunicacionSlide";
 
 export default function Home() {
   return (
-    <>
-    <Link href="/docs" className="docs-link" aria-label="Documentación">Documentación →</Link>
     <Deck>
       <section className="slide hero-slide">
         <div className="hero-mark">
@@ -21,6 +19,7 @@ export default function Home() {
         <h1 className="hero">
           La <em>próxima etapa</em> de la fundación LyP.
         </h1>
+        <Link href="/docs" className="slide-docs-link" aria-label="Documentación">Documentación →</Link>
       </section>
 
       <section className="slide">
@@ -44,12 +43,18 @@ export default function Home() {
 
       <ComunicacionSlide />
 
-      <section className="slide">
+      <section className="slide hero-slide cierre-slide">
+        <div className="hero-mark">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/lyp-iso.png" alt="Libertad y Progreso" />
+          <span className="x">×<b> AI</b></span>
+        </div>
         <h1 className="hero">
           Seis tareas. <em>Un equipo</em>.
         </h1>
+        <p className="lead">Bienvenidos al futuro.</p>
+        <Link href="/docs" className="slide-docs-link" aria-label="Documentación">Documentación →</Link>
       </section>
     </Deck>
-    </>
   );
 }

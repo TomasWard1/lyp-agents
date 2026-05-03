@@ -1,5 +1,7 @@
 "use client";
 
+import { StatusReel } from "./StatusReel";
+
 import { useState } from "react";
 
 type Comprobante = {
@@ -108,11 +110,6 @@ export function AdministracionSlide() {
         <h1 className="hero">
           De la factura en PDF a la <em>carga lista</em>.
         </h1>
-        <div className="data-chips">
-          <span className="data-chip">PDF (visión nativa)</span>
-          <span className="data-chip">Catálogo Contabilium</span>
-          <span className="data-chip">Centros de costo LyP</span>
-        </div>
 
         <div className="adm-input-card">
           <div className="adm-file">
@@ -130,7 +127,7 @@ export function AdministracionSlide() {
           </button>
         </div>
 
-        {status.length > 0 && <div className="status">{status.join("\n")}</div>}
+        <StatusReel messages={status} />
       </div>
 
       <div className="split-right adm-right">

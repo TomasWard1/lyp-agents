@@ -1,5 +1,7 @@
 "use client";
 
+import { StatusReel } from "./StatusReel";
+
 import { useEffect, useState } from "react";
 
 type Target = { nombre: string; tipo: string; rol: string; ubicacion: string };
@@ -144,7 +146,7 @@ export function DesarrolloInstitucionalSlide() {
           </button>
         </div>
 
-        {status.length > 0 && <div className="status">{status.join("\n")}</div>}
+        <StatusReel messages={status} />
       </div>
 
       <div className="split-right di-right">

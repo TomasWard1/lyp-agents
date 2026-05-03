@@ -1,5 +1,7 @@
 "use client";
 
+import { StatusReel } from "./StatusReel";
+
 import { useMemo, useState } from "react";
 
 type StreamEvent =
@@ -165,7 +167,7 @@ export function EconomiaSlide() {
             {running ? "Trabajando…" : "Probar"}
           </button>
         </div>
-        {status.length > 0 && <div className="status">{status.join("\n")}</div>}
+        <StatusReel messages={status} />
       </div>
       <div className="split-right">
         {srcDoc ? (

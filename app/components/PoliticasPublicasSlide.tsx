@@ -1,5 +1,7 @@
 "use client";
 
+import { StatusReel } from "./StatusReel";
+
 import { useState } from "react";
 
 type Match = {
@@ -106,7 +108,7 @@ export function PoliticasPublicasSlide() {
             {running ? "Trabajando…" : "Probar"}
           </button>
         </div>
-        {status.length > 0 && <div className="status">{status.join("\n")}</div>}
+        <StatusReel messages={status} />
         {data && (
           <div className="pp-summary">
             <div><strong>{data.total}</strong> decretos analizados</div>
