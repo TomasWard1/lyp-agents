@@ -1129,3 +1129,215 @@ section.pp-slide.split .split-right { min-height: 0; max-height: 88vh; }
   font-size: .78rem; color: var(--lyp-red); font-weight: 600;
 }
 .com-link:hover { color: #ff5760; }
+
+/* Persistent docs link in landing top-right */
+.docs-link {
+  position: fixed;
+  top: 1.4rem;
+  right: 1.6rem;
+  z-index: 50;
+  font-family: var(--sans);
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--lyp-red);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  padding: .6rem 1.1rem;
+  border-radius: 999px;
+  text-decoration: none;
+  box-shadow: 0 4px 14px var(--lyp-red-glow);
+  transition: background .15s, transform .15s, box-shadow .15s;
+}
+.docs-link:hover {
+  background: var(--lyp-red-dark);
+  color: #fff;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px var(--lyp-red-glow);
+}
+
+/* ---------- Data chips — show sources/inputs at a glance ---------- */
+.data-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .45rem;
+  margin: .8rem 0 1.4rem;
+  /* Stagger reveal of children when slide enters viewport */
+}
+.data-chips-label {
+  font-family: var(--sans);
+  font-size: .62rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  color: var(--lyp-red);
+  padding-right: .5rem;
+  border-right: 1px solid var(--rule);
+  margin-right: .25rem;
+}
+.data-chip {
+  font-family: var(--sans);
+  font-size: .76rem;
+  font-weight: 500;
+  color: var(--ink);
+  padding: .35rem .75rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  white-space: nowrap;
+  transition: transform .25s ease, background .25s ease, border-color .25s ease;
+  position: relative;
+  overflow: hidden;
+}
+.data-chip:hover {
+  transform: translateY(-2px);
+  background: rgba(211, 31, 44, 0.1);
+  border-color: rgba(211, 31, 44, 0.4);
+}
+.data-chip::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,.08) 50%, transparent 70%);
+  transform: translateX(-100%);
+  transition: transform .6s ease;
+}
+.data-chip:hover::before { transform: translateX(100%); }
+
+/* Stagger reveal — chips appear in sequence when slide is in view */
+section.slide.in-view .data-chip,
+section.slide.split.in-view .data-chip {
+  animation: chip-in .55s cubic-bezier(.2,.8,.2,1) backwards;
+}
+section.slide.in-view .data-chip:nth-child(2) { animation-delay: .35s; }
+section.slide.in-view .data-chip:nth-child(3) { animation-delay: .42s; }
+section.slide.in-view .data-chip:nth-child(4) { animation-delay: .49s; }
+section.slide.in-view .data-chip:nth-child(5) { animation-delay: .56s; }
+section.slide.in-view .data-chip:nth-child(6) { animation-delay: .63s; }
+section.slide.in-view .data-chip:nth-child(7) { animation-delay: .70s; }
+section.slide.in-view .data-chip:nth-child(8) { animation-delay: .77s; }
+section.slide.in-view .data-chip:nth-child(9) { animation-delay: .84s; }
+section.slide.in-view .data-chip:nth-child(n+10) { animation-delay: .91s; }
+@keyframes chip-in {
+  from { opacity: 0; transform: translateY(8px) scale(.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ---------- Fancy slide-entry polish ---------- */
+
+/* Hero em: subtle glow pulse so the punchline pops on land */
+section.slide.in-view h1.hero em {
+  animation: hero-em-glow 1.2s ease-out .25s backwards;
+}
+@keyframes hero-em-glow {
+  0% { filter: drop-shadow(0 0 0 var(--lyp-red-glow)); transform: translateY(0); }
+  40% { filter: drop-shadow(0 0 22px var(--lyp-red-glow)); }
+  100% { filter: drop-shadow(0 0 0 var(--lyp-red-glow)); }
+}
+
+/* Hero slide background: slow ambient drift on the radial glow */
+.hero-slide::before {
+  animation: hero-glow-drift 14s ease-in-out infinite alternate;
+}
+@keyframes hero-glow-drift {
+  from { transform: translate(0, 0) scale(1); opacity: 1; }
+  to { transform: translate(-3%, 4%) scale(1.05); opacity: .85; }
+}
+
+/* Run button: gentle pulse halo to signal it's the action */
+button.run:not(:disabled) {
+  animation: run-pulse 3.2s ease-in-out infinite;
+}
+@keyframes run-pulse {
+  0%, 100% { box-shadow: 0 8px 30px var(--lyp-red-glow); }
+  50% { box-shadow: 0 8px 30px var(--lyp-red-glow), 0 0 0 6px rgba(211,31,44,.08); }
+}
+
+/* Tile hover lift on PP accordion (more responsive than current transform) */
+.pp-tile {
+  will-change: transform;
+}
+.pp-tile:not(.open):hover {
+  transform: translateX(4px);
+  border-color: rgba(211, 31, 44, 0.3);
+}
+
+/* Card entry shimmer for stages that fade in (DH, Admin, DI, Comunicación) */
+.dh-stage, .adm-stage, .di-stage, .com-stage {
+  position: relative;
+}
+.dh-stage::after, .adm-stage::after, .di-stage::after, .com-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(110deg, transparent 25%, rgba(211, 31, 44, 0.08) 50%, transparent 75%);
+  transform: translateX(-100%);
+  pointer-events: none;
+  animation: card-shimmer 1.2s ease-out .15s 1;
+}
+@keyframes card-shimmer {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+
+/* Score number on DI: count-up effect via animated reveal */
+.di-score-value {
+  animation: score-pop .8s cubic-bezier(.2,1.5,.4,1) backwards;
+}
+@keyframes score-pop {
+  from { opacity: 0; transform: scale(.5); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Tono distribution bar on Comunicación — fill animation */
+.com-tono-seg {
+  animation: tono-fill .9s cubic-bezier(.2,.8,.2,1) backwards;
+  transform-origin: left center;
+}
+@keyframes tono-fill {
+  from { transform: scaleX(0); opacity: 0; }
+  to { transform: scaleX(1); opacity: 1; }
+}
+.com-tono-seg:nth-child(1) { animation-delay: .1s; }
+.com-tono-seg:nth-child(2) { animation-delay: .25s; }
+.com-tono-seg:nth-child(3) { animation-delay: .4s; }
+.com-tono-seg:nth-child(4) { animation-delay: .55s; }
+
+/* Confidence bars on Admin — fill animation */
+.adm-conf-bar > span {
+  animation: conf-fill .9s cubic-bezier(.2,.8,.2,1) backwards;
+  transform-origin: left center;
+}
+@keyframes conf-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* DI dim breakdown bars — same fill effect */
+.di-dim-bar > span {
+  animation: conf-fill 1s cubic-bezier(.2,.8,.2,1) backwards;
+  transform-origin: left center;
+}
+.di-dim:nth-child(1) .di-dim-bar > span { animation-delay: .15s; }
+.di-dim:nth-child(2) .di-dim-bar > span { animation-delay: .25s; }
+.di-dim:nth-child(3) .di-dim-bar > span { animation-delay: .35s; }
+.di-dim:nth-child(4) .di-dim-bar > span { animation-delay: .45s; }
+.di-dim:nth-child(5) .di-dim-bar > span { animation-delay: .55s; }
+
+/* Reduced motion respect */
+@media (prefers-reduced-motion: reduce) {
+  .data-chip,
+  section.slide.in-view h1.hero em,
+  .hero-slide::before,
+  button.run:not(:disabled),
+  .dh-stage::after, .adm-stage::after, .di-stage::after, .com-stage::after,
+  .di-score-value,
+  .com-tono-seg,
+  .adm-conf-bar > span,
+  .di-dim-bar > span {
+    animation: none !important;
+  }
+}

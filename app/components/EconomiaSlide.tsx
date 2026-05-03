@@ -151,14 +151,16 @@ export function EconomiaSlide() {
   return (
     <section className="slide economia-slide split">
       <div className="split-left">
-        <p className="kicker">Agente 1 — Economía</p>
         <h1 className="hero">
           Del dato suelto al <em>borrador listo</em>.
         </h1>
-        <p className="lead">
-          El agente busca los números del Banco Central, INDEC, precios de supermercado y
-          licitaciones del Tesoro. Detecta lo raro y arma un primer borrador del informe.
-        </p>
+        <div className="data-chips">
+          <span className="data-chips-label">Fuentes</span>
+          <span className="data-chip">BCRA</span>
+          <span className="data-chip">INDEC</span>
+          <span className="data-chip">SEPA · precios super</span>
+          <span className="data-chip">Tesoro Nacional</span>
+        </div>
         <div className="run-row">
           <button className="run" onClick={() => runAgent(true)} disabled={running}>
             {running ? "Trabajando…" : "Probar"}

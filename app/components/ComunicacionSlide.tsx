@@ -104,15 +104,20 @@ export function ComunicacionSlide() {
   return (
     <section className="slide com-slide split">
       <div className="split-left">
-        <p className="kicker">Agente 6 — Comunicación</p>
         <h1 className="hero">
           De menciones sueltas a un <em>panorama</em>.
         </h1>
-        <p className="lead">
-          El asistente recorre los medios argentinos buscando menciones de la fundación y de
-          sus voceros, deduplica entradas, y las clasifica por tono y tema. El equipo entra,
-          ve qué se dijo y decide qué amplificar o responder.
-        </p>
+        <div className="data-chips">
+          <span className="data-chips-label">Medios escaneados</span>
+          <span className="data-chip">La Nación</span>
+          <span className="data-chip">Clarín</span>
+          <span className="data-chip">Infobae</span>
+          <span className="data-chip">Ámbito</span>
+          <span className="data-chip">El Cronista</span>
+          <span className="data-chip">Perfil</span>
+          <span className="data-chip">Página/12</span>
+          <span className="data-chip">La Política Online</span>
+        </div>
 
         <div className="com-input-card">
           <div className="com-day">

@@ -93,15 +93,15 @@ export function PoliticasPublicasSlide() {
   return (
     <section className="slide pp-slide split">
       <div className="split-left">
-        <p className="kicker">Agente 2 — Políticas Públicas</p>
         <h1 className="hero">
           Toda norma nueva, cruzada con el <em>corpus LyP</em>.
         </h1>
-        <p className="lead">
-          El agente lee los decretos del día en el Boletín Oficial y los compara con las
-          propuestas que la fundación viene haciendo. Te dice cuáles coinciden, en qué
-          medida, y dónde están las diferencias.
-        </p>
+        <div className="data-chips">
+          <span className="data-chips-label">Fuentes</span>
+          <span className="data-chip">Boletín Oficial</span>
+          <span className="data-chip">Corpus LyP · 17 fichas</span>
+          <span className="data-chip">LLM judge</span>
+        </div>
         <div className="run-row">
           <button className="run" onClick={() => runAgent()} disabled={running}>
             {running ? "Trabajando…" : "Probar"}

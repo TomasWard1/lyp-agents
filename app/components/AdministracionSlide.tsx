@@ -105,15 +105,15 @@ export function AdministracionSlide() {
   return (
     <section className="slide adm-slide split">
       <div className="split-left">
-        <p className="kicker">Agente 4 — Administración</p>
         <h1 className="hero">
           De la factura en PDF a la <em>carga lista</em>.
         </h1>
-        <p className="lead">
-          El asistente lee la factura, extrae los datos, los clasifica con la categoría de
-          gasto y el centro de costo correctos, busca al proveedor en Contabilium, y deja la
-          carga lista para revisar o asentarla directo si la confianza es alta.
-        </p>
+        <div className="data-chips">
+          <span className="data-chips-label">Fuentes</span>
+          <span className="data-chip">PDF (visión nativa)</span>
+          <span className="data-chip">Catálogo Contabilium</span>
+          <span className="data-chip">Centros de costo LyP</span>
+        </div>
 
         <div className="adm-input-card">
           <div className="adm-file">

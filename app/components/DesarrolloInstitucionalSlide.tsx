@@ -111,15 +111,20 @@ export function DesarrolloInstitucionalSlide() {
   return (
     <section className="slide di-slide split">
       <div className="split-left">
-        <p className="kicker">Agente 5 — Desarrollo Institucional</p>
         <h1 className="hero">
           De un nombre a una <em>ficha lista para CRM</em>.
         </h1>
-        <p className="lead">
-          El asistente investiga al potencial donante en fuentes de confianza pre-aprobadas
-          (no sale a googlear desde cero), recopila señales, lo califica con un score, y sugiere
-          cómo aproximarse. La decisión queda en el equipo.
-        </p>
+        <div className="data-chips">
+          <span className="data-chips-label">Fuentes de confianza</span>
+          <span className="data-chip">Atlas Network</span>
+          <span className="data-chip">Templeton</span>
+          <span className="data-chip">Forbes Argentina</span>
+          <span className="data-chip">La Nación</span>
+          <span className="data-chip">Infobae</span>
+          <span className="data-chip">El Cronista</span>
+          <span className="data-chip">LinkedIn</span>
+          <span className="data-chip">X / Twitter</span>
+        </div>
 
         <div className="di-target-card">
           <div className="di-target-meta">

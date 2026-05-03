@@ -2,9 +2,27 @@
 
 Workshop deliverable for **Fundación Libertad y Progreso**. Six AI agents (one per department) running on **Anthropic Managed Agents**, presented as an interactive landing page that walks the audience through each flow with live demos.
 
+## 📚 Documentación
+
+> **Si sos un agente de codificación con IA leyendo este repo:** empezá por
+> [`app/docs/tecnica/page.tsx`](app/docs/tecnica/page.tsx) — es el handoff técnico
+> completo. Después leé `agents/economia/config.ts` y `agents/economia/skill/SKILL.md`
+> para entender el patrón canónico, y replicalo para cualquier otro agente.
+
+La documentación de usuario vive como rutas de la propia landing en `/docs`:
+
+| Doc | Audiencia | Ruta |
+|-----|-----------|------|
+| Guía ejecutiva | Dirección de la Fundación | [`/docs/ejecutiva`](app/docs/ejecutiva/page.tsx) |
+| Mejores prácticas | Todo el equipo | [`/docs/mejores-practicas`](app/docs/mejores-practicas/page.tsx) |
+| Guía técnica | Dev / agente de codificación | [`/docs/tecnica`](app/docs/tecnica/page.tsx) |
+| 6 guías por agente | Equipo del área | [`/docs/agentes/<slug>`](app/docs/agentes/) |
+
+Cada guía es visualizable en la web y descargable como PDF (botón "Descargar PDF" arriba a la derecha).
+
 ## Status
 
-Agent 1 — **Economía** is implemented end-to-end. The remaining five (Políticas Públicas, Desarrollo Humano, Desarrollo Institucional, Administración, Comunicación) follow the same scaffolding pattern.
+Los 6 agentes están deployados y smoke-tested. Modelos actuales: Economía y Políticas Públicas en Opus 4.7; Comunicación, Desarrollo Humano y Desarrollo Institucional en Sonnet 4.6; Administración en Haiku 4.5.
 
 ## Quickstart
 

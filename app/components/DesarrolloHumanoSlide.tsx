@@ -118,15 +118,17 @@ export function DesarrolloHumanoSlide() {
   return (
     <section className="slide dh-slide split">
       <div className="split-left">
-        <p className="kicker">Agente 3 — Desarrollo Humano</p>
         <h1 className="hero">
           De fuentes sueltas a un <em>policy memo</em>.
         </h1>
-        <p className="lead">
-          Un investigador junta papers y notas en un buscador. Se las pasa al asistente. El
-          asistente sintetiza neutral, conecta con lo que LyP ya defendió, y devuelve un borrador
-          de memo listo para revisar.
-        </p>
+        <div className="data-chips">
+          <span className="data-chips-label">Fuentes</span>
+          <span className="data-chip">Perplexity (URLs pegadas)</span>
+          <span className="data-chip">Aprender 2024</span>
+          <span className="data-chip">Argentinos por la Educación</span>
+          <span className="data-chip">Cippec</span>
+          <span className="data-chip">Corpus LyP</span>
+        </div>
 
         <div className="dh-funnel">
           <div className="dh-step">
