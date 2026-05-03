@@ -493,7 +493,16 @@ section.pp-slide.split .split-right { min-height: 0; max-height: 88vh; }
   color: var(--ink);
   border-top: 1px solid var(--rule);
   background: rgba(255,255,255,.015);
+  /* Scroll inside the open tile so a long body (multiple matches with
+   * coincidencias/diferencias) doesn't push neighboring tiles off-screen. */
+  max-height: 55vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--lyp-red) transparent;
 }
+.pp-tile-body::-webkit-scrollbar { width: 6px; }
+.pp-tile-body::-webkit-scrollbar-thumb { background: var(--lyp-red); border-radius: 3px; }
 .pp-tile-body .pp-empty { color: var(--ink-soft); font-style: italic; padding: .6rem 0; }
 .pp-match { padding: .9rem 0; border-bottom: 1px dashed var(--rule); }
 .pp-match:first-of-type { padding-top: .2rem; }
