@@ -122,7 +122,6 @@ export function DesarrolloHumanoSlide() {
           De fuentes sueltas a un <em>policy memo</em>.
         </h1>
         <div className="data-chips">
-          <span className="data-chips-label">Fuentes</span>
           <span className="data-chip">Perplexity (URLs pegadas)</span>
           <span className="data-chip">Aprender 2024</span>
           <span className="data-chip">Argentinos por la Educación</span>

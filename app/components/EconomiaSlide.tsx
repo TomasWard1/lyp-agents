@@ -155,7 +155,6 @@ export function EconomiaSlide() {
           Del dato suelto al <em>borrador listo</em>.
         </h1>
         <div className="data-chips">
-          <span className="data-chips-label">Fuentes</span>
           <span className="data-chip">BCRA</span>
           <span className="data-chip">INDEC</span>
           <span className="data-chip">SEPA · precios super</span>

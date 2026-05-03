@@ -97,7 +97,6 @@ export function PoliticasPublicasSlide() {
           Toda norma nueva, cruzada con el <em>corpus LyP</em>.
         </h1>
         <div className="data-chips">
-          <span className="data-chips-label">Fuentes</span>
           <span className="data-chip">Boletín Oficial</span>
           <span className="data-chip">Corpus LyP · 17 fichas</span>
           <span className="data-chip">LLM judge</span>

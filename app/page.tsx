@@ -25,8 +25,11 @@ export default function Home() {
 
       <section className="slide">
         <h1 className="hero">
-          Un equipo virtual que repite el <em>trabajo aburrido</em>.
+          Un equipo virtual que hace el <em>trabajo aburrido</em>.
         </h1>
+        <p className="lead">
+          Ustedes se pueden concentrar en lo que marca la diferencia.
+        </p>
       </section>
 
       <EconomiaSlide />

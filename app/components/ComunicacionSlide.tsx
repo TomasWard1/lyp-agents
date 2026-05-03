@@ -108,7 +108,6 @@ export function ComunicacionSlide() {
           De menciones sueltas a un <em>panorama</em>.
         </h1>
         <div className="data-chips">
-          <span className="data-chips-label">Medios escaneados</span>
           <span className="data-chip">La Nación</span>
           <span className="data-chip">Clarín</span>
           <span className="data-chip">Infobae</span>

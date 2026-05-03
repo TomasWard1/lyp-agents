@@ -115,7 +115,6 @@ export function DesarrolloInstitucionalSlide() {
           De un nombre a una <em>ficha lista para CRM</em>.
         </h1>
         <div className="data-chips">
-          <span className="data-chips-label">Fuentes de confianza</span>
           <span className="data-chip">Atlas Network</span>
           <span className="data-chip">Templeton</span>
           <span className="data-chip">Forbes Argentina</span>

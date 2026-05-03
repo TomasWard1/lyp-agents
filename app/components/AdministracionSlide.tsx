@@ -109,7 +109,6 @@ export function AdministracionSlide() {
           De la factura en PDF a la <em>carga lista</em>.
         </h1>
         <div className="data-chips">
-          <span className="data-chips-label">Fuentes</span>
           <span className="data-chip">PDF (visión nativa)</span>
           <span className="data-chip">Catálogo Contabilium</span>
           <span className="data-chip">Centros de costo LyP</span>
