@@ -130,7 +130,24 @@ export function PoliticasPublicasSlide() {
               >
                 <header
                   className="pp-tile-header"
-                  onClick={() => setOpenIdx(openIdx === i ? null : i)}
+                  onClick={(e) => {
+                    const wasClosed = openIdx !== i;
+                    setOpenIdx(wasClosed ? i : null);
+                    if (wasClosed) {
+                      // Scroll inside the accordion only (not the page deck)
+                      // so the expanded body has room and isn't clipped.
+                      const tile = e.currentTarget.parentElement as HTMLElement;
+                      const accordion = tile.closest(".pp-accordion") as HTMLElement | null;
+                      if (accordion) {
+                        requestAnimationFrame(() => {
+                          accordion.scrollTo({
+                            top: tile.offsetTop - accordion.offsetTop,
+                            behavior: "smooth",
+                          });
+                        });
+                      }
+                    }
+                  }}
                   role="button"
                   tabIndex={0}
                 >
