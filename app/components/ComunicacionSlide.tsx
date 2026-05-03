@@ -116,11 +116,11 @@ export function ComunicacionSlide() {
 
         <div className="com-input-card">
           <div className="com-day">
-            <label>Fecha</label>
-            <div className="com-day-value">{fecha || "—"}</div>
+            <label>Ventana</label>
+            <div className="com-day-value">Últimos 15 días — al {fecha || "—"}</div>
           </div>
           <button className="run" onClick={run} disabled={running}>
-            {running ? "Procesando…" : "Procesar día"}
+            {running ? "Procesando…" : "Procesar"}
           </button>
         </div>
 
@@ -174,7 +174,7 @@ export function ComunicacionSlide() {
               <article className="com-stage">
                 <header>
                   <span className="adm-tag extracted">Feed</span>
-                  <h3>Menciones del día</h3>
+                  <h3>Menciones de la quincena</h3>
                 </header>
                 <ul className="com-feed">
                   {mentions.map((m) => (

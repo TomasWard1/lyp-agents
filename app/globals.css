@@ -255,6 +255,19 @@ section.slide.split > * { opacity: 0; transform: translateY(24px); transition: o
 section.slide.split.in-view > * { opacity: 1; transform: none; }
 
 .split-left { display: flex; flex-direction: column; justify-content: center; gap: 1rem; min-width: 0; }
+/* DH and DI have multi-step funnels that can overflow the viewport on
+ * shorter screens. Anchor content to top and let the column scroll instead
+ * of getting clipped at the bottom. */
+.dh-slide .split-left,
+.di-slide .split-left {
+  justify-content: flex-start;
+  padding-top: 6vh;
+  overflow-y: auto;
+  max-height: calc(88vh - 2rem);
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--lyp-red) transparent;
+}
 .split-left .kicker { margin: 0; }
 .split-left .hero {
   margin: 0;
@@ -365,7 +378,7 @@ section.pp-slide.split .split-right { min-height: 0; max-height: 88vh; }
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: .55rem;
+  gap: .9rem;
   overflow-y: auto;
   overscroll-behavior: contain;
   padding-right: .5rem;
@@ -392,24 +405,43 @@ section.pp-slide.split .split-right { min-height: 0; max-height: 88vh; }
 
 .pp-tile-header {
   display: grid;
-  grid-template-columns: auto 1fr auto auto;
+  grid-template-columns: 1fr auto auto;
+  grid-template-areas:
+    "meta    score   toggle"
+    "summary summary summary";
   align-items: center;
-  gap: 1rem;
-  padding: .9rem 1.1rem;
+  gap: .55rem 1.1rem;
+  padding: 1.1rem 1.3rem;
   cursor: pointer;
   font-family: var(--sans);
   user-select: none;
 }
 .pp-tile-header:hover { background: rgba(255,255,255,.025); }
-.pp-tile-meta { display: flex; flex-direction: column; gap: .15rem; min-width: 0; }
-.pp-tile-meta .pp-tipo { font-weight: 700; color: var(--ink); font-size: .92rem; }
-.pp-tile-meta .pp-organismo { color: var(--ink-soft); font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pp-tile-meta {
+  grid-area: meta;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .55rem .7rem;
+  min-width: 0;
+}
+.pp-tile-meta .pp-tipo { font-weight: 700; color: var(--ink); font-size: .95rem; }
+.pp-tile-meta .pp-organismo {
+  color: var(--ink-soft); font-size: .72rem;
+  text-transform: uppercase; letter-spacing: .08em;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  max-width: 100%;
+}
 .pp-tile-summary {
+  grid-area: summary;
   color: var(--ink);
   font-size: .85rem;
-  line-height: 1.4;
+  line-height: 1.45;
   font-family: var(--serif);
 }
+.pp-tile-summary:empty { display: none; }
+.pp-tile-score { grid-area: score; align-self: center; }
+.pp-tile-toggle { grid-area: toggle; align-self: center; }
 .pp-tile-score {
   font-family: var(--serif);
   display: flex;
