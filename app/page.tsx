@@ -22,13 +22,45 @@ export default function Home() {
         <Link href="/docs" className="slide-docs-link" aria-label="Documentación">Documentación →</Link>
       </section>
 
-      <section className="slide">
+      <section className="slide team-slide">
         <h1 className="hero">
           Un equipo virtual que hace el <em>trabajo aburrido</em>.
         </h1>
         <p className="lead">
           Ustedes se pueden concentrar en lo que marca la diferencia.
         </p>
+        <div className="team-grid">
+          <article className="team-card team-economia">
+            <div className="team-num">01</div>
+            <div className="team-name">Economía</div>
+            <div className="team-desc">El cronista de los datos.</div>
+          </article>
+          <article className="team-card team-pp">
+            <div className="team-num">02</div>
+            <div className="team-name">Políticas Públicas</div>
+            <div className="team-desc">El comparador con memoria.</div>
+          </article>
+          <article className="team-card team-dh">
+            <div className="team-num">03</div>
+            <div className="team-name">Desarrollo Humano</div>
+            <div className="team-desc">Sherlock, el investigador.</div>
+          </article>
+          <article className="team-card team-adm">
+            <div className="team-num">04</div>
+            <div className="team-name">Administración</div>
+            <div className="team-desc">El que cierra los números.</div>
+          </article>
+          <article className="team-card team-di">
+            <div className="team-num">05</div>
+            <div className="team-name">Desarrollo Institucional</div>
+            <div className="team-desc">El cazador de aliados.</div>
+          </article>
+          <article className="team-card team-com">
+            <div className="team-num">06</div>
+            <div className="team-name">Comunicación</div>
+            <div className="team-desc">El radar de la prensa.</div>
+          </article>
+        </div>
       </section>
 
       <EconomiaSlide />

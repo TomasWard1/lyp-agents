@@ -382,6 +382,10 @@ section.pp-slide.split .split-right { min-height: 0; max-height: 88vh; }
   overflow-y: auto;
   overscroll-behavior: contain;
   padding-right: .5rem;
+  /* Breathing room at the bottom so the last item (or the tail of an open
+   * tile body) doesn't sit flush against the viewport edge when scrolled. */
+  padding-bottom: 5rem;
+  scroll-padding-bottom: 5rem;
   scrollbar-width: thin;
   scrollbar-color: var(--lyp-red) transparent;
   /* Hard cap so the slide stays inside the viewport and the deck snap survives */
@@ -487,15 +491,16 @@ section.pp-slide.split .split-right { min-height: 0; max-height: 88vh; }
 .pp-badge-ninguno { background: transparent; color: var(--ink-soft); border: 1px solid var(--rule); }
 
 .pp-tile-body {
-  padding: 1rem 1.3rem 1.2rem;
+  padding: 1rem 1.3rem 2rem;
   font-family: var(--sans);
   font-size: .82rem;
   color: var(--ink);
   border-top: 1px solid var(--rule);
   background: rgba(255,255,255,.015);
   /* Scroll inside the open tile so a long body (multiple matches with
-   * coincidencias/diferencias) doesn't push neighboring tiles off-screen. */
-  max-height: 55vh;
+   * coincidencias/diferencias) doesn't push neighboring tiles off-screen.
+   * The viewport-aware cap leaves room for adjacent tiles. */
+  max-height: 48vh;
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
@@ -1405,4 +1410,136 @@ button.run:not(:disabled) {
 }
 @media (prefers-reduced-motion: reduce) {
   .status-line, .status-tick { animation: none !important; }
+}
+
+/* ---------- Team grid — six personality cards ---------- */
+.team-slide {
+  /* This slide gets a 3-col grid that needs more horizontal room than the
+   * default 8vw padding allows on smaller screens. */
+  padding: 6vh 5vw;
+}
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.2rem;
+  margin-top: 2.4rem;
+  width: 100%;
+  max-width: 1280px;
+}
+@media (max-width: 980px) {
+  .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.team-card {
+  position: relative;
+  padding: 1.6rem 1.5rem 1.4rem;
+  border-radius: 14px;
+  background: var(--bg-soft);
+  border: 1px solid var(--rule);
+  overflow: hidden;
+  transition: transform .25s cubic-bezier(.2,.8,.2,1), border-color .25s ease, box-shadow .25s ease;
+  cursor: default;
+  isolation: isolate;
+}
+.team-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--card-glow, transparent);
+  opacity: 0;
+  transition: opacity .35s ease;
+  z-index: -1;
+  pointer-events: none;
+}
+.team-card::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--card-accent, var(--lyp-red));
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform .4s cubic-bezier(.2,.8,.2,1);
+}
+.team-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--card-accent, var(--lyp-red));
+  box-shadow: 0 14px 40px var(--card-shadow, rgba(211,31,44,.2));
+}
+.team-card:hover::before { opacity: 1; }
+.team-card:hover::after { transform: scaleX(1); }
+
+.team-num {
+  font-family: var(--mono);
+  font-size: .72rem;
+  letter-spacing: .12em;
+  color: var(--card-accent, var(--lyp-red));
+  font-weight: 700;
+  margin-bottom: .8rem;
+}
+.team-name {
+  font-family: var(--serif);
+  font-size: 1.4rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--ink);
+  margin-bottom: .4rem;
+}
+.team-desc {
+  font-family: var(--sans);
+  font-size: .88rem;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+/* Per-card personalities */
+.team-economia {
+  --card-accent: #d31f2c;
+  --card-glow: radial-gradient(ellipse at top left, rgba(211,31,44,.18), transparent 65%);
+  --card-shadow: rgba(211,31,44,.25);
+}
+.team-pp {
+  --card-accent: #ffb02e;
+  --card-glow: radial-gradient(ellipse at top left, rgba(255,176,46,.18), transparent 65%);
+  --card-shadow: rgba(255,176,46,.22);
+}
+.team-dh {
+  --card-accent: #5b8cff;
+  --card-glow: radial-gradient(ellipse at top left, rgba(91,140,255,.18), transparent 65%);
+  --card-shadow: rgba(91,140,255,.22);
+}
+.team-adm {
+  --card-accent: #2c7a4b;
+  --card-glow: radial-gradient(ellipse at top left, rgba(44,122,75,.2), transparent 65%);
+  --card-shadow: rgba(44,122,75,.22);
+}
+.team-di {
+  --card-accent: #b65cd6;
+  --card-glow: radial-gradient(ellipse at top left, rgba(182,92,214,.18), transparent 65%);
+  --card-shadow: rgba(182,92,214,.22);
+}
+.team-com {
+  --card-accent: #2dc1d4;
+  --card-glow: radial-gradient(ellipse at top left, rgba(45,193,212,.18), transparent 65%);
+  --card-shadow: rgba(45,193,212,.22);
+}
+
+/* Stagger reveal on slide entry */
+section.slide.in-view .team-card {
+  animation: team-card-in .55s cubic-bezier(.2,.8,.2,1) backwards;
+}
+section.slide.in-view .team-card:nth-child(1) { animation-delay: .25s; }
+section.slide.in-view .team-card:nth-child(2) { animation-delay: .33s; }
+section.slide.in-view .team-card:nth-child(3) { animation-delay: .41s; }
+section.slide.in-view .team-card:nth-child(4) { animation-delay: .49s; }
+section.slide.in-view .team-card:nth-child(5) { animation-delay: .57s; }
+section.slide.in-view .team-card:nth-child(6) { animation-delay: .65s; }
+@keyframes team-card-in {
+  from { opacity: 0; transform: translateY(14px) scale(.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .team-card,
+  section.slide.in-view .team-card { animation: none !important; transition: none !important; }
 }

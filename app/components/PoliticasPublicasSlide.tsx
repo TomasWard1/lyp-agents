@@ -176,7 +176,6 @@ export function PoliticasPublicasSlide() {
                       card.matches.map((m, j) => (
                         <div key={j} className="pp-match">
                           <h4>
-                            <span className={`pp-badge pp-badge-${m.nivel}`}>{NIVEL_LABEL[m.nivel]}</span>{" "}
                             {m.ficha_titulo}
                             {m.ficha_fecha && <em> · {m.ficha_fecha}</em>}
                           </h4>
