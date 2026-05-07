@@ -104,7 +104,7 @@ export function ComunicacionSlide() {
   const hasOutput = !!(kpis || mentions);
 
   return (
-    <section className="slide com-slide split">
+    <section id="comunicacion" className="slide com-slide split">
       <div className="split-left">
         <h1 className="hero">
           De menciones sueltas a un <em>panorama</em>.

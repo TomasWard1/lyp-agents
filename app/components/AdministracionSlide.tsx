@@ -105,7 +105,7 @@ export function AdministracionSlide() {
   const hasOutput = !!(comprobante || clasificacion || decision);
 
   return (
-    <section className="slide adm-slide split">
+    <section id="administracion" className="slide adm-slide split">
       <div className="split-left">
         <h1 className="hero">
           De la factura en PDF a la <em>carga lista</em>.

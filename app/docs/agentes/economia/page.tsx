@@ -1,4 +1,5 @@
 import { DocPage } from "../../DocPage";
+import { CopyableSnippet } from "../../CopyableSnippet";
 
 export const metadata = { title: "Economía — Asistente LyP" };
 
@@ -39,22 +40,16 @@ export default function Economia() {
         Cursor) que lo configure a partir del repositorio del proyecto.
       </p>
       <ol>
-        <li>Abrí el asistente de programación y pegale el link al repositorio del proyecto.</li>
         <li>
-          Pedirle:
-          <div className="callout">
-            "Leé la documentación técnica del proyecto y replicá el asistente Economía en mi cuenta
-            de Anthropic. Mi clave de API está en el archivo de configuración."
-          </div>
+          Abrí el asistente de programación (Claude Cowork, Claude Code o Cursor) y pegale este mensaje. Reemplazá <code>TU_CLAVE_API</code> por la clave que conseguís en{" "}
+          <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener noreferrer">console.anthropic.com</a>:
+          <CopyableSnippet text="Tomá el repositorio https://github.com/TomasWard1/lyp-agents, leé la guía técnica en /docs/tecnica y replicá el asistente Economía en mi cuenta de Anthropic Managed Agents. Mi clave de API es: TU_CLAVE_API.">
+            Tomá el repositorio <code>https://github.com/TomasWard1/lyp-agents</code>, leé la guía técnica en <code>/docs/tecnica</code> y replicá el asistente <strong>Economía</strong> en mi cuenta de Anthropic Managed Agents. Mi clave de API es: <code>TU_CLAVE_API</code>.
+          </CopyableSnippet>
         </li>
-        <li>Pegale la clave de API cuando te la pida (la conseguís en <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener noreferrer">console.anthropic.com</a>).</li>
         <li>Esperá 1–2 minutos. El asistente avisa cuando está listo.</li>
         <li>Probalo desde el <a href="https://console.anthropic.com" target="_blank" rel="noopener noreferrer">panel de Anthropic</a> → Agents → Economía.</li>
       </ol>
-      <div className="callout info">
-        El asistente de programación no necesita acceso a sistemas internos de la Fundación. Toda la
-        información para configurarlo está en el repositorio.
-      </div>
     </DocPage>
   );
 }

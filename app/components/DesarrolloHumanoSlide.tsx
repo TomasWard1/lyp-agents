@@ -118,7 +118,7 @@ export function DesarrolloHumanoSlide() {
   const hasOutput = investigacion || lypLayer || memo;
 
   return (
-    <section className="slide dh-slide split">
+    <section id="desarrollo-humano" className="slide dh-slide split">
       <div className="split-left">
         <h1 className="hero">
           De fuentes sueltas a un <em>policy memo</em>.
