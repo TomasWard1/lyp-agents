@@ -86,15 +86,31 @@ const GACETILLA_STYLES = `
   height: auto;
   overflow: visible;
 }
-.gacetilla-mount.pdf-export section.kpis,
+/* Compact the gacetilla a touch during PDF export so the content fits on
+ * one A4 page instead of spilling 2-3cm onto a near-empty second page. */
+.gacetilla-mount.pdf-export article.gacetilla { padding: 1.6rem 2rem; max-width: none; }
+.gacetilla-mount.pdf-export header.hero { padding-top: .8rem; margin-bottom: 1.2rem; }
+.gacetilla-mount.pdf-export header.hero h1 { font-size: 1.85rem; margin-bottom: .5rem; }
+.gacetilla-mount.pdf-export section.kpis { margin-bottom: 1.4rem; padding: .8rem 0; }
 .gacetilla-mount.pdf-export section.lead,
 .gacetilla-mount.pdf-export section.sepa-block,
-.gacetilla-mount.pdf-export section.tesoro-block,
+.gacetilla-mount.pdf-export section.tesoro-block { margin-bottom: 1.1rem; padding-top: .8rem; }
+.gacetilla-mount.pdf-export section h2 { margin-bottom: .5rem; }
+.gacetilla-mount.pdf-export section p { margin-bottom: .55rem; font-size: .9rem; line-height: 1.45; }
+.gacetilla-mount.pdf-export table.movers { margin-top: .4rem; font-size: .78rem; }
+.gacetilla-mount.pdf-export table.movers th,
+.gacetilla-mount.pdf-export table.movers td { padding: .35rem .5rem; }
+.gacetilla-mount.pdf-export aside.nota { margin-top: 1rem; padding: .7rem 1rem; }
+.gacetilla-mount.pdf-export footer { margin-top: 1.4rem; padding-top: .7rem; }
+/* Only keep tight blocks together. Section-level break-inside:avoid forced
+ * full sections to jump to the next page, leaving big visual gaps. Sections
+ * are allowed to split; their contents (table rows, KPI cards) are not. */
+.gacetilla-mount.pdf-export section.kpis,
 .gacetilla-mount.pdf-export table.movers,
-.gacetilla-mount.pdf-export aside.nota,
-.gacetilla-mount.pdf-export footer { break-inside: avoid; page-break-inside: avoid; }
+.gacetilla-mount.pdf-export table.movers tr,
+.gacetilla-mount.pdf-export aside.nota { break-inside: avoid; page-break-inside: avoid; }
 .gacetilla-mount.pdf-export header.hero h1,
-.gacetilla-mount.pdf-export section h2 { break-after: avoid; page-break-after: avoid; break-inside: avoid; page-break-inside: avoid; }
+.gacetilla-mount.pdf-export section h2 { break-after: avoid; page-break-after: avoid; }
 `;
 
 export function EconomiaSlide() {
@@ -166,10 +182,28 @@ export function EconomiaSlide() {
     const today = new Date().toISOString().slice(0, 10);
     const filename = `gacetilla-lyp-${today}.pdf`;
 
-    // Mirrors DocPage.downloadPdf: capture a normally-rendered visible
-    // element by ref. The .pdf-export class swaps overflow/height for
-    // proper multi-page rendering.
+    // Capture pattern: temporarily move the mount to document.body so it's
+    // free of the slide's flex/overflow constraints (which were clipping
+    // height and forcing single-page PDFs). We DON'T move it off-screen —
+    // off-screen positioning produced blank captures earlier in this file's
+    // history. The pdf-busy overlay covers the brief on-screen reposition.
+    const originalParent = el.parentNode;
+    const placeholder = document.createComment("gacetilla-mount-anchor");
     el.classList.add("pdf-export");
+    if (originalParent) originalParent.insertBefore(placeholder, el);
+    document.body.appendChild(el);
+
+    // Two RAFs: let the class swap + reparent settle so html2canvas reads
+    // the natural content height of the gacetilla (not the constrained
+    // flex-stretched height it had inside .output-frame.full).
+    await new Promise<void>((r) => requestAnimationFrame(() => requestAnimationFrame(() => r())));
+
+    // Capture explicit dimensions: html2canvas's default windowHeight is the
+    // viewport, which would clip our taller-than-viewport gacetilla and
+    // produce a single-page PDF with the bottom cut off.
+    const captureWidth = el.offsetWidth || 880;
+    const captureHeight = el.scrollHeight;
+
     try {
       const html2pdf = (await import("html2pdf.js")).default;
       await html2pdf()
@@ -177,17 +211,35 @@ export function EconomiaSlide() {
           margin: [12, 10, 14, 10],
           filename,
           image: { type: "jpeg", quality: 0.98 },
-          html2canvas: { scale: 2, backgroundColor: "#fbf8f1", useCORS: true, logging: false },
+          html2canvas: {
+            scale: 2,
+            backgroundColor: "#fbf8f1",
+            useCORS: true,
+            logging: false,
+            width: captureWidth,
+            height: captureHeight,
+            windowWidth: captureWidth,
+            windowHeight: captureHeight,
+          },
           jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
           pagebreak: {
+            // Only avoid splitting tight blocks (KPI rows, tables, headings).
+            // Avoiding entire <section> elements forced any section that
+            // didn't fit in the remaining page space onto the next page,
+            // leaving a big gap on the previous one. Sections must be
+            // splittable; their *contents* (table rows, KPI cards) shouldn't.
             mode: ["css", "legacy"],
-            avoid: ["section", "table", "tr", "thead", "h1", "h2", "h3", "aside", "footer", ".kpi"],
+            avoid: ["tr", "thead", "h1", "h2", "h3", "table", ".kpi", "aside.nota"],
           },
         })
         .from(el)
         .save();
     } finally {
       el.classList.remove("pdf-export");
+      if (originalParent && placeholder.parentNode === originalParent) {
+        originalParent.insertBefore(el, placeholder);
+        originalParent.removeChild(placeholder);
+      }
       setPdfBusy(false);
     }
   }
