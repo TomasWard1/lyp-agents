@@ -24,7 +24,11 @@ export function DocPage({ crumb, title, filename, children }: Props) {
       const html2pdf = (await import("html2pdf.js")).default;
       const el = articleRef.current;
       el.classList.add("pdf-export");
-      await html2pdf()
+      // html2pdf.js's .d.ts types are narrower than its runtime API
+      // (notably `pagebreak` and the `.set().from().save()` chain are
+      // missing). Cast to any to use the full option set.
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      await (html2pdf() as any)
         .set({
           margin: [12, 14, 16, 14],
           filename: `${filename}.pdf`,

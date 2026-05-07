@@ -206,34 +206,35 @@ export function EconomiaSlide() {
 
     try {
       const html2pdf = (await import("html2pdf.js")).default;
-      await html2pdf()
-        .set({
-          margin: [12, 10, 14, 10],
-          filename,
-          image: { type: "jpeg", quality: 0.98 },
-          html2canvas: {
-            scale: 2,
-            backgroundColor: "#fbf8f1",
-            useCORS: true,
-            logging: false,
-            width: captureWidth,
-            height: captureHeight,
-            windowWidth: captureWidth,
-            windowHeight: captureHeight,
-          },
-          jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
-          pagebreak: {
-            // Only avoid splitting tight blocks (KPI rows, tables, headings).
-            // Avoiding entire <section> elements forced any section that
-            // didn't fit in the remaining page space onto the next page,
-            // leaving a big gap on the previous one. Sections must be
-            // splittable; their *contents* (table rows, KPI cards) shouldn't.
-            mode: ["css", "legacy"],
-            avoid: ["tr", "thead", "h1", "h2", "h3", "table", ".kpi", "aside.nota"],
-          },
-        })
-        .from(el)
-        .save();
+      // html2pdf.js's .d.ts types are narrower than its runtime options
+      // (notably `pagebreak` is missing). Cast through unknown to pass the
+      // full set the library supports — same shape DocPage uses.
+      const options = {
+        margin: [12, 10, 14, 10],
+        filename,
+        image: { type: "jpeg", quality: 0.98 },
+        html2canvas: {
+          scale: 2,
+          backgroundColor: "#fbf8f1",
+          useCORS: true,
+          logging: false,
+          width: captureWidth,
+          height: captureHeight,
+          windowWidth: captureWidth,
+          windowHeight: captureHeight,
+        },
+        jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
+        // Only avoid splitting tight blocks (KPI rows, tables, headings).
+        // Avoiding entire <section> elements forced any section that didn't
+        // fit in the remaining page space onto the next page, leaving a big
+        // gap. Sections must be splittable; their contents shouldn't be.
+        pagebreak: {
+          mode: ["css", "legacy"],
+          avoid: ["tr", "thead", "h1", "h2", "h3", "table", ".kpi", "aside.nota"],
+        },
+      };
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      await (html2pdf() as any).set(options).from(el).save();
     } finally {
       el.classList.remove("pdf-export");
       if (originalParent && placeholder.parentNode === originalParent) {
