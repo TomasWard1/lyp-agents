@@ -31,6 +31,12 @@ export function DocPage({ crumb, title, filename, children }: Props) {
           image: { type: "jpeg", quality: 0.96 },
           html2canvas: { scale: 2, useCORS: true, backgroundColor: "#ffffff" },
           jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
+          pagebreak: {
+            mode: ["css", "legacy"],
+            avoid: ["tr", "thead", "h1", "h2", "h3", "table", "pre", ".callout", ".copyable-snippet", "li", ".pdf-keep"],
+            before: ".pdf-break-before",
+            after: ".pdf-break-after",
+          },
         })
         .from(el)
         .save();

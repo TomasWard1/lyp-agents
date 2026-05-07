@@ -52,12 +52,12 @@ export default function Ejecutiva() {
       <table>
         <thead><tr><th>Asistente</th><th>Costo aproximado por uso</th></tr></thead>
         <tbody>
-          <tr><td>Economía</td><td>USD 0.50 — 1.50</td></tr>
-          <tr><td>Políticas Públicas</td><td>USD 0.50 — 2.00</td></tr>
-          <tr><td>Desarrollo Humano</td><td>USD 0.10 — 0.30</td></tr>
-          <tr><td>Desarrollo Institucional</td><td>USD 0.10 — 0.40</td></tr>
-          <tr><td>Administración</td><td>USD 0.02 — 0.05 por factura</td></tr>
-          <tr><td>Comunicación</td><td>USD 0.15 — 0.50</td></tr>
+          <tr><td>Economía</td><td>USD 1.00 — 2.50</td></tr>
+          <tr><td>Políticas Públicas</td><td>USD 1.00 — 2.50</td></tr>
+          <tr><td>Desarrollo Humano</td><td>USD 0.20 — 0.50</td></tr>
+          <tr><td>Desarrollo Institucional</td><td>USD 0.30 — 0.70</td></tr>
+          <tr><td>Administración</td><td>USD 0.02 — 0.10 por factura</td></tr>
+          <tr><td>Comunicación</td><td>USD 0.30 — 0.80</td></tr>
         </tbody>
       </table>
 
@@ -65,15 +65,19 @@ export default function Ejecutiva() {
       <table>
         <thead><tr><th>Asistente</th><th>Frecuencia esperada</th><th>Costo mensual estimado</th></tr></thead>
         <tbody>
-          <tr><td>Economía</td><td>1 gacetilla por día hábil</td><td>USD 15 — 30</td></tr>
-          <tr><td>Políticas Públicas</td><td>1 monitoreo por día hábil</td><td>USD 15 — 40</td></tr>
-          <tr><td>Desarrollo Humano</td><td>~20 consultas por mes</td><td>USD 3 — 6</td></tr>
-          <tr><td>Desarrollo Institucional</td><td>~10 reportes por mes</td><td>USD 2 — 4</td></tr>
-          <tr><td>Administración</td><td>~100 facturas por mes</td><td>USD 3 — 5</td></tr>
-          <tr><td>Comunicación</td><td>1 barrido por día hábil</td><td>USD 4 — 10</td></tr>
-          <tr><td><strong>Total</strong></td><td></td><td><strong>USD 40 — 95 / mes</strong></td></tr>
+          <tr><td>Economía</td><td>Uso diario por el equipo</td><td>USD 30 — 60</td></tr>
+          <tr><td>Políticas Públicas</td><td>Monitoreo diario + comparativas</td><td>USD 30 — 80</td></tr>
+          <tr><td>Desarrollo Humano</td><td>Recolección continua + consultas</td><td>USD 10 — 30</td></tr>
+          <tr><td>Desarrollo Institucional</td><td>~20 reportes por mes</td><td>USD 5 — 15</td></tr>
+          <tr><td>Administración</td><td>~150 facturas por mes</td><td>USD 3 — 10</td></tr>
+          <tr><td>Comunicación</td><td>Barridos diarios + clasificación de menciones</td><td>USD 20 — 50</td></tr>
+          <tr><td><strong>Total</strong></td><td></td><td><strong>USD 100 — 250 / mes</strong></td></tr>
         </tbody>
       </table>
+      <p style={{ fontSize: ".88rem", color: "#4d5366", fontStyle: "italic", marginTop: "-.4rem" }}>
+        Los rangos asumen uso típico. Adopción intensiva o monitoreo continuo de alta frecuencia
+        pueden sumar 30–50% adicional.
+      </p>
 
       <div className="callout">
         <strong>Cómo se controla el gasto.</strong> El{" "}

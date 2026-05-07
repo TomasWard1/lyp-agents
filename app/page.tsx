@@ -30,36 +30,36 @@ export default function Home() {
           Ustedes se pueden concentrar en lo que marca la diferencia.
         </p>
         <div className="team-grid">
-          <article className="team-card team-economia">
+          <a href="#economia" className="team-card team-economia">
             <div className="team-num">01</div>
             <div className="team-name">Economía</div>
             <div className="team-desc">El cronista de los datos.</div>
-          </article>
-          <article className="team-card team-pp">
+          </a>
+          <a href="#politicas-publicas" className="team-card team-pp">
             <div className="team-num">02</div>
             <div className="team-name">Políticas Públicas</div>
             <div className="team-desc">El comparador con memoria.</div>
-          </article>
-          <article className="team-card team-dh">
+          </a>
+          <a href="#desarrollo-humano" className="team-card team-dh">
             <div className="team-num">03</div>
             <div className="team-name">Desarrollo Humano</div>
             <div className="team-desc">Sherlock, el investigador.</div>
-          </article>
-          <article className="team-card team-adm">
+          </a>
+          <a href="#administracion" className="team-card team-adm">
             <div className="team-num">04</div>
             <div className="team-name">Administración</div>
             <div className="team-desc">El que cierra los números.</div>
-          </article>
-          <article className="team-card team-di">
+          </a>
+          <a href="#desarrollo-institucional" className="team-card team-di">
             <div className="team-num">05</div>
             <div className="team-name">Desarrollo Institucional</div>
             <div className="team-desc">El cazador de aliados.</div>
-          </article>
-          <article className="team-card team-com">
+          </a>
+          <a href="#comunicacion" className="team-card team-com">
             <div className="team-num">06</div>
             <div className="team-name">Comunicación</div>
             <div className="team-desc">El radar de la prensa.</div>
-          </article>
+          </a>
         </div>
       </section>
 

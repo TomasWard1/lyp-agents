@@ -1,4 +1,5 @@
 import { DocPage } from "../../DocPage";
+import { CopyableSnippet } from "../../CopyableSnippet";
 
 export const metadata = { title: "Desarrollo Institucional — Asistente LyP" };
 
@@ -42,15 +43,13 @@ export default function DesarrolloInstitucional() {
         configure a partir del repositorio. No hace falta saber programar.
       </p>
       <ol>
-        <li>Abrí el asistente de programación y pegale el link al repositorio del proyecto.</li>
         <li>
-          Pedirle:
-          <div className="callout">
-            "Leé la documentación técnica y replicá el asistente Desarrollo Institucional en mi
-            cuenta de Anthropic. Mi clave de API está en el archivo de configuración."
-          </div>
+          Abrí el asistente de programación (Claude Cowork, Claude Code o Cursor) y pegale este mensaje. Reemplazá <code>TU_CLAVE_API</code> por la clave que conseguís en{" "}
+          <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener noreferrer">console.anthropic.com</a>:
+          <CopyableSnippet text="Tomá el repositorio https://github.com/TomasWard1/lyp-agents, leé la guía técnica en /docs/tecnica y replicá el asistente Desarrollo Institucional en mi cuenta de Anthropic Managed Agents. Mi clave de API es: TU_CLAVE_API.">
+            Tomá el repositorio <code>https://github.com/TomasWard1/lyp-agents</code>, leé la guía técnica en <code>/docs/tecnica</code> y replicá el asistente <strong>Desarrollo Institucional</strong> en mi cuenta de Anthropic Managed Agents. Mi clave de API es: <code>TU_CLAVE_API</code>.
+          </CopyableSnippet>
         </li>
-        <li>Pegale la clave de API cuando te la pida (la conseguís en <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener noreferrer">console.anthropic.com</a>).</li>
         <li>Esperá 1–2 minutos.</li>
         <li>Probalo desde el <a href="https://console.anthropic.com" target="_blank" rel="noopener noreferrer">panel de Anthropic</a> → Agents → Desarrollo Institucional.</li>
       </ol>

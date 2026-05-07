@@ -123,6 +123,42 @@ article.doc a { color: var(--lyp-red); text-decoration: underline; text-decorati
 article.doc a:hover { text-decoration-color: var(--lyp-red); }
 article.doc hr { border: none; border-top: 1px solid #d8cfb8; margin: 2rem 0; }
 
+/* Copyable snippet — like a callout but with a copy button */
+article.doc .copyable-snippet {
+  position: relative;
+  margin: 1.4rem 0;
+  padding: 1rem 1.2rem;
+  padding-right: 6.5rem;
+  border-left: 4px solid var(--lyp-red);
+  background: #f5e3df;
+  font-family: -apple-system, "Inter", sans-serif;
+  font-size: .92rem;
+  line-height: 1.5;
+  border-radius: 0 4px 4px 0;
+}
+article.doc .copyable-snippet .copyable-body code {
+  background: rgba(255,255,255,.6);
+}
+article.doc .copyable-btn {
+  position: absolute;
+  top: .7rem;
+  right: .7rem;
+  background: var(--lyp-red);
+  color: #fff;
+  border: none;
+  padding: .4rem .85rem;
+  border-radius: 3px;
+  font-family: -apple-system, "Inter", sans-serif;
+  font-size: .76rem;
+  font-weight: 600;
+  letter-spacing: .04em;
+  cursor: pointer;
+  transition: background .15s;
+}
+article.doc .copyable-btn:hover { background: var(--lyp-red-dark); }
+article.doc.pdf-export .copyable-btn { display: none; }
+@media print { article.doc .copyable-btn { display: none; } }
+
 /* Index page tiles */
 .docs-index .doc-tiles { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); margin: 1.4rem 0 2.4rem; }
 .docs-index .doc-tile {
@@ -142,6 +178,32 @@ article.doc.pdf-export {
   padding: 1rem 1.4rem 1.4rem;
   border-radius: 0;
 }
+/* Page-break hints for html2pdf (mode: css). break-inside: avoid keeps blocks together;
+ * break-after on h2/h3 prevents orphan headings at the end of a page. */
+article.doc.pdf-export table,
+article.doc.pdf-export thead,
+article.doc.pdf-export tr,
+article.doc.pdf-export pre,
+article.doc.pdf-export .callout,
+article.doc.pdf-export .copyable-snippet,
+article.doc.pdf-export figure,
+article.doc.pdf-export blockquote,
+article.doc.pdf-export ol > li,
+article.doc.pdf-export ul > li,
+article.doc.pdf-export .pdf-keep {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+article.doc.pdf-export h1,
+article.doc.pdf-export h2,
+article.doc.pdf-export h3 {
+  break-after: avoid;
+  page-break-after: avoid;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.pdf-break-before { break-before: page; page-break-before: always; }
+.pdf-break-after { break-after: page; page-break-after: always; }
 article.doc.pdf-export .pdf-header {
   display: flex !important;
   justify-content: space-between;
@@ -180,6 +242,8 @@ article.doc.pdf-export .pdf-footer {
     font-size: .7rem; color: #9aa1ad; text-align: center; letter-spacing: .08em;
   }
   pre { white-space: pre-wrap; word-break: break-word; }
+  table, thead, tr, pre, .callout, .copyable-snippet, figure, blockquote, ol > li, ul > li { break-inside: avoid; page-break-inside: avoid; }
+  h1, h2, h3 { break-after: avoid; page-break-after: avoid; break-inside: avoid; page-break-inside: avoid; }
 }
 
 /* Mobile */
