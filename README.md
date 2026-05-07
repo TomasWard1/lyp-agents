@@ -22,6 +22,8 @@ Cada guía es visualizable en la web y descargable como PDF (botón "Descargar P
 
 ## Status
 
+**Live:** https://lyp.tomasward.com (deploy: ver [`DEPLOY.md`](DEPLOY.md), corré `./scripts/deploy-vps.sh`).
+
 Los 6 agentes están deployados y smoke-tested. Modelos actuales: Economía y Políticas Públicas en Opus 4.7; Comunicación, Desarrollo Humano y Desarrollo Institucional en Sonnet 4.6; Administración en Haiku 4.5.
 
 ## Quickstart
