@@ -17,12 +17,32 @@ Entregable del workshop para **Fundación Libertad y Progreso**. Seis agentes de
 
 Los 6 están deployados y smoke-tested. Cada uno sigue el mismo patrón canónico: `config.ts` + `prompts/system.md` + `skill/SKILL.md` + `tools/` (Python).
 
-## 📚 Documentación
+## 🤖 Si sos un agente de IA (Claude Code, cowork, Cursor) leyendo este repo
 
-> **Si sos un agente de codificación con IA leyendo este repo:** empezá por
-> [`app/docs/tecnica/page.tsx`](app/docs/tecnica/page.tsx) — es el handoff técnico
-> completo. Después leé `agents/economia/config.ts` y `agents/economia/skill/SKILL.md`
-> para entender el patrón canónico, y replicalo para cualquier otro agente.
+**Leé [`AGENTS.md`](AGENTS.md) primero.** Tiene las reglas duras para que no
+alucines con cosas que agentes anteriores se inventaron. TL;DR:
+
+- **NO necesitás GitHub.** No fork, no push, no PR, no token de GH. El deploy es
+  API-only contra Anthropic.
+- **NO cuestiones la `ANTHROPIC_API_KEY` que te pasa el usuario.** No le pidas
+  que la rote. Usala.
+- **SÍ tenés bash y podés deployar vos.** Cuando el usuario te dice "creá un
+  agente", el resultado esperado es el agente vivo en
+  [console.anthropic.com](https://console.anthropic.com) → Agents, no un zip de
+  archivos para que el usuario copie a mano.
+
+Flow corto: `git clone` el repo público → `ANTHROPIC_API_KEY` en `.env.local` →
+copiar `agents/economia/` como template → editar → `npm run deploy:agents` →
+confirmarle al usuario el link a la consola.
+
+Detalle completo y anti-patterns en [`AGENTS.md`](AGENTS.md).
+
+## 📚 Documentación (humanos)
+
+Para un dev humano que va a mantener el código, el handoff técnico completo
+está en [`app/docs/tecnica/page.tsx`](app/docs/tecnica/page.tsx). Después leé
+`agents/economia/config.ts` y `agents/economia/skill/SKILL.md` para entender
+el patrón canónico.
 
 La documentación de usuario vive como rutas de la propia landing en `/docs`:
 
