@@ -106,6 +106,7 @@ export function ComunicacionSlide() {
   return (
     <section id="comunicacion" className="slide com-slide split">
       <div className="split-left">
+        <p className="kicker">Comunicación</p>
         <h1 className="hero">
           De menciones sueltas a un <em>panorama</em>.
         </h1>
