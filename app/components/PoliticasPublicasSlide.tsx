@@ -103,6 +103,7 @@ export function PoliticasPublicasSlide() {
   return (
     <section id="politicas-publicas" className="slide pp-slide split">
       <div className="split-left">
+        <p className="kicker">Políticas Públicas</p>
         <h1 className="hero">
           Toda norma nueva, cruzada con el <em>corpus LyP</em>.
         </h1>

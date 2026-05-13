@@ -113,6 +113,7 @@ export function DesarrolloInstitucionalSlide() {
   return (
     <section id="desarrollo-institucional" className="slide di-slide split">
       <div className="split-left">
+        <p className="kicker">Desarrollo Institucional</p>
         <h1 className="hero">
           De un nombre a una <em>ficha lista para CRM</em>.
         </h1>

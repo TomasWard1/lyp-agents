@@ -107,6 +107,7 @@ export function AdministracionSlide() {
   return (
     <section id="administracion" className="slide adm-slide split">
       <div className="split-left">
+        <p className="kicker">Administración</p>
         <h1 className="hero">
           De la factura en PDF a la <em>carga lista</em>.
         </h1>

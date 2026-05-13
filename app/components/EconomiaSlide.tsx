@@ -248,6 +248,7 @@ export function EconomiaSlide() {
   return (
     <section id="economia" className="slide economia-slide split">
       <div className="split-left">
+        <p className="kicker">Economía</p>
         <h1 className="hero">
           Del dato suelto al <em>borrador listo</em>.
         </h1>

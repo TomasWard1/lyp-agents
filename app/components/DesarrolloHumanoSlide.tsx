@@ -120,6 +120,7 @@ export function DesarrolloHumanoSlide() {
   return (
     <section id="desarrollo-humano" className="slide dh-slide split">
       <div className="split-left">
+        <p className="kicker">Desarrollo Humano</p>
         <h1 className="hero">
           De fuentes sueltas a un <em>policy memo</em>.
         </h1>
